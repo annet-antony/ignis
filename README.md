@@ -11,6 +11,19 @@ fire responders and farmers.
 - **Sign-in by role** (scientist, farmer, fire responder), no passwords yet.
 - **Landing page** with live dataset numbers; each role opens a placeholder page.
 
+## Part 2 of 10: scientist 3D map
+
+- **Area of interest:** region, city (with radius), drawn polygon or rectangle, or a pin; optional
+  second area B to compare, outlined in blue.
+- **Dates:** a range or a single day, with an optional second period of the same length.
+- **3D fire map (deck.gl + MapLibre):** fires grow day by day as hexagons (height = fire activity),
+  glowing points sized by fire radiative power and coloured by age, and a heat layer.
+- **Timeline:** play, pause and speed controls, with the daily fire count under the slider.
+- **Wind layer:** daily direction and maximum speed on a grid (Open-Meteo).
+- **Map tools:** zoom, 3D tilt, reset north, fit to area, my location, fullscreen; satellite or
+  dark basemap; resizable sidebar.
+- **Backend:** `/api/detections` (fires in an area and period, for the animation) and `/api/wind`.
+
 ## Run it
 
 ```

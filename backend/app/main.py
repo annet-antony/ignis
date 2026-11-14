@@ -4,15 +4,19 @@ import logging
 import math
 import secrets
 from contextlib import asynccontextmanager
+from datetime import date, timedelta
 from typing import Literal
 
 import numpy as np
+import pandas as pd
 from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, model_validator
 
 from .areas import AREAS, DEFAULT_AREA
-from .data import GRID_DEG, VIIRS, FireStore
+from .data import GRID_DEG, MODIS, VIIRS, FireStore
+from .geo import Area
+from .wind import MAX_DAYS as MAX_WIND_DAYS, WindError, wind_grid
 
 logging.basicConfig(level=logging.INFO)
 
@@ -122,3 +126,83 @@ def meta(_: str = Depends(current_role)):
         "default_area": DEFAULT_AREA,
         "viirs_start": det.loc[det["sensor"] == VIIRS, "date"].min().date().isoformat(),
     }
+
+
+class AreaQuery(BaseModel):
+    area: Area
+    start: date
+    end: date
+
+    @model_validator(mode="after")
+    def _check(self):
+        if self.start > self.end:
+            raise ValueError("start must be on or before end")
+        return self
+
+
+MAX_POINTS = 150_000
+
+
+def _summarize(sel: pd.DataFrame, start: date, end: date):
+    """Per-day counts and headline totals for detections between start and end."""
+    n_days = (end - start).days + 1
+    day_idx = (sel["date"] - pd.Timestamp(start)).dt.days.to_numpy()
+    daily = np.bincount(day_idx, minlength=n_days).tolist() if len(sel) else [0] * n_days
+    summary = {
+        "detections": len(sel),
+        "fire_days": int(np.count_nonzero(daily)),
+        "cell_days": int(sel.groupby(["ci", "cj", "date"]).ngroups) if len(sel) else 0,
+        "max_frp": round(float(sel["frp"].max()), 1) if len(sel) else 0,
+        "modis": int((sel["sensor"] == MODIS).sum()),
+        "viirs": int((sel["sensor"] == VIIRS).sum()),
+    }
+    if len(sel):
+        peak = int(np.argmax(daily))
+        summary["peak_day"] = {"date": (start + timedelta(days=peak)).isoformat(), "detections": daily[peak]}
+    return n_days, daily, summary
+
+
+@app.post("/api/detections")
+def detections(q: AreaQuery, _: str = Depends(current_role)):
+    """Harmonized detections inside an area, with times, for the animated map.
+
+    Times are minutes since `t0` (start date, 00:00 UTC), sorted ascending, so
+    the client can slice "everything up to the slider" with a binary search.
+    Columns are parallel arrays to keep the payload small.
+    """
+    sel = store.detections_in(q.area.contains, q.start.isoformat(), q.end.isoformat())
+    truncated = len(sel) > MAX_POINTS
+    if truncated:  # keep the strongest fires; they matter most on the map
+        sel = sel.nlargest(MAX_POINTS, "frp")
+    sel = sel.sort_values("time")
+
+    t0 = pd.Timestamp(q.start)
+    n_days, daily, summary = _summarize(sel, q.start, q.end)
+
+    return {
+        "t0": t0.isoformat(),
+        "n_days": n_days,
+        "bounds": q.area.bounds,
+        "truncated": truncated,
+        "summary": summary,
+        "daily": daily,
+        "cols": {
+            "lon": sel["lon"].round(4).tolist(),
+            "lat": sel["lat"].round(4).tolist(),
+            "t": ((sel["time"] - t0).dt.total_seconds() // 60).astype(int).tolist(),
+            "frp": sel["frp"].round(1).tolist(),
+            "conf": (sel["conf"] == "high").astype(int).add(1).tolist(),  # 1 nominal, 2 high
+            "sensor": sel["sensor"].tolist(),
+        },
+    }
+
+
+@app.post("/api/wind")
+def wind(q: AreaQuery, _: str = Depends(current_role)):
+    """Daily wind (max speed, dominant direction) on a grid over the area."""
+    if (q.end - q.start).days + 1 > MAX_WIND_DAYS:
+        raise HTTPException(400, f"Wind is limited to {MAX_WIND_DAYS} days; pick a shorter range")
+    try:
+        return wind_grid(q.area.bounds, q.start.isoformat(), q.end.isoformat())
+    except WindError as exc:
+        raise HTTPException(502, str(exc)) from exc
