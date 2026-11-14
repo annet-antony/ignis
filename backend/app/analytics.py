@@ -471,6 +471,29 @@ def side_analytics(all_det: pd.DataFrame, area, start: date | None, end: date | 
     if n_days <= MAX_DAILY_POINTS:
         out["daily"] = daily.tolist()
 
+    # Fire types (rules in firetype.py): what share of the fires were wildfires,
+    # agricultural burns, industrial sources ...
+    if "ftype" in sel.columns:
+        from .firetype import TYPES
+
+        ft = sel["ftype"].to_numpy()
+        cdt = sel.drop_duplicates(["ci", "cj", "date"])
+        by_month = sel.groupby([sel["date"].dt.month, "ftype"]).size()
+        out["fire_types"] = {
+            "types": [
+                {
+                    "id": t["id"], "key": t["key"], "label": t["label"], "color": t["color"],
+                    "detections": int((ft == t["id"]).sum()),
+                    "share": _r(100 * (ft == t["id"]).mean(), 1) if len(sel) else 0,
+                    "cell_days": int((cdt["ftype"] == t["id"]).sum()),
+                    "frp": _r(float(frp[ft == t["id"]].sum()), 0) if len(sel) else 0,
+                    "mean_frp": _r(float(frp[ft == t["id"]].mean()), 1) if (ft == t["id"]).any() else 0,
+                }
+                for t in TYPES
+            ],
+            "monthly": {t["key"]: [int(by_month.get((m, t["id"]), 0)) for m in range(1, 13)] for t in TYPES},
+        }
+
     months = sel.groupby(sel["date"].dt.to_period("M")).size()
     out["monthly"] = [{"month": str(m), "detections": int(months.get(m, 0))} for m in pd.period_range(pd.Timestamp(s0), pd.Timestamp(e0), freq="M")]
 

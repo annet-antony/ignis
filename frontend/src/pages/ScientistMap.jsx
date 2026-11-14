@@ -170,6 +170,9 @@ export default function ScientistMap() {
 
   // Display
   const [layersOn, setLayersOn] = useState({ hexagons: true, points: true, heat: true, wind: false })
+  // Fire types: colour points by type and hide the types you do not want to see.
+  const [colorByType, setColorByType] = useState(true)
+  const [hiddenTypes, setHiddenTypes] = useState(() => new Set())
   const [basemap, setBasemap] = useState('satellite')
   // Opens flat (2D); the 3D control tilts it.
   const [viewState, setViewState] = useState({ longitude: 12.5, latitude: 41.9, zoom: 5, pitch: 0, bearing: 0 })
@@ -317,12 +320,25 @@ export default function ScientistMap() {
   }, [layersOn.wind, area, from, to, hasDates, token])
 
   // Points as objects once per load; `ts` is sorted ascending (minutes from t0).
-  const { points, ts } = useMemo(() => {
-    if (!data) return { points: [], ts: [] }
+  const { points, ts, typeCounts } = useMemo(() => {
+    if (!data) return { points: [], ts: [], typeCounts: {} }
     const c = data.cols
-    const pts = c.t.map((t, i) => ({ position: [c.lon[i], c.lat[i]], t, frp: c.frp[i], conf: c.conf[i], sensor: c.sensor[i] }))
-    return { points: pts, ts: c.t }
-  }, [data])
+    const typeCounts = {}
+    const pts = []
+    c.t.forEach((t, i) => {
+      const ftype = c.ftype?.[i] ?? 4
+      typeCounts[ftype] = (typeCounts[ftype] || 0) + 1
+      if (hiddenTypes.has(ftype)) return
+      pts.push({ position: [c.lon[i], c.lat[i]], t, frp: c.frp[i], conf: c.conf[i], sensor: c.sensor[i], ftype })
+    })
+    return { points: pts, ts: pts.map((p) => p.t), typeCounts }
+  }, [data, hiddenTypes])
+  const fireTypes = meta?.fire_types
+  const typeColors = useMemo(
+    () => (colorByType && fireTypes ? fireTypes.map((t) => [1, 3, 5].map((k) => parseInt(t.color.slice(k, k + 2), 16))) : null),
+    [colorByType, fireTypes],
+  )
+
   const { points: pointsB, ts: tsB } = useMemo(() => {
     if (!dataB) return { points: [], ts: [] }
     const c = dataB.cols
@@ -563,6 +579,35 @@ export default function ScientistMap() {
               ))}
             </div>
             {layersOn.wind && windNote && <p className="hint warn">{windNote}</p>}
+            {fireTypes && (
+              <div className="ft-filter">
+                <label className="toggle">
+                  <input type="checkbox" checked={colorByType} onChange={(e) => setColorByType(e.target.checked)} />
+                  <span className="switch" aria-hidden="true" />
+                  <span className="toggle-text"><strong>Colour fires by type</strong><small>Otherwise coloured by age</small></span>
+                </label>
+                <span className="field-label">Show fire types</span>
+                {fireTypes.map((t) => (
+                  <label key={t.key} className="ft-check">
+                    <input
+                      type="checkbox"
+                      checked={!hiddenTypes.has(t.id)}
+                      onChange={(e) =>
+                        setHiddenTypes((h) => {
+                          const n = new Set(h)
+                          if (e.target.checked) n.delete(t.id)
+                          else n.add(t.id)
+                          return n
+                        })
+                      }
+                    />
+                    <i style={{ background: t.color }} />
+                    <span>{t.label}</span>
+                    {data && <small>{(typeCounts[t.id] || 0).toLocaleString()}</small>}
+                  </label>
+                ))}
+              </div>
+            )}
             <div className="segmented">
               {Object.entries(BASEMAPS).map(([id, b]) => (
                 <button key={id} className={basemap === id ? 'on' : ''} onClick={() => setBasemap(id)}>{b.label}</button>
@@ -616,6 +661,8 @@ export default function ScientistMap() {
                 windLengthM={(widthKm * 1000) / 11}
                 areaRingCoords={ring}
                 compareRingCoords={ringB}
+                typeColors={typeColors}
+                fireTypes={fireTypes}
                 sideB={showB ? { cumulative: cumulativeB, recent: recentB, hex: hexB, t0: dataB.t0 } : null}
                 draft={{
                   vertices,
@@ -632,6 +679,7 @@ export default function ScientistMap() {
                 showWind={layersOn.wind}
                 showCompareArea={Boolean(ringB)}
                 showFiresB={showB}
+                fireTypes={colorByType && fireTypes ? fireTypes.map((t) => ({ ...t, hidden: hiddenTypes.has(t.id) })) : null}
               />
               <MapControls viewState={viewState} setViewState={setViewState} onFit={flyToArea} fullscreenTarget={mapArea} />
 
@@ -674,6 +722,7 @@ export default function ScientistMap() {
             loading={analyticsLoading}
             error={analyticsError}
             note={analyticsNote}
+            fireTypeRules={meta?.fire_type_rules}
           />
           <p className="page-credits">
             Basemap: imagery © Esri, Maxar · tiles © Esri, HERE, Garmin, © OpenStreetMap contributors · Fire data: NASA FIRMS (MODIS, VIIRS) · Wind: Open-Meteo

@@ -18,7 +18,7 @@ from .data import GRID_DEG, MODIS, VIIRS, FireStore
 from .geo import Area
 from .analytics import comparison, side_analytics
 from .wind import MAX_DAYS as MAX_WIND_DAYS, WindError, wind_grid
-from . import harmonised
+from . import firetype, harmonised
 
 logging.basicConfig(level=logging.INFO)
 
@@ -128,6 +128,9 @@ def meta(_: str = Depends(current_role)):
         "areas": AREAS,
         "default_area": DEFAULT_AREA,
         "viirs_start": det.loc[det["sensor"] == VIIRS, "date"].min().date().isoformat(),
+        "fire_types": firetype.TYPES,
+        "fire_type_rules": firetype.RULES,
+        "fire_type_summary": store.fire_types,
     }
 
 
@@ -196,6 +199,7 @@ def detections(q: AreaQuery, _: str = Depends(current_role)):
             "frp": sel["frp"].round(1).tolist(),
             "conf": (sel["conf"] == "high").astype(int).add(1).tolist(),  # 1 nominal, 2 high
             "sensor": sel["sensor"].tolist(),
+            "ftype": sel["ftype"].tolist(),  # see /api/meta fire_types
         },
     }
 

@@ -48,6 +48,15 @@ fire responders and farmers.
   harmonised calendar, and a Harmonisation panel (2012 step test, reliability tier, validation figures).
 - **Type of analytics:** harmonised MODIS + VIIRS (2003 on) or VIIRS only (2012 on).
 
+## Part 5 of 10: fire types
+
+- **Every detection classified** as wildfire, agricultural burn, industrial / static source, urban or
+  uncertain, from fire events (neighbouring ~1 km cells on the same or next day), ESA WorldCover land
+  cover, persistence year after year, night share, season and FIRMS static-source flags.
+- **Map:** fires coloured by type (hexagon colour = type, height = intensity), with a filter per type.
+- **Dashboard:** share of detections by type and fire types by month.
+- **Backend:** `firetype.py` and the WorldCover reader `landcover.py` (cached Italy grid).
+
 ## Run it
 
 ```

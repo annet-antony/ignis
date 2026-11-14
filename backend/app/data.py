@@ -23,6 +23,8 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 
+from .firetype import classify
+
 log = logging.getLogger(__name__)
 
 GRID_DEG = 0.05
@@ -153,6 +155,7 @@ class FireStore:
     detections: pd.DataFrame  # harmonized detections (low confidence removed)
     cell_days: pd.DataFrame  # one row per grid cell per burning day
     raw_counts: dict
+    fire_types: dict
 
     @classmethod
     def load(cls) -> "FireStore":
@@ -165,8 +168,12 @@ class FireStore:
         det = pd.concat([modis, viirs], ignore_index=True)
         det = _one_viirs_stream(det)
         det = _mask_fixed_sources(det)
+        # Static land sources (refineries, factories) are kept aside: they are not
+        # vegetation fires, but they tell the classifier where industry burns.
+        static_points = det.loc[det["src_type"] == 2, ["lon", "lat", "sensor"]]
         det = det[det["src_type"].isna() | (det["src_type"] == 0)]
         det = det[det["conf"] != "low"].drop(columns="src_type").reset_index(drop=True)
+        det["ftype"], type_summary = classify(det, static_points)
 
         det["ci"] = np.floor(det["lat"] / GRID_DEG).astype("int32")
         det["cj"] = np.floor(det["lon"] / GRID_DEG).astype("int32")
@@ -179,7 +186,7 @@ class FireStore:
         cd["lon"] = (cd["cj"] + 0.5) * GRID_DEG
         cd = cd.sort_values("date").reset_index(drop=True)
         log.info("Loaded %s detections -> %s fire cell-days", len(det), len(cd))
-        return cls(detections=det, cell_days=cd, raw_counts=raw_counts)
+        return cls(detections=det, cell_days=cd, raw_counts=raw_counts, fire_types=type_summary)
 
     def detections_in(self, inside, start: str, end: str) -> pd.DataFrame:
         """Detections in [start, end] (dates, inclusive) for which inside(lon, lat) is true.
