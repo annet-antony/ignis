@@ -19,6 +19,14 @@ How it works
    week). The spread of the members gives the uncertainty band.
 5. Score: the expected activity's percentile among every past day in this
    area (0-100), banded into Low ... Extreme.
+
+Sensor change: the training record is the daily fire cell-days of both
+sensors, with a VIIRS-era input (0 before 20 Jan 2012, 1 after), so forecasts
+are on the VIIRS scale. Training on the harmonised record instead (MODIS days
+scaled to the v3.1 monthly values, VIIRS only after Feb 2012) was tested on the
+same held-out two years for Sardinia, Sicily, Calabria, Liguria and Palermo:
+AUC changed by -0.013 to +0.003 and weekly rank agreement by -0.06 to +0.02,
+so the simpler era input is kept.
 """
 
 from __future__ import annotations

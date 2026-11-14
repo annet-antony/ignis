@@ -11,6 +11,22 @@ import { AlertsStrip, BookingForm, BurnWindow, LegalCard, MyBurns, NeighboursCal
 import { CROPS, polygonHa } from '../components/farmer/crops.js'
 
 const FARM_KEY = 'ignis.farm'
+
+// Open on the field with its surroundings: about 2.5 km across, or six times
+// the field's size for big fields, so neighbours, smoke and wind are in view.
+const MIN_VIEW_KM = 2.5
+function fieldView(f, widthPx = 960) {
+  let spanKm = Math.sqrt(Math.max(0.1, f.area_ha || 1)) / 10 // square field of that area
+  if (f.polygon) {
+    const xs = f.polygon.map((p) => p[0])
+    const ys = f.polygon.map((p) => p[1])
+    spanKm = Math.max((Math.max(...xs) - Math.min(...xs)) * 111.32 * Math.cos((f.lat * Math.PI) / 180), (Math.max(...ys) - Math.min(...ys)) * 110.57)
+  }
+  const viewKm = Math.max(MIN_VIEW_KM, spanKm * 6)
+  // MapLibre/deck.gl zoom uses 512-px tiles: metres per pixel = 78271.5 x cos(lat) / 2^zoom
+  const zoom = Math.log2((78271.52 * Math.cos((f.lat * Math.PI) / 180) * widthPx) / (viewKm * 1000))
+  return { longitude: f.lon, latitude: f.lat, zoom: Math.max(11, Math.min(17, zoom)) }
+}
 const FARM_ID_KEY = 'ignis.farmId'
 const errText = (e) => e.message.replace(/^\d+ /, '').replace(/^\{"detail":"(.*)"\}$/, '$1')
 
@@ -136,14 +152,7 @@ export default function FarmerMap() {
   const [viewState, setViewState] = useState(() => {
     const f = readJson(FARM_KEY)
     if (!f) return { longitude: 13.4, latitude: 37.9, zoom: 7, pitch: 0, bearing: 0 }
-    let zoom = 17.5
-    if (f.polygon) {
-      const xs = f.polygon.map((p) => p[0])
-      const ys = f.polygon.map((p) => p[1])
-      const spanKm = Math.max((Math.max(...xs) - Math.min(...xs)) * 111.32 * Math.cos((f.lat * Math.PI) / 180), (Math.max(...ys) - Math.min(...ys)) * 110.57)
-      zoom = Math.max(13, Math.min(18.5, Math.log2(40000 / Math.max(0.05, spanKm * 3)) - 1))
-    }
-    return { longitude: f.lon, latitude: f.lat, zoom, pitch: 0, bearing: 0 }
+    return { ...fieldView(f, Math.max(360, window.innerWidth - 320)), pitch: 0, bearing: 0 }
   })
 
   const [plan, setPlan] = useState(null)
@@ -195,12 +204,8 @@ export default function FarmerMap() {
   const fieldKey = field ? JSON.stringify(field) : null
   const flyToField = useCallback(() => {
     if (!farm) return
-    if (farm.polygon) {
-      const xs = farm.polygon.map((p) => p[0])
-      const ys = farm.polygon.map((p) => p[1])
-      const pad = 0.0015
-      fly(farm.lon, farm.lat, 17, [Math.min(...xs) - pad, Math.min(...ys) - pad, Math.max(...xs) + pad, Math.max(...ys) + pad])
-    } else fly(farm.lon, farm.lat, 17.5)
+    const v = fieldView(farm, mapBox.current?.clientWidth || 960)
+    fly(v.longitude, v.latitude, v.zoom)
   }, [farm, fly])
   const firstField = useRef(fieldKey)
   useEffect(() => {
@@ -452,7 +457,7 @@ export default function FarmerMap() {
           </Group>
 
           {!editing && (
-            <Group title="My burns">
+            <Group title="My burns" defaultOpen={false}>
               <MyBurns burns={plan?.my_burns} onCancel={cancelBooking} />
             </Group>
           )}
@@ -550,7 +555,7 @@ export default function FarmerMap() {
                     escape={escape}
                     onBook={(s) => { setBooking(s); setBookError(null); window.scrollTo?.({ top: 0 }) }}
                   />
-                  <Section title="Rules and field safety">
+                  <Section title="Rules and field safety" defaultOpen={false}>
                     <div className="stats-cols">
                       <LegalCard plan={plan} sel={sel} />
                       <SafetyCard safety={safety} loading={safetyLoading} />
@@ -560,10 +565,6 @@ export default function FarmerMap() {
               )}
             </section>
           </ScopeContext.Provider>
-          <p className="page-credits">
-            Weather: Open-Meteo · Fire danger: Ignis AI model on NASA POWER and FIRMS · Live fires: NASA FIRMS · Land cover: ESA WorldCover · Population: WorldPop · Places: © OpenStreetMap contributors · Basemap © Esri.
-            Guidance only: always follow your Region's and Comune's current rules.
-          </p>
         </div>
       </div>
     </div>

@@ -242,7 +242,7 @@ export function NeighboursCalendar({ cal, crop }) {
     return `${d.getDate()} ${MONTHS[d.getMonth()]}`
   })
   return (
-    <Section title="When the neighbours burn">
+    <Section title="When the neighbours burn" defaultOpen={false}>
       <p className="past-intro">
         Agricultural burns seen by NASA satellites within {cal.radius_km} km of your field since {cal.years[0]} ({fmt(cal.total)} burning cells,
         classified from land cover, size and season). Busiest weeks: {peak.join(', ')}.

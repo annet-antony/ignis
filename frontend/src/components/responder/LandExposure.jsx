@@ -60,7 +60,6 @@ export default function LandExposure({ land, loading, error }) {
               </table>
             </div>
           ) : <p className="hint">No built-up land sits inside dense vegetation here.</p>}
-          <p className="hint">Sources: {land.sources.landcover}; {land.sources.population}. “Now” adjusts residents for time of day and tourist season.</p>
         </div>
       </div>
     </Section>

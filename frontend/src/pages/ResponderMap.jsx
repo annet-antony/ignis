@@ -9,10 +9,9 @@ import AreaPicker, { useAreaPicker } from '../components/AreaPicker.jsx'
 import { ScopeContext } from '../components/analytics/Panel.jsx'
 import ResponderMapView from '../components/responder/ResponderMapView.jsx'
 import IncidentBrief from '../components/responder/IncidentBrief.jsx'
-import RiskOutlook from '../components/responder/RiskOutlook.jsx'
+import RiskOutlook, { RiskModelDetails } from '../components/responder/RiskOutlook.jsx'
 import WhatIf, { NEUTRAL } from '../components/responder/WhatIf.jsx'
 import LandExposure from '../components/responder/LandExposure.jsx'
-import ResourcePlan from '../components/responder/ResourcePlan.jsx'
 import BurnScar, { SCAR_COLORS } from '../components/responder/BurnScar.jsx'
 import { ACTION_COLORS, LEVELS, RESOURCE_STYLE, levelHex } from '../components/responder/riskStyle.js'
 import { areaRing, ringBounds } from '../geo.js'
@@ -601,8 +600,6 @@ export default function ResponderMap() {
               </header>
               <IncidentBrief sim={sim} loading={simLoading} error={simError} focus={focus} setFocus={setFocus} incident={incident} onClear={clearSim} />
               <RiskOutlook risk={risk} loading={riskLoading} error={riskError} dayIdx={dayIdx} setDayIdx={setDayIdx} scenario={whatIf} />
-              <WhatIf risk={risk} scenario={scenario} setScenario={setScenario} result={whatIf} loading={whatIfLoading} />
-              <LandExposure land={land} loading={landLoading} error={landError} />
               <BurnScar
                 data={scars}
                 loading={scarsLoading}
@@ -613,12 +610,11 @@ export default function ResponderMap() {
                   mapArea.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
                 }}
               />
-              <ResourcePlan risk={risk} scenario={whatIf} land={land} />
+              <LandExposure land={land} loading={landLoading} error={landError} />
+              <WhatIf risk={risk} scenario={scenario} setScenario={setScenario} result={whatIf} loading={whatIfLoading} />
+              <RiskModelDetails risk={risk} />
             </section>
           </ScopeContext.Provider>
-          <p className="page-credits">
-            Live fires: NASA FIRMS (VIIRS, MODIS NRT) · Weather: NASA POWER, Open-Meteo · Land cover: ESA WorldCover 2021 · Population: WorldPop 2020 · Terrain: AWS Terrain Tiles · Roads & places: © OpenStreetMap contributors · Basemap © Esri
-          </p>
         </div>
       </div>
     </div>

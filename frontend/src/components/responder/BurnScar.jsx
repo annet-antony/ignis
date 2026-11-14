@@ -64,12 +64,9 @@ export default function BurnScar({ data, loading, error, onFocus }) {
       ) : (
         <p className="hint">No recently burned steep slopes in this area.</p>
       )}
-      <p className="hint">
-        Burned ground: NASA FIRMS hotspots, {data.window} (farm and wildfires; industrial and urban sources left out). Slope: {data.method.dem}.
-        Steep = {data.method.steep_deg}° or more, the gradient used by the USGS post-fire debris-flow model. Risk fades as plants regrow over ~2 years.
-        Rain: Open-Meteo forecast. People: WorldPop, below the burned ground. A screening index, not a calibrated debris-flow model.
-        {data.skipped_cells > 0 ? ` Only the ${data.cells.length} most-burned cells were checked; ${data.skipped_cells} more were skipped.` : ''}
-      </p>
+      {data.skipped_cells > 0 && (
+        <p className="hint">Only the {data.cells.length} most-burned cells were checked; {data.skipped_cells} more were skipped.</p>
+      )}
     </Section>
   )
 }

@@ -33,7 +33,7 @@ export default function WhatIf({ risk, scenario, setScenario, result, loading })
   const high = (ds) => ds.filter((d) => ['High', 'Very high', 'Extreme'].includes(d.level)).length
 
   return (
-    <Section title="What-if planning simulator">
+    <Section title="What-if planning simulator" defaultOpen={false}>
       <p className="past-intro">
         Change the coming week's weather or the number of people around and the AI model re-forecasts instantly, keeping the same physics (hotter, drier and windier never lowers risk).
         Use it to plan for a forecast heatwave, a wind event or a holiday weekend.

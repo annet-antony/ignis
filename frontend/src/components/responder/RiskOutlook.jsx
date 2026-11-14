@@ -36,6 +36,35 @@ function Cond({ label, value, usual, unit, worseHigh = true }) {
   )
 }
 
+// The AI model behind the 7-day risk: shown last on the page, closed until opened.
+export function RiskModelDetails({ risk }) {
+  if (!risk?.model) return null
+  const m = risk.model
+  return (
+    <Section title="How the prediction works (AI model)" defaultOpen={false}>
+      <div className="stats-cols">
+        <div className="stats-card">
+          <h3>The AI model</h3>
+          <dl className="model-card">
+            <div><dt>Model</dt><dd>{m.name}</dd></div>
+            <div><dt>Trained on</dt><dd>{fmtNum(m.trained_days)} days, {m.first.slice(0, 4)}–{m.last.slice(0, 4)}</dd></div>
+            <div><dt>Skill (last 2 years, unseen)</dt><dd>{m.auc != null ? `AUC ${m.auc.toFixed(2)}` : '—'} <small>{m.auc_task}</small></dd></div>
+            <div><dt>Weather points</dt><dd>{risk.points.length} NASA POWER grid point{risk.points.length > 1 ? 's' : ''} where fires burn</dd></div>
+          </dl>
+        </div>
+        <div className="stats-card">
+          <h3>What the model relies on</h3>
+          <ul className="importance">
+            {m.importance.map((i) => (
+              <li key={i.key}><span>{i.label}</span><i style={{ width: `${i.share * 100}%` }} /><b>{Math.round(i.share * 100)}%</b></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </Section>
+  )
+}
+
 export default function RiskOutlook({ risk, loading, error, dayIdx, setDayIdx, scenario }) {
   if (error) return <Section title="7-day fire risk (AI forecast)"><p className="hint warn">{error}</p></Section>
   if (!risk) return <Section title="7-day fire risk (AI forecast)"><div className="stats-empty">{loading ? 'Training the risk model on this area: NASA POWER weather since 2001 and every fire recorded here…' : 'Choose an area to forecast its fire risk.'}</div></Section>
@@ -43,7 +72,6 @@ export default function RiskOutlook({ risk, loading, error, dayIdx, setDayIdx, s
   const d = days[dayIdx] ?? days[0]
   const sc = scenario?.days?.[dayIdx]
   const now = risk.now
-  const m = risk.model
   const month = new Date(d.date).getUTCMonth()
   return (
     <Section title="7-day fire risk (AI forecast)">
@@ -129,27 +157,6 @@ export default function RiskOutlook({ risk, loading, error, dayIdx, setDayIdx, s
       </div>
 
       <div className="stats-cols">
-        <div className="stats-card">
-          <h3>The AI model</h3>
-          <dl className="model-card">
-            <div><dt>Model</dt><dd>{m.name}</dd></div>
-            <div><dt>Trained on</dt><dd>{fmtNum(m.trained_days)} days, {m.first.slice(0, 4)}–{m.last.slice(0, 4)}</dd></div>
-            <div><dt>Skill (last 2 years, unseen)</dt><dd>{m.auc != null ? `AUC ${m.auc.toFixed(2)}` : '—'} <small>{m.auc_task}</small></dd></div>
-            <div><dt>Weather points</dt><dd>{risk.points.length} NASA POWER grid point{risk.points.length > 1 ? 's' : ''} where fires burn</dd></div>
-          </dl>
-          <h4>What the model relies on</h4>
-          <ul className="importance">
-            {m.importance.map((i) => (
-              <li key={i.key}><span>{i.label}</span><i style={{ width: `${i.share * 100}%` }} /><b>{Math.round(i.share * 100)}%</b></li>
-            ))}
-          </ul>
-        </div>
-        <Panel title="Backtest: predicted vs actual (last 120 days of records)" note="Out-of-sample: the model never saw these days">
-          <LineChart
-            labels={m.backtest.dates.map(shortDate)}
-            series={[{ name: 'Actual fire cells', values: m.backtest.actual, color: '#64748b' }, { name: 'Predicted', values: m.backtest.predicted, color: '#dc2626' }]}
-          />
-        </Panel>
         <Panel title="Usual fire activity by month" note={`${fmtNum(risk.history.fire_days_per_year, 0)} fire days a year on average since 2012`}>
           <BarChart labels={MONTHS} series={[{ name: 'Fire cells per month', values: risk.history.monthly, color: '#f97316' }]} highlight={month} />
         </Panel>
