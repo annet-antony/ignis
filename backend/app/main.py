@@ -12,6 +12,7 @@ import numpy as np
 import pandas as pd
 from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import Response
 from pydantic import BaseModel, Field, model_validator
 
 from .areas import AREAS, DEFAULT_AREA
@@ -19,7 +20,7 @@ from .data import GRID_DEG, MODIS, VIIRS, FireStore
 from .geo import Area
 from .analytics import comparison, side_analytics
 from .wind import MAX_DAYS as MAX_WIND_DAYS, WindError, wind_grid
-from . import burns, climate, farm, firetype, harmonised, landcover, live, risk
+from . import burns, burnscar, climate, farm, firetype, harmonised, landcover, live, risk
 
 logging.basicConfig(level=logging.INFO)
 
@@ -214,6 +215,36 @@ def detections(q: AreaQuery, _: str = Depends(current_role)):
     }
 
 
+class HotspotCsvQuery(AreaQuery):
+    dataset: Literal["harmonized", "viirs"] = "harmonized"
+
+
+@app.post("/api/hotspots.csv")
+def hotspots_csv(q: HotspotCsvQuery, _: str = Depends(current_role)):
+    """Every hotspot in the area and dates (no map sampling), as a CSV file."""
+    sel = store.detections_in(q.area.contains, q.start.isoformat(), q.end.isoformat())
+    if q.dataset == "viirs":
+        sel = sel[sel["sensor"] == VIIRS]
+    sel = sel.sort_values("time")
+    types = {t["id"]: t["label"] for t in firetype.TYPES}
+    out = pd.DataFrame({
+        "date": sel["time"].dt.strftime("%Y-%m-%d"),
+        "time_utc": sel["time"].dt.strftime("%H:%M"),
+        "latitude": sel["lat"].round(5),
+        "longitude": sel["lon"].round(5),
+        "frp_mw": sel["frp"].round(1),
+        "confidence": sel["conf"],
+        "sensor": sel["sensor"].map({MODIS: "MODIS", VIIRS: "VIIRS"}),
+        "fire_type": sel["ftype"].map(types) if "ftype" in sel else "",
+    })
+    name = f"ignis-hotspots-{q.start.isoformat()}-to-{q.end.isoformat()}.csv"
+    return Response(
+        out.to_csv(index=False),
+        media_type="text/csv",
+        headers={"Content-Disposition": f'attachment; filename="{name}"', "X-Hotspot-Count": str(len(out))},
+    )
+
+
 class Side(BaseModel):
     """One side of an analytics selection: an area (None = whole dataset) and
     an optional period (None = all available history)."""
@@ -379,6 +410,16 @@ def fire_climate(q: DriversQuery, _: str = Depends(current_role)):
         return climate.projection(risk.get_context(area, store))
     except risk.RiskError as exc:
         raise HTTPException(502, str(exc)) from exc
+
+
+@app.post("/api/burnscar")
+def burn_scar(q: RiskQuery, _: str = Depends(current_role)):
+    """Post-fire landslide risk: recently burned steep slopes (Copernicus DEM), rain triggers, people below."""
+    try:
+        return burnscar.report(q.area, store)
+    except Exception as exc:  # remote DEM / forecast trouble
+        log.exception("burn-scar analysis failed")
+        raise HTTPException(502, f"Burn-scar analysis unavailable: {exc}") from exc
 
 
 @app.post("/api/land")

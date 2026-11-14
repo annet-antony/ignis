@@ -1629,6 +1629,9 @@ td.bw-cell.past { background: transparent; }
 .drv-axis { display: flex; justify-content: space-between; font-size: 0.56rem; color: var(--muted); margin-top: 2px; }
 @media (max-width: 768px) { .drv-bars li, .drv-diverge li { grid-template-columns: 105px 1fr 40px; } }
 
+/* Scientist: hotspot CSV download */
+.hotspot-download { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 6px 2px 0; font-size: 0.74rem; color: var(--muted); }
+
 /* Climate projection */
 .climate-cols { margin-top: 8px; }
 .climate-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 4px 0 8px; }
@@ -1636,6 +1639,17 @@ td.bw-cell.past { background: transparent; }
 .climate-kpis b { font-size: 1rem; color: #ea580c; }
 .climate-kpis span { font-size: 0.62rem; color: var(--muted); line-height: 1.3; }
 @media (max-width: 768px) { .climate-kpis { grid-template-columns: 1fr; } }
+
+/* Responder: post-fire landslide risk */
+.scar-table tbody tr { cursor: pointer; }
+.scar-table tbody tr:hover { background: var(--surface-2); }
+.scar-table tbody tr.watch td:first-child { box-shadow: inset 3px 0 0 #2563eb; }
+.scar-table small { color: var(--muted); }
+.scar-level { display: inline-block; padding: 1px 7px; border-radius: 999px; color: #fff; font-size: 0.66rem; font-weight: 700; }
+.scar-rain { color: #1d4ed8; }
+.kpi.scar-alert { border-color: #2563eb; background: rgba(37, 99, 235, 0.08); }
+.lg-dot.scar-watch-dot { background: transparent; border: 2px solid #2563eb; }
+@media (max-width: 768px) { .scar-table { display: block; overflow-x: auto; } }
 
 /* Harmonisation panel */
 .harm-bars li { grid-template-columns: 210px 1fr 52px; }

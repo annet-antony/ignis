@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react'
 import DeckGL from '@deck.gl/react'
+import { TileLayer } from '@deck.gl/geo-layers'
+import { BitmapLayer } from '@deck.gl/layers'
 import { Map } from 'react-map-gl/maplibre'
 import { compass } from '../../geo.js'
 import { AREA_B_COLOR, HEX_COLORS_B, areaLayer, draftLayers, glowLayer, heatLayer, hexagonLayer, windLayer } from './layers.js'
@@ -83,11 +85,29 @@ function tooltip({ object, layer }, t0, now, fireTypes) {
   return null
 }
 
+// NASA GIBS daily true colour: MODIS Terra (2000 on) before NOAA-20 VIIRS (2018 on).
+function nasaLayer(date) {
+  const product = date >= '2018-01-05' ? 'VIIRS_NOAA20_CorrectedReflectance_TrueColor' : 'MODIS_Terra_CorrectedReflectance_TrueColor'
+  return new TileLayer({
+    id: `nasa-${date}`,
+    data: `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/${product}/default/${date}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`,
+    minZoom: 1,
+    maxZoom: 9,
+    tileSize: 256,
+    opacity: 0.85,
+    renderSubLayers: (props) => {
+      const { west, south, east, north } = props.tile.bbox
+      return new BitmapLayer(props, { data: null, image: props.data, bounds: [west, south, east, north] })
+    },
+  })
+}
+
 export default function FireMap({
   viewState,
   onViewStateChange,
   basemap,
   layersOn,
+  nasaDate,
   cumulative,
   recent,
   heatPoints,
@@ -114,6 +134,7 @@ export default function FireMap({
   const layers = useMemo(
     () =>
       [
+        nasaDate && nasaLayer(nasaDate),
         layersOn.hexagons && hexagonLayer({ points: cumulative, radiusM: hex.radiusM, domains: hex.domains, elevationScale: hex.elevationScale, extruded: viewState.pitch > 5, typeColors }),
         layersOn.hexagons && sideB && hexagonLayer({ points: sideB.cumulative, radiusM: sideB.hex.radiusM, domains: sideB.hex.domains, elevationScale: sideB.hex.elevationScale, extruded: viewState.pitch > 5, id: 'hexagons-b', colors: HEX_COLORS_B }),
         layersOn.heat && heatLayer({ points: heatPoints, now }),
@@ -124,7 +145,7 @@ export default function FireMap({
         compareRingCoords && areaLayer(compareRingCoords, { id: 'area-b', color: AREA_B_COLOR }),
         ...draftLayers({ ...draft, cursor: drawing === 'polygon' || drawing === 'rect' ? hoverCursor : null }),
       ].filter(Boolean),
-    [layersOn, cumulative, recent, heatPoints, now, hex, wind, typeColors, windDay, windLengthM, areaRingCoords, compareRingCoords, sideB, draft, drawing, hoverCursor, viewState.pitch > 5],
+    [layersOn, nasaDate, cumulative, recent, heatPoints, now, hex, wind, typeColors, windDay, windLengthM, areaRingCoords, compareRingCoords, sideB, draft, drawing, hoverCursor, viewState.pitch > 5],
   )
 
   return (

@@ -5,6 +5,7 @@ import { Map } from 'react-map-gl/maplibre'
 import { BASEMAPS } from '../fire3d/FireMap.jsx'
 import { areaLayer, draftLayers } from '../fire3d/layers.js'
 import { ACTION_COLORS, RESOURCE_STYLE, levelColor } from './riskStyle.js'
+import { SCAR_COLORS } from './BurnScar.jsx'
 
 const CELL = 0.05
 
@@ -22,6 +23,7 @@ export default function ResponderMapView({
   riskCells,
   riskDay,
   land,
+  scars,
   live,
   sim,
   focus,
@@ -91,6 +93,33 @@ export default function ResponderMapView({
           getLineColor: [255, 60, 200, 230],
           lineWidthMinPixels: 2,
           pickable: true,
+        }),
+      )
+    }
+    if (layersOn.scars && scars?.cells?.length) {
+      out.push(
+        new PolygonLayer({
+          id: 'burn-scars',
+          data: scars.cells,
+          getPolygon: (d) => d.polygon,
+          filled: true,
+          stroked: true,
+          getFillColor: (d) => [...SCAR_COLORS[d.level], d.level === 'Very low' ? 45 : d.level === 'Low' ? 90 : 150],
+          getLineColor: (d) => (d.watch ? [37, 99, 235, 255] : [...SCAR_COLORS[d.level], 230]),
+          getLineWidth: (d) => (d.watch ? 3 : 1),
+          lineWidthUnits: 'pixels',
+          pickable: true,
+        }),
+        new TextLayer({
+          id: 'burn-scar-labels',
+          data: scars.cells.filter((c) => c.level === 'High'),
+          getPosition: (d) => [d.lon, d.lat],
+          getText: (d) => (d.watch ? '⚠' : '▲'),
+          getSize: 14,
+          getColor: [255, 255, 255, 255],
+          characterSet: ['⚠', '▲'],
+          getTextAnchor: 'middle',
+          getAlignmentBaseline: 'center',
         }),
       )
     }
@@ -248,13 +277,22 @@ export default function ResponderMapView({
     }
     out.push(...draftLayers({ ...draft, cursor: drawing === 'polygon' || drawing === 'rect' ? hoverCursor : null }))
     return out.filter(Boolean)
-  }, [layersOn, land, riskDay, cellPolys, maxShare, areaRing, sim, nowH, focus, live, pulse, draft, drawing, hoverCursor])
+  }, [layersOn, land, scars, riskDay, cellPolys, maxShare, areaRing, sim, nowH, focus, live, pulse, draft, drawing, hoverCursor])
 
   const tooltip = ({ object, layer }) => {
     if (!object || !layer) return null
     switch (layer.id) {
       case 'risk-cells':
         return { text: `${(object.share * 100).toFixed(1)}% of this area's fires at this time of year\n${object.count} fire cell-days since 2000\nDay risk: ${riskDay.level} (${Math.round(riskDay.score)}/100)` }
+      case 'burn-scars':
+        return {
+          text: `Burn scar · ${object.place}
+Landslide risk: ${object.level} (${Math.round(object.score)}/100)
+${object.steep_km2} km² burned ground steeper than 23° (${Math.round(object.steep_share * 100)}% of ${object.burned_km2} km²)
+Mean slope ${object.mean_slope}° · last fire ${object.last_fire}${object.people_below != null ? `
+${object.people_below.toLocaleString()} people living below` : ''}${object.trigger ? `
+⚠ Heavy rain ${object.trigger.date}: ${object.trigger.total} mm, ${object.trigger.peak_hour} mm/h` : ''}`,
+        }
       case 'wui-assets':
         return { text: `Homes next to vegetation (wildland-urban interface)\n${object.people.toLocaleString()} people · ${object.wui_km2} km² interface` }
       case 'live-fires':

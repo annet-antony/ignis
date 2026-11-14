@@ -13,6 +13,7 @@ import RiskOutlook from '../components/responder/RiskOutlook.jsx'
 import WhatIf, { NEUTRAL } from '../components/responder/WhatIf.jsx'
 import LandExposure from '../components/responder/LandExposure.jsx'
 import ResourcePlan from '../components/responder/ResourcePlan.jsx'
+import BurnScar, { SCAR_COLORS } from '../components/responder/BurnScar.jsx'
 import { ACTION_COLORS, LEVELS, RESOURCE_STYLE, levelHex } from '../components/responder/riskStyle.js'
 import { areaRing, ringBounds } from '../geo.js'
 
@@ -21,6 +22,7 @@ const LAYER_OPTIONS = [
   { id: 'spread', label: 'Fire spread', hint: 'Modelled arrival time, by hour' },
   { id: 'roads', label: 'Roads at risk', hint: 'Coloured by when fire may reach them' },
   { id: 'risk', label: 'Risk hotspots', hint: 'Where fires burn this season × day risk' },
+  { id: 'scars', label: 'Landslide risk on burn scars', hint: 'Recently burned steep slopes (30 m elevation)' },
   { id: 'landcover', label: 'Land cover (AI)', hint: 'Trees, shrubs, grass, buildings' },
   { id: 'population', label: 'Population', hint: 'People per km² (WorldPop)' },
 ]
@@ -88,6 +90,15 @@ function Legend({ layersOn, sim, hasRisk }) {
               <div className="legend-labels"><span>Low</span><span>Extreme</span></div>
             </div>
           )}
+          {layersOn.scars && (
+            <div className="lg-row">
+              <span className="lg-title">Landslide risk on burn scars</span>
+              {['High', 'Moderate', 'Low'].map((l) => (
+                <span key={l} className="lg-inline"><i className="lg-dot" style={{ background: `rgb(${SCAR_COLORS[l].join(',')})` }} />{l}</span>
+              ))}
+              <span className="lg-inline"><i className="lg-dot scar-watch-dot" />Heavy rain forecast</span>
+            </div>
+          )}
           {layersOn.landcover && (
             <div className="lg-row">
               <span className="lg-title">Land cover</span>
@@ -128,7 +139,7 @@ export default function ResponderMap() {
   const rectStartRef = useRef(null)
 
   const [basemap, setBasemap] = useState('satellite')
-  const [layersOn, setLayersOn] = useState({ live: true, spread: true, roads: true, risk: true, landcover: false, population: false })
+  const [layersOn, setLayersOn] = useState({ live: true, spread: true, roads: true, risk: true, scars: true, landcover: false, population: false })
   const [viewState, setViewState] = useState({ longitude: 14, latitude: 37.6, zoom: 6.5, pitch: 0, bearing: 0 })
 
   const [risk, setRisk] = useState(null)
@@ -143,6 +154,9 @@ export default function ResponderMap() {
   const [landLoading, setLandLoading] = useState(false)
   const [landError, setLandError] = useState(null)
 
+  const [scars, setScars] = useState(null)
+  const [scarsLoading, setScarsLoading] = useState(false)
+  const [scarsError, setScarsError] = useState(null)
   const [live, setLive] = useState(null)
   const [liveError, setLiveError] = useState(null)
   const [incident, setIncident] = useState(null)
@@ -247,6 +261,25 @@ export default function ResponderMap() {
     return () => {
       clearTimeout(t)
       clearTimeout(retry)
+      ctrl.abort()
+    }
+  }, [areaKey, token, onErr])
+
+  // Post-fire landslide risk on burn scars.
+  useEffect(() => {
+    if (!areaKey) return
+    const ctrl = new AbortController()
+    setScars(null)
+    const t = setTimeout(() => {
+      setScarsLoading(true)
+      setScarsError(null)
+      api('/burnscar', { token, method: 'POST', body: { area: JSON.parse(areaKey) }, signal: ctrl.signal })
+        .then(setScars)
+        .catch((e) => onErr(e, setScarsError))
+        .finally(() => !ctrl.signal.aborted && setScarsLoading(false))
+    }, 700)
+    return () => {
+      clearTimeout(t)
       ctrl.abort()
     }
   }, [areaKey, token, onErr])
@@ -522,6 +555,7 @@ export default function ResponderMap() {
                 riskCells={risk?.history?.cells}
                 riskDay={riskDay}
                 land={land}
+                scars={scars}
                 live={live}
                 sim={sim}
                 focus={focus}
@@ -569,6 +603,16 @@ export default function ResponderMap() {
               <RiskOutlook risk={risk} loading={riskLoading} error={riskError} dayIdx={dayIdx} setDayIdx={setDayIdx} scenario={whatIf} />
               <WhatIf risk={risk} scenario={scenario} setScenario={setScenario} result={whatIf} loading={whatIfLoading} />
               <LandExposure land={land} loading={landLoading} error={landError} />
+              <BurnScar
+                data={scars}
+                loading={scarsLoading}
+                error={scarsError}
+                onFocus={(c) => {
+                  setLayersOn((o) => ({ ...o, scars: true }))
+                  setViewState((v) => ({ ...v, longitude: c.lon, latitude: c.lat, zoom: 11.5, transitionDuration: 1200, transitionInterpolator: new FlyToInterpolator() }))
+                  mapArea.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                }}
+              />
               <ResourcePlan risk={risk} scenario={whatIf} land={land} />
             </section>
           </ScopeContext.Provider>

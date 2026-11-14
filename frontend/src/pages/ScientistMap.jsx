@@ -38,7 +38,17 @@ const LAYER_OPTIONS = [
   { id: 'points', label: 'Glowing fires', hint: 'Sized by FRP, colored by age' },
   { id: 'heat', label: 'Heat', hint: 'Burning at the current time' },
   { id: 'wind', label: 'Wind', hint: 'Daily direction and max speed' },
+  { id: 'nasa', label: 'NASA image of the day', hint: 'MODIS / VIIRS true colour for the day on the timeline: smoke, burn scars, clouds' },
 ]
+
+// NASA GIBS true-colour image date for the timeline day (MODIS Terra before
+// NOAA-20 VIIRS existed; never today, whose image is still incomplete).
+function nasaImageDate(t0, now) {
+  if (!t0) return null
+  const day = new Date(Date.parse(t0.slice(0, 10)) + Math.floor(now / DAY) * 864e5)
+  const latest = new Date(Date.now() - 864e5)
+  return (day > latest ? latest : day).toISOString().slice(0, 10)
+}
 
 // A titled, collapsible box in the sidebar.
 function Group({ title, children, defaultOpen = true }) {
@@ -169,7 +179,34 @@ export default function ScientistMap() {
   const [speed, setSpeed] = useState(DAY)
 
   // Display
-  const [layersOn, setLayersOn] = useState({ hexagons: true, points: true, heat: true, wind: false })
+  const [layersOn, setLayersOn] = useState({ hexagons: true, points: true, heat: true, wind: false, nasa: false })
+  const [csvBusy, setCsvBusy] = useState(false)
+  const fmtInt = (n) => Number(n || 0).toLocaleString('en-US')
+  // Every hotspot of the current search (area + dates), straight from the server.
+  const downloadHotspots = async () => {
+    if (!area || !mapFrom) return
+    setCsvBusy(true)
+    try {
+      const res = await fetch('/api/hotspots.csv', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ area, start: mapFrom, end: mapTo, dataset }),
+      })
+      if (!res.ok) throw new Error(String(res.status))
+      const blob = await res.blob()
+      const name = /filename="([^"]+)"/.exec(res.headers.get('Content-Disposition') || '')?.[1] || 'ignis-hotspots.csv'
+      const url = URL.createObjectURL(blob)
+      const el = document.createElement('a')
+      el.href = url
+      el.download = name
+      el.click()
+      setTimeout(() => URL.revokeObjectURL(url), 1000)
+    } catch {
+      setError('Could not download the hotspots.')
+    } finally {
+      setCsvBusy(false)
+    }
+  }
   // Fire types: colour points by type and hide the types you do not want to see.
   const [colorByType, setColorByType] = useState(true)
   const [hiddenTypes, setHiddenTypes] = useState(() => new Set())
@@ -656,6 +693,7 @@ export default function ScientistMap() {
                 onViewStateChange={setViewState}
                 basemap={basemap}
                 layersOn={layersOn}
+                nasaDate={layersOn.nasa ? nasaImageDate(data?.t0, now) : null}
                 cumulative={cumulative}
                 recent={recent}
                 heatPoints={heatPoints}
@@ -718,6 +756,17 @@ export default function ScientistMap() {
                 speed={speed}
                 setSpeed={setSpeed}
               />
+            )}
+            {data && (
+              <div className="hotspot-download">
+                <span>
+                  {fmtInt(data.summary.detections)} hotspots in this search
+                  {layersOn.nasa && <> · NASA image: {nasaImageDate(data.t0, now)}</>}
+                </span>
+                <button className="btn" disabled={csvBusy} onClick={downloadHotspots}>
+                  {csvBusy ? 'Preparing…' : 'Download hotspots (CSV)'}
+                </button>
+              </div>
             )}
           </div>
 

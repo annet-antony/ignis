@@ -91,6 +91,17 @@ fire responders and farmers.
   the same fire-risk model (extreme fire-weather days, summer temperature, fire-season rain).
 - **Backend:** `climate.py`; `/api/drivers`, `/api/climate`.
 
+## Part 9 of 10: burn scars, NASA imagery, hotspot download
+
+- **Post-fire landslide risk (responder view):** recently burned 5 km cells checked against Copernicus
+  DEM GLO-30 slope (steep = 23 degrees or more, the USGS post-fire debris-flow gradient), faded with time
+  since the fire, with 7-day rain-burst triggers and the people living below.
+- **NASA image of the day (scientist map):** GIBS true colour for the timeline day (MODIS Terra before
+  2018, NOAA-20 VIIRS after).
+- **Download hotspots (CSV):** every detection of a search with date, time, position, FRP,
+  confidence, sensor and fire type.
+- **Backend:** `burnscar.py`; `/api/burnscar`, `/api/hotspots.csv`.
+
 ## Run it
 
 ```
