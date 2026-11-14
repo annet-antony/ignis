@@ -1,0 +1,10 @@
+.git
+.claude
+**/node_modules
+**/.venv
+**/__pycache__
+**/*.pyc
+frontend/dist
+data/cache
+deploy
+data/state

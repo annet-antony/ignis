@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import Response
+from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel, Field, model_validator
 
 from .areas import AREAS, DEFAULT_AREA
@@ -611,3 +611,27 @@ def cancel_burn(burn_id: str, farm_id: str, _: str = Depends(current_role)):
     if not burns.cancel(burn_id, farm_id):
         raise HTTPException(404, "Booking not found")
     return {"ok": True}
+
+
+# --- The web app ---------------------------------------------------------------
+# In production (Docker) the built React app lives in frontend/dist and is
+# served from here, so the site and /api share one address. In development
+# Vite serves the frontend instead and this block does nothing.
+
+STATIC_DIR = os.path.realpath(
+    os.environ.get("ASTROBOO_STATIC_DIR", os.path.join(os.path.dirname(__file__), "..", "..", "frontend", "dist"))
+)
+
+if os.path.isfile(os.path.join(STATIC_DIR, "index.html")):
+
+    @app.get("/{path:path}", include_in_schema=False)
+    def web_app(path: str):
+        if path.startswith("api/"):
+            raise HTTPException(404, "Not found")
+        target = os.path.realpath(os.path.join(STATIC_DIR, path))
+        if path and target.startswith(STATIC_DIR + os.sep) and os.path.isfile(target):
+            # Hashed build assets never change; everything else is revalidated.
+            cache = "public, max-age=31536000, immutable" if "/assets/" in target.replace(os.sep, "/") else "no-cache"
+            return FileResponse(target, headers={"Cache-Control": cache})
+        # Client-side routes (/scientist, /fire-responder, ...) all load the app.
+        return FileResponse(os.path.join(STATIC_DIR, "index.html"), headers={"Cache-Control": "no-cache"})

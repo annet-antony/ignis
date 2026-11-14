@@ -102,6 +102,13 @@ fire responders and farmers.
   confidence, sensor and fire type.
 - **Backend:** `burnscar.py`; `/api/burnscar`, `/api/hotspots.csv`.
 
+## Part 10 of 10: deployment
+
+- **One container:** the Dockerfile builds the React app and serves it from FastAPI, so the site and
+  `/api` share one address (port 7860).
+- **Hugging Face Space:** `deploy/huggingface/` holds a Space Dockerfile and step-by-step notes.
+- **Local production run:** the `production` entry in `.claude/launch.json`.
+
 ## Run it
 
 ```
