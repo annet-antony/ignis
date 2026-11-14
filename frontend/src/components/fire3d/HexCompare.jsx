@@ -179,7 +179,7 @@ function HexCard({ p, pick, k, onRemove }) {
             {p.burnt_source && p.burnt_source !== 'none' && (
               <div className={`hx-scale ${p.burnt_band ? 'converted' : ''}`}>
                 VIIRS scale · {p.burnt_source}
-                {p.burnt_ratio && <> (MODIS footprint × {p.burnt_ratio.k}, {p.burnt_ratio.region})</>}
+                {p.burnt_ratio && <> (MODIS footprint × {p.burnt_ratio.k} for {p.burnt_ratio.region}{p.burnt_ratio.local != null && p.burnt_ratio.local !== 1 ? ` × ${p.burnt_ratio.local} for this cell` : ''})</>}
               </div>
             )}
             <div className="hx-badges">
@@ -408,7 +408,7 @@ export default function HexCompareDialog({ picks, result, loading, error, onRemo
         <footer className="hx-footer">
           <p className="hx-note">
             Burnt footprint on the VIIRS scale, like the harmonised record: from Feb 2012 the VIIRS 375 m fire pixels inside the
-            cell; before that the MODIS ~1 km footprint × the region's VIIRS/MODIS ratio (measured 2013–2025, range in brackets).
+            cell; before that the MODIS ~1 km footprint × the region's VIIRS/MODIS ratio × this cell's own factor (both measured 2013–2025, range in brackets).
             An estimate, not a mapped scar.
             Terrain: Copernicus DEM GLO-30 · Land cover: ESA WorldCover 2021 · People: WorldPop 2020.
           </p>

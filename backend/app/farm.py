@@ -27,6 +27,7 @@ from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 import numpy as np
+import pandas as pd
 
 from . import burns, landcover, live, risk
 from .areas import AREAS
@@ -542,25 +543,56 @@ def smoke_day(field: dict, day: str) -> dict:
 
 
 def burn_calendar(field: dict, store, radius_km: float = 30) -> dict:
+    """Agricultural burns within radius_km of the field, on the harmonised VIIRS scale.
+
+    Same rule as the scientist view: VIIRS observed from Feb 2012 (NOAA-20 x 0.953 on
+    S-NPP gap days); before that MODIS cell-days (per satellite, as the model counts)
+    converted month by month with the area's harmonised factor (harmonised value /
+    MODIS cell-days for all fires within the radius). Without this, burning would seem
+    to jump in 2012 only because VIIRS sees smaller fires. 2000-2002 (Terra only) are
+    outside the model and left out.
+    """
+    from . import harmonised
+    from .data import MODIS, VIIRS
     from .firetype import AGRICULTURAL
 
     lon, lat = field["lon"], field["lat"]
     det = store.detections
-    near = det[(det["ftype"] == AGRICULTURAL) & (live._km(lon, lat, det["lon"].to_numpy(), det["lat"].to_numpy()) <= radius_km)]
-    years = list(range(int(det["date"].dt.year.min()), int(det["date"].dt.year.max()) + 1))
-    cd = near.drop_duplicates(["ci", "cj", "date"])
-    m = cd.groupby([cd["date"].dt.year, cd["date"].dt.month]).size()
-    matrix = [[int(m.get((y, mo), 0)) for mo in range(1, 13)] for y in years]
-    week = ((cd["date"].dt.dayofyear - 1) // 7).clip(upper=51)
-    n_years = max(1, len(set(cd["date"].dt.year)))
-    weekly = [round(float((week == k).sum()) / n_years, 2) for k in range(52)]
+    circle = det[live._km(lon, lat, det["lon"].to_numpy(), det["lat"].to_numpy()) <= radius_km]
+    end = det["date"].max()
+
+    # Monthly conversion factor for this circle (all fire types, as the model is calibrated).
+    hm = harmonised.monthly(circle, False, end)
+    conv = hm[hm["source"] == "converted"]
+    factor = {(int(r.year), int(r.month)): (r.value / r.modis if r.modis else 0.0) for r in conv.itertuples()}
+
+    agr = circle[circle["ftype"] == AGRICULTURAL]
+    after = agr["date"] >= harmonised.JOIN
+    # From Feb 2012: VIIRS cell-days, NOAA-20 days weighted 0.953.
+    v = agr[after & (agr["sensor"] == VIIRS)].drop_duplicates(["ci", "cj", "date"])
+    vw = pd.Series(np.where(v["sat"].astype(str).str.upper().isin(harmonised.NOAA20), harmonised.N20_FACTOR, 1.0), index=v.index)
+    # Before: MODIS cell-days per satellite x the month's factor.
+    m = agr[~after & (agr["sensor"] == MODIS) & (agr["date"].dt.year >= harmonised.FIRST_YEAR)].drop_duplicates(["ci", "cj", "date", "sat"])
+    mw = pd.Series([factor.get((d.year, d.month), 0.0) for d in m["date"]], index=m.index, dtype=float)
+    days = pd.concat([v["date"], m["date"]])
+    weights = pd.concat([vw, mw])
+
+    years = list(range(harmonised.FIRST_YEAR, int(end.year) + 1))
+    by_month = weights.groupby([days.dt.year.to_numpy(), days.dt.month.to_numpy()]).sum()
+    matrix = [[round(float(by_month.get((y, mo), 0.0)), 1) for mo in range(1, 13)] for y in years]
+    converted = [[pd.Timestamp(y, mo, 1) < harmonised.JOIN for mo in range(1, 13)] for y in years]
+    week = ((days.dt.dayofyear - 1) // 7).clip(upper=51).to_numpy()
+    n_years = max(1, len(years) - (0 if end.month == 12 and end.day == 31 else 1))
+    weekly = [round(float(weights[week == k].sum()) / n_years, 2) for k in range(52)]
     top = sorted(range(52), key=lambda k: -weekly[k])[:3]
     return {
         "radius_km": radius_km,
         "years": years,
         "matrix": matrix,
-        "monthly": [int(sum(r[mo] for r in matrix)) for mo in range(12)],
+        "converted": converted,
+        "unit": "agricultural fire cell-days (VIIRS scale)",
+        "monthly": [round(sum(r[mo] for r in matrix), 1) for mo in range(12)],
         "weekly": weekly,
         "peak_weeks": top,
-        "total": int(len(cd)),
+        "total": round(float(weights.sum())),
     }

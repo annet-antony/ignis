@@ -1,20 +1,25 @@
 // Shared colours and wording for the responder view.
 
 export const LEVELS = ['Low', 'Moderate', 'High', 'Very high', 'Extreme']
+// Colour-blind safe: blue for low, then lightness falls from light amber to dark
+// red, so the order reads correctly without telling hues apart (no red/green pair).
 export const LEVEL_RGB = {
-  Low: [34, 197, 94],
-  Moderate: [234, 179, 8],
-  High: [249, 115, 22],
-  'Very high': [220, 38, 38],
-  Extreme: [127, 29, 29],
+  Low: [69, 117, 180],
+  Moderate: [242, 183, 5],
+  High: [232, 89, 12],
+  'Very high': [190, 30, 30],
+  Extreme: [100, 10, 30],
 }
 export const levelColor = (level) => LEVEL_RGB[level] ?? [148, 163, 184]
 export const levelHex = (level) => `rgb(${levelColor(level).join(',')})`
+// Darker shades of the same ramp for text on white (light amber is too faint as text).
+const LEVEL_TEXT = { Low: '#2c5a94', Moderate: '#8a6500', High: '#b8460a', 'Very high': '#a01818', Extreme: '#640a1e' }
+export const levelTextHex = (level) => LEVEL_TEXT[level] ?? '#475569'
 
 export const ACTION_COLORS = {
-  'Evacuate now': [220, 38, 38],
-  'Prepare to evacuate': [249, 115, 22],
-  Monitor: [234, 179, 8],
+  'Evacuate now': [190, 30, 30],
+  'Prepare to evacuate': [232, 89, 12],
+  Monitor: [242, 183, 5],
   'No action': [148, 163, 184],
 }
 

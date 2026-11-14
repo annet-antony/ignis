@@ -40,12 +40,14 @@ from scipy.sparse.csgraph import connected_components
 log = logging.getLogger(__name__)
 
 WILDFIRE, AGRICULTURAL, INDUSTRIAL, URBAN, UNCERTAIN = 0, 1, 2, 3, 4
+# Colour-blind safe (Paul Tol, "vibrant"): no red/green pair; distinct under
+# deuteranopia, protanopia and tritanopia.
 TYPES = [
-    {"id": WILDFIRE, "key": "wildfire", "label": "Wildfire", "color": "#dc2626"},
-    {"id": AGRICULTURAL, "key": "agricultural", "label": "Agricultural burn", "color": "#84cc16"},
-    {"id": INDUSTRIAL, "key": "industrial", "label": "Industrial / static source", "color": "#a855f7"},
-    {"id": URBAN, "key": "urban", "label": "Urban / built-up", "color": "#38bdf8"},
-    {"id": UNCERTAIN, "key": "uncertain", "label": "Uncertain", "color": "#cbd5e1"},
+    {"id": WILDFIRE, "key": "wildfire", "label": "Wildfire", "color": "#CC3311"},
+    {"id": AGRICULTURAL, "key": "agricultural", "label": "Agricultural burn", "color": "#009988"},
+    {"id": INDUSTRIAL, "key": "industrial", "label": "Industrial / static source", "color": "#0077BB"},
+    {"id": URBAN, "key": "urban", "label": "Urban / built-up", "color": "#33BBEE"},
+    {"id": UNCERTAIN, "key": "uncertain", "label": "Uncertain", "color": "#BBBBBB"},
 ]
 
 FINE = 0.01  # event / persistence cell, degrees (~1 km)

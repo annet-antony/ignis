@@ -198,10 +198,24 @@ def _city(name):
     return 0.0, 0.0
 
 
+_static_cells: set = set()
+
+
+def set_static_cells(cells: set) -> None:
+    """Industrial ~1 km cells from the archive (data.industrial_cells): the live feed has no type flag."""
+    global _static_cells
+    _static_cells = set(cells)
+
+
 def live_fires(area, land_filter=None) -> dict:
     data = _firms_all()
     now = datetime.now(timezone.utc)
     rows = data["rows"]
+    if _static_cells and rows:
+        from .data import in_cells
+
+        ind = in_cells(np.array([r["lon"] for r in rows]), np.array([r["lat"] for r in rows]), _static_cells)
+        rows = [r for r, bad in zip(rows, ind) if not bad]
     if land_filter is not None:
         rows = [r for r in rows if land_filter(r["lon"], r["lat"])]
     italy_total = len(rows)

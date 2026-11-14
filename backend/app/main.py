@@ -20,27 +20,44 @@ from .data import GRID_DEG, MODIS, VIIRS, FireStore
 from .geo import Area
 from .analytics import comparison, side_analytics
 from .wind import MAX_DAYS as MAX_WIND_DAYS, WindError, wind_grid
-from . import burns, burnscar, climate, farm, firetype, harmonised, hexcompare, landcover, live, risk
+from . import burns, burnscar, climate, farm, firetype, harmonised, hexcompare, landcover, live, risk, updater
 
 logging.basicConfig(level=logging.INFO)
+log = logging.getLogger("ignis")
 
 store: FireStore | None = None
 land_cells: set[tuple[int, int]] = set()
 
 
-@asynccontextmanager
-async def lifespan(_: FastAPI):
+def _use_store(new: FireStore) -> None:
+    """Make `new` the fire record everywhere (startup, and after each NOAA-20 update)."""
     global store
-    store = FireStore.load()
-    harmonised.set_snpp_days(store.detections)
-    harmonised.set_region_overlap(store.detections)  # local calibration for small areas
-    landcover.ensure_population()  # one-time background download
+    harmonised.set_snpp_days(new.detections)
+    harmonised.set_region_overlap(new.detections)  # local calibration for small areas
+    live.set_static_cells(new.static_cells)  # industrial cells: the live feed has no type flag
     # Where Italy has burned before (0.1 degree cells, plus neighbours): live
     # detections outside it (North Africa, the sea) are dropped.
-    ci = np.floor(store.cell_days["lat"].to_numpy() / 0.1).astype(int)
-    cj = np.floor(store.cell_days["lon"].to_numpy() / 0.1).astype(int)
+    ci = np.floor(new.cell_days["lat"].to_numpy() / 0.1).astype(int)
+    cj = np.floor(new.cell_days["lon"].to_numpy() / 0.1).astype(int)
     known = set(zip(ci.tolist(), cj.tolist()))
     land_cells.update((a + da, b + db) for a, b in known for da in (-1, 0, 1) for db in (-1, 0, 1))
+    store = new
+    # Results computed from the old record are stale now.
+    risk._ctx_cache.clear()
+    hexcompare._cache.clear()
+    burnscar._cache.clear()
+
+
+def _reload_store() -> None:
+    _use_store(FireStore.load())
+    log.info("Fire record reloaded: data to %s", store.cell_days["date"].max().date())
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    _use_store(FireStore.load())
+    landcover.ensure_population()  # one-time background download
+    updater.start(_reload_store)  # NOAA-20 every 3 hours
     yield
 
 
@@ -141,6 +158,7 @@ def meta(_: str = Depends(current_role)):
         "fire_types": firetype.TYPES,
         "fire_type_rules": firetype.RULES,
         "fire_type_summary": store.fire_types,
+        "live_update": updater.status(),
     }
 
 

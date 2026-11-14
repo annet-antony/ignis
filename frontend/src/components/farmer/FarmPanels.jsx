@@ -244,13 +244,13 @@ export function NeighboursCalendar({ cal, crop }) {
   return (
     <Section title="When the neighbours burn" defaultOpen={false}>
       <p className="past-intro">
-        Agricultural burns seen by NASA satellites within {cal.radius_km} km of your field since {cal.years[0]} ({fmt(cal.total)} burning cells,
-        classified from land cover, size and season). Busiest weeks: {peak.join(', ')}.
+        Agricultural burns seen by NASA satellites within {cal.radius_km} km of your field since {cal.years[0]} (about {fmt(cal.total)} burning
+        cells on the VIIRS scale; dashed months before 2012 are converted from MODIS, as in the scientist view). Busiest weeks: {peak.join(', ')}.
         {c && <> Usual window for {c.name.toLowerCase()}: {c.months.map((m) => MONTHS[m - 1]).join(', ')}.</>}
       </p>
       <div className="stats-cols">
         <Panel title="Agricultural burns nearby, by year and month">
-          <MonthMatrix years={cal.years} values={cal.matrix} color="#65a30d" />
+          <MonthMatrix years={cal.years} values={cal.matrix} converted={cal.converted} unit={cal.unit} color="#65a30d" />
         </Panel>
         <Panel title="An average year, week by week">
           <BarChart labels={weekLabels} series={[{ name: 'Burning cells per week', values: cal.weekly, color: '#65a30d' }]} />

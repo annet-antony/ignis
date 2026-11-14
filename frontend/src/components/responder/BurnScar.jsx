@@ -1,10 +1,11 @@
 import { Section } from '../analytics/Panel.jsx'
 import { fmtNum } from './riskStyle.js'
 
+// Same colour-blind safe ramp as the fire risk (lighter = lower).
 export const SCAR_COLORS = {
-  High: [185, 28, 28],
-  Moderate: [234, 88, 12],
-  Low: [234, 179, 8],
+  High: [190, 30, 30],
+  Moderate: [232, 89, 12],
+  Low: [242, 183, 5],
   'Very low': [148, 163, 184],
 }
 const hex = (l) => `rgb(${SCAR_COLORS[l].join(',')})`

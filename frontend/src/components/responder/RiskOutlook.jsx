@@ -1,6 +1,6 @@
 import { Panel, Section } from '../analytics/Panel.jsx'
 import { BarChart, LineChart, MONTHS } from '../analytics/charts.jsx'
-import { dayName, driverText, fmtNum, levelHex, shortDate } from './riskStyle.js'
+import { dayName, driverText, fmtNum, levelHex, levelTextHex, shortDate } from './riskStyle.js'
 
 // Half-circle gauge for a 0-100 score.
 function Gauge({ score, level }) {
@@ -77,7 +77,7 @@ export default function RiskOutlook({ risk, loading, error, dayIdx, setDayIdx, s
     <Section title="7-day fire risk (AI forecast)">
       <div className={`risk-days ${loading ? 'is-loading' : ''}`} role="tablist">
         {days.map((x, i) => (
-          <button key={x.date} role="tab" aria-selected={i === dayIdx} className={`risk-day ${i === dayIdx ? 'on' : ''}`} onClick={() => setDayIdx(i)} style={{ '--lvl': levelHex(x.level) }}>
+          <button key={x.date} role="tab" aria-selected={i === dayIdx} className={`risk-day ${i === dayIdx ? 'on' : ''}`} onClick={() => setDayIdx(i)} style={{ '--lvl': levelHex(x.level), '--lvl-text': levelTextHex(x.level) }}>
             <span className="rd-name">{i === 0 ? 'Tomorrow' : dayName(x.date)}</span>
             <span className="rd-date">{shortDate(x.date)}</span>
             <strong>{Math.round(x.score)}</strong>
@@ -96,10 +96,10 @@ export default function RiskOutlook({ risk, loading, error, dayIdx, setDayIdx, s
           <div className="risk-focus-body">
             <Gauge score={d.score} level={d.level} />
             <div>
-              <strong className="risk-score" style={{ color: levelHex(d.level) }}>{Math.round(d.score)}<small>/100</small></strong>
+              <strong className="risk-score" style={{ color: levelTextHex(d.level) }}>{Math.round(d.score)}<small>/100</small></strong>
               <p>Riskier than {Math.round(d.score)}% of all days on record here.</p>
               <p>Chance of at least one fire: <b>{Math.round(d.p_fire * 100)}%</b>; expected burning 5 km cells: <b>{fmtNum(d.expected, 2)}</b> (likely {fmtNum(d.low, 1)}–{fmtNum(d.high, 1)}).</p>
-              {sc && <p className="what-if-line">What-if: <b style={{ color: levelHex(sc.level) }}>{Math.round(sc.score)} · {sc.level}</b> ({sc.score >= d.score ? '+' : ''}{Math.round(sc.score - d.score)})</p>}
+              {sc && <p className="what-if-line">What-if: <b style={{ color: levelTextHex(sc.level) }}>{Math.round(sc.score)} · {sc.level}</b> ({sc.score >= d.score ? '+' : ''}{Math.round(sc.score - d.score)})</p>}
             </div>
           </div>
           <h4>Why: compared with a usual {MONTHS[month]} day</h4>

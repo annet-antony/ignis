@@ -8,11 +8,11 @@ function EffisCheck({ check }) {
   const said = check.rules_said
   const total = check.detections_in_perimeters || 1
   const rows = [
-    ['wildfire', 'Wildfire', '#dc2626'],
-    ['uncertain', 'Uncertain', '#cbd5e1'],
-    ['agricultural', 'Agricultural burn', '#84cc16'],
-    ['industrial', 'Industrial / static', '#a855f7'],
-    ['urban', 'Urban / built-up', '#38bdf8'],
+    ['wildfire', 'Wildfire', '#CC3311'],
+    ['uncertain', 'Uncertain', '#BBBBBB'],
+    ['agricultural', 'Agricultural burn', '#009988'],
+    ['industrial', 'Industrial / static', '#0077BB'],
+    ['urban', 'Urban / built-up', '#33BBEE'],
   ].filter(([k]) => said[k])
   return (
     <div className="stats-card">

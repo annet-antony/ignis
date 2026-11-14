@@ -9,7 +9,9 @@ For each hexagon (a polygon in lon/lat) and the selected period:
   rule: from Feb 2012 the union of VIIRS 375 m fire-pixel footprints inside the
   hexagon; before that the MODIS (~1 km) footprint converted with the region's
   VIIRS/MODIS footprint ratio, measured on 2013-2025 when both flew (with its
-  10-90% range). Active-fire pixels flag where fire was seen, not the exact
+  10-90% range), times the hexagon's own local factor on those years
+  (footprint_calibration.py: held-out error 52.8% -> 50.6% for ~94 km2 areas,
+  40.3% -> 36.7% for ~377 km2). Active-fire pixels flag where fire was seen, not the exact
   scar, so this is an estimate.
 - Fire history: in how many years since 2001 the hexagon had fires (recurrence).
 - Terrain (Copernicus DEM GLO-30): elevation, slope, share of steep ground,
@@ -29,6 +31,8 @@ Then a few comparative sentences that say what differs most.
 from __future__ import annotations
 
 import json
+import os
+from functools import lru_cache
 import logging
 import math
 import threading
@@ -58,13 +62,16 @@ FIRST_YEAR = 2001
 # 2013-2025 (both sensors flying, industrial sources excluded), with the 10th and
 # 90th percentiles of the yearly ratios. MODIS pixels are ~1 km, VIIRS 375 m, so
 # the same fires leave a MODIS footprint about twice as large.
-FOOTPRINT_RATIO = {
-    "North": (0.43, 0.35, 0.50),
-    "Centre": (0.44, 0.38, 0.50),
-    "South": (0.52, 0.50, 0.56),
-    "Sardinia": (0.40, 0.35, 0.47),
-    "Sicily": (0.48, 0.44, 0.60),
-}
+FOOTPRINT_PATH = os.path.join(os.path.dirname(__file__), "..", "..", "data", "harmonization", "footprint_calibration.json")
+OVERLAP_END = "2025-12-31"
+
+
+@lru_cache(maxsize=1)
+def _footprint_cal() -> dict:
+    """Region ratios (with 10-90% range) and the local-factor constant, from
+    data/harmonization/footprint_calibration.py (tested on held-out years)."""
+    with open(FOOTPRINT_PATH, encoding="utf-8") as f:
+        return json.load(f)
 
 _cache: dict = {}  # one entry per hexagon and period
 _lock = threading.Lock()
@@ -95,16 +102,35 @@ def _footprint_km2(sel: pd.DataFrame, poly: PolygonArea, lat0: float) -> float:
     return float(poly.contains(cx, cy).sum() * PIX_KM2)
 
 
-def _burnt(sel: pd.DataFrame, poly: PolygonArea, lon: float, lat: float, area: float) -> dict:
+def _local_footprint_factor(store, poly: PolygonArea, lat: float, k: float, n0: float) -> tuple[float, float, float]:
+    """This area's own VIIRS / (k x MODIS) footprint on Feb 2012-2025, pulled toward 1 by n0 (km2).
+
+    Footprints are summed year by year, as in the calibration. Returns (f, viirs_km2, expected_km2)."""
+    ov = store.detections_in(poly.contains, JOIN.date().isoformat(), OVERLAP_END)
+    ov = ov[ov["ftype"] != INDUSTRIAL]
+    if not len(ov):
+        return 1.0, 0.0, 0.0
+    v = sum(_footprint_km2(g[g["sensor"] == VIIRS], poly, lat) for _, g in ov.groupby(ov["date"].dt.year))
+    m = sum(_footprint_km2(g[g["sensor"] == MODIS], poly, lat) for _, g in ov.groupby(ov["date"].dt.year))
+    return (v + n0) / (k * m + n0), v, k * m
+
+
+def _burnt(sel: pd.DataFrame, poly: PolygonArea, lon: float, lat: float, area: float, store=None) -> dict:
     """Burnt footprint on the VIIRS scale (see the module notes)."""
     after = sel["date"] >= JOIN
     observed = _footprint_km2(sel[after & (sel["sensor"] == VIIRS)], poly, lat)
     modis_before = _footprint_km2(sel[~after & (sel["sensor"] == MODIS)], poly, lat)
     region = str(region_of(np.array([lon]), np.array([lat]))[0])
-    k, k_lo, k_hi = FOOTPRINT_RATIO[region]
-    km2 = min(observed + modis_before * k, area)
-    lo = min(observed + modis_before * k_lo, area)
-    hi = min(observed + modis_before * k_hi, area)
+    cal = _footprint_cal()
+    r = cal["region_ratio"][region]
+    k, k_lo, k_hi = r["k"], r["p10"], r["p90"]
+    f, f_v, f_e = (1.0, 0.0, 0.0)
+    if modis_before and store is not None:
+        # Small-area calibration: this hexagon's own footprint ratio on the overlap years.
+        f, f_v, f_e = _local_footprint_factor(store, poly, lat, k, cal["n0_km2"])
+    km2 = min(observed + modis_before * k * f, area)
+    lo = min(observed + modis_before * k_lo * f, area)
+    hi = min(observed + modis_before * k_hi * f, area)
     source = (
         "none" if not km2
         else "VIIRS observed" if not modis_before
@@ -117,7 +143,8 @@ def _burnt(sel: pd.DataFrame, poly: PolygonArea, lon: float, lat: float, area: f
         "hi": round(hi, 2),
         "source": source,
         "converted": bool(modis_before),
-        "ratio": {"region": region, "k": k, "lo": k_lo, "hi": k_hi} if modis_before else None,
+        "ratio": {"region": region, "k": k, "lo": k_lo, "hi": k_hi, "local": round(f, 2),
+                  "local_viirs_km2": round(f_v, 1), "local_expected_km2": round(f_e, 1)} if modis_before else None,
     }
 
 
@@ -280,7 +307,7 @@ def _profile(store, coords, start: date, end: date, quick: bool = False) -> dict
     lon, lat = (w + e) / 2, (s + n) / 2
     sel = join_rule(store.detections_in(poly.contains, start.isoformat(), end.isoformat()))
     area = _area_km2(poly.coords)
-    b = _burnt(sel, poly, lon, lat, area)
+    b = _burnt(sel, poly, lon, lat, area, None if quick else store)
     burnt = b["km2"]
     fire = _fire(sel, start, end)
     with ThreadPoolExecutor(max_workers=3) as ex:  # the remote reads at once

@@ -1,6 +1,6 @@
 import { Panel, Section } from '../analytics/Panel.jsx'
 import { BarChart } from '../analytics/charts.jsx'
-import { dayName, levelHex, shortDate } from './riskStyle.js'
+import { dayName, levelTextHex, shortDate } from './riskStyle.js'
 
 export const NEUTRAL = { temp: 0, rh: 0, wind: 1, dry: false, rain: [0, 0, 0, 0, 0, 0, 0], ignitions: 1 }
 
@@ -87,7 +87,7 @@ export default function WhatIf({ risk, scenario, setScenario, result, loading })
       </div>
       {res && (
         <div className="whatif-summary">
-          <div><span>Peak risk</span><strong>{Math.round(peak(base))} → <b style={{ color: levelHex(res.reduce((a, b) => (b.score > a.score ? b : a)).level) }}>{Math.round(peak(res))}</b></strong></div>
+          <div><span>Peak risk</span><strong>{Math.round(peak(base))} → <b style={{ color: levelTextHex(res.reduce((a, b) => (b.score > a.score ? b : a)).level) }}>{Math.round(peak(res))}</b></strong></div>
           <div><span>Days at High or worse</span><strong>{high(base)} → <b>{high(res)}</b></strong></div>
           <div><span>Expected fire cells this week</span><strong>{base.reduce((a, d) => a + d.expected, 0).toFixed(1)} → <b>{res.reduce((a, d) => a + d.expected, 0).toFixed(1)}</b></strong></div>
           <div><span>Chance of ≥1 fire on the worst day</span><strong>{Math.round(Math.max(...base.map((d) => d.p_fire)) * 100)}% → <b>{Math.round(Math.max(...res.map((d) => d.p_fire)) * 100)}%</b></strong></div>

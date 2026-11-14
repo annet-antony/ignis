@@ -18,7 +18,7 @@ from __future__ import annotations
 import glob
 import logging
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import numpy as np
 import pandas as pd
@@ -34,6 +34,8 @@ DATA_DIR = os.environ.get(
     "ASTROBOO_DATA_DIR",
     os.path.join(os.path.dirname(__file__), "..", "..", "data", "raw"),
 )
+# NOAA-20 detections added every 3 hours after the stored files (updater.py).
+LIVE_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "data", "state", "live")
 
 
 def _confidence_class(df: pd.DataFrame, sensor: int) -> pd.Series:
@@ -150,16 +152,52 @@ def _mask_fixed_sources(det: pd.DataFrame, cell: float = 0.02) -> pd.DataFrame:
     return det[~hit].reset_index(drop=True)
 
 
+STATIC_CELL = 0.01  # ~1 km
+
+
+def industrial_cells(det: pd.DataFrame) -> set:
+    """~1 km cells the archive flags again and again as static land sources (type 2:
+    refineries, steel works, factories) and where those flags are most detections.
+
+    Near-real-time files have no type column, so their detections in these cells are
+    dropped. Tight on purpose: one cell, no neighbours, VIIRS-flagged 3+ times (or MODIS
+    20+ times), and at least half of the cell's archive detections flagged static."""
+    typed = det[det["src_type"].notna()]
+    if typed.empty:
+        return set()
+    ci = np.floor(typed["lat"].to_numpy() / STATIC_CELL).astype(int)
+    cj = np.floor(typed["lon"].to_numpy() / STATIC_CELL).astype(int)
+    t = pd.DataFrame({"i": ci, "j": cj, "static": (typed["src_type"] == 2).to_numpy(), "viirs": (typed["sensor"] == VIIRS).to_numpy()})
+    g = t.groupby(["i", "j"])
+    stats = pd.DataFrame({
+        "n": g.size(),
+        "static": g["static"].sum(),
+        "sv": t[t["static"] & t["viirs"]].groupby(["i", "j"]).size(),
+        "sm": t[t["static"] & ~t["viirs"]].groupby(["i", "j"]).size(),
+    }).fillna(0)
+    keep = ((stats["sv"] >= 3) | (stats["sm"] >= 20)) & (stats["static"] >= 0.5 * stats["n"])
+    return set(stats.index[keep])
+
+
+def in_cells(lon: np.ndarray, lat: np.ndarray, cells: set) -> np.ndarray:
+    if not cells or not len(lon):
+        return np.zeros(len(lon), bool)
+    ci = np.floor(np.asarray(lat) / STATIC_CELL).astype(int)
+    cj = np.floor(np.asarray(lon) / STATIC_CELL).astype(int)
+    return np.fromiter(((a, b) in cells for a, b in zip(ci.tolist(), cj.tolist())), bool, len(ci))
+
+
 @dataclass
 class FireStore:
     detections: pd.DataFrame  # harmonized detections (low confidence removed)
     cell_days: pd.DataFrame  # one row per grid cell per burning day
     raw_counts: dict
     fire_types: dict
+    static_cells: set = field(default_factory=set)  # industrial ~1 km cells (see industrial_cells)
 
     @classmethod
     def load(cls) -> "FireStore":
-        files = sorted(glob.glob(os.path.join(DATA_DIR, "*.csv")))
+        files = sorted(glob.glob(os.path.join(DATA_DIR, "*.csv"))) + sorted(glob.glob(os.path.join(LIVE_DIR, "*.csv")))
         kinds = {f: _sensor_of(f) for f in files}
         modis = _load_sensor([f for f, k in kinds.items() if k == MODIS], MODIS)
         viirs = _load_sensor([f for f, k in kinds.items() if k == VIIRS], VIIRS)
@@ -171,6 +209,10 @@ class FireStore:
         # Static land sources (refineries, factories) are kept aside: they are not
         # vegetation fires, but they tell the classifier where industry burns.
         static_points = det.loc[det["src_type"] == 2, ["lon", "lat", "sensor"]]
+        static_cells = industrial_cells(det)
+        hit = det["src_type"].isna().to_numpy() & in_cells(det["lon"].to_numpy(), det["lat"].to_numpy(), static_cells)
+        log.info("Industrial cells: %d; masked %d untyped near-real-time detections in them", len(static_cells), int(hit.sum()))
+        det = det[~hit]
         det = det[det["src_type"].isna() | (det["src_type"] == 0)]
         det = det[det["conf"] != "low"].drop(columns="src_type").reset_index(drop=True)
         det["ftype"], type_summary = classify(det, static_points)
@@ -186,7 +228,7 @@ class FireStore:
         cd["lon"] = (cd["cj"] + 0.5) * GRID_DEG
         cd = cd.sort_values("date").reset_index(drop=True)
         log.info("Loaded %s detections -> %s fire cell-days", len(det), len(cd))
-        return cls(detections=det, cell_days=cd, raw_counts=raw_counts, fire_types=type_summary)
+        return cls(detections=det, cell_days=cd, raw_counts=raw_counts, fire_types=type_summary, static_cells=static_cells)
 
     def detections_in(self, inside, start: str, end: str) -> pd.DataFrame:
         """Detections in [start, end] (dates, inclusive) for which inside(lon, lat) is true.
