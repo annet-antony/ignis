@@ -1,0 +1,63 @@
+{
+  "name": "MODIS-to-VIIRS harmonisation v3 (guarded blend)",
+  "version": "3.0",
+  "parts": {
+    "nb": "harmonization_model_v2.json (negative binomial per region, monthly)",
+    "gbm": "gbm_quarter_month.joblib (Poisson gradient boosting on quarter-months, summed to the month)"
+  },
+  "blend": "harmonised = (1-g)*NB + g*GBM, g = 0.5*clip((max-x)/(max-q90),0,1), x = monthly Aqua+Terra cell-days",
+  "guard": {
+    "q90": {
+      "Centre": 35.0,
+      "North": 70.0,
+      "Sardinia": 25.8,
+      "Sicily": 224.6,
+      "South": 256.8
+    },
+    "max": {
+      "Centre": 166.0,
+      "North": 237.0,
+      "Sardinia": 54.0,
+      "Sicily": 476.0,
+      "South": 995.0
+    }
+  },
+  "gbm_features": [
+    "reg",
+    "month",
+    "lx",
+    "m_sin",
+    "m_cos",
+    "T2M",
+    "RH2M",
+    "WS2M",
+    "GWETTOP"
+  ],
+  "gbm_params": {
+    "loss": "poisson",
+    "max_iter": 150,
+    "learning_rate": 0.05,
+    "max_depth": 3,
+    "min_samples_leaf": 15,
+    "l2_regularization": 1.0,
+    "random_state": 0
+  },
+  "region_codes": {
+    "Centre": 0,
+    "North": 1,
+    "Sardinia": 2,
+    "Sicily": 3,
+    "South": 4
+  },
+  "weather": "NASA POWER monthly means: T2M, RH2M, WS2M, GWETTOP (region average)",
+  "quarter_month": "days 1-7, 8-14, 15-21, 22-end",
+  "training": "2012-02 to 2025-12",
+  "dispersion_for_predictive_interval": {
+    "Centre": 0.2,
+    "North": 0.2,
+    "Sardinia": 0.1,
+    "Sicily": 0.1,
+    "South": 0.1
+  },
+  "sklearn_version": "1.9.1"
+}

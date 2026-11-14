@@ -36,6 +36,18 @@ fire responders and farmers.
 - **Export:** each chart as PNG, SVG or CSV; the whole selection as CSV.
 - **Backend:** `/api/analytics`.
 
+## Part 4 of 10: MODIS-VIIRS harmonisation (model v3.1)
+
+- **One record on the VIIRS (Suomi-NPP) scale, 2003 to today:** VIIRS observed from Feb 2012; MODIS
+  (Aqua + Terra) converted before that by a per-region model calibrated on 2012-2025
+  (`data/harmonization/`). Any area gets its region's monthly conversion, scaled to its own MODIS fires.
+- **NOAA-20:** after Suomi-NPP's end (Oct 2026) and on its outage days, NOAA-20 counts x 0.953 continue the
+  record; NOAA-20 is otherwise left out so fires are not double-counted. Near-real-time detections at
+  volcanoes (Etna, Stromboli) are masked.
+- **Dashboard:** harmonised yearly chart with the 80% prediction band and the straight splice for contrast,
+  harmonised calendar, and a Harmonisation panel (2012 step test, reliability tier, validation figures).
+- **Type of analytics:** harmonised MODIS + VIIRS (2003 on) or VIIRS only (2012 on).
+
 ## Run it
 
 ```

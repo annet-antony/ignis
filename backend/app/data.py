@@ -109,6 +109,45 @@ def _load_sensor(files: list[str], sensor: int) -> pd.DataFrame:
     return out
 
 
+SNPP_SATS = {"N", "SNPP", "NPP", "S-NPP", "SUOMI NPP"}
+NOAA20_SATS = {"1", "N20", "NOAA-20", "NOAA20", "J1", "NOAA 20"}
+
+
+def _one_viirs_stream(det: pd.DataFrame) -> pd.DataFrame:
+    """VIIRS on the Suomi-NPP record: NOAA-20 detections are kept only on days with no
+    S-NPP data anywhere (outages, and since S-NPP ended in Oct 2026). The harmonisation
+    model is on the S-NPP scale; its 0.953 NOAA-20 factor is applied when counting."""
+    if "sat" not in det:
+        return det
+    sat = det["sat"].astype(str).str.upper()
+    viirs = det["sensor"] == VIIRS
+    snpp_days = set(det.loc[viirs & sat.isin(SNPP_SATS), "date"].unique())
+    drop = viirs & sat.isin(NOAA20_SATS) & det["date"].isin(snpp_days)
+    if drop.any():
+        log.info("NOAA-20: %d detections on S-NPP days left out, %d on S-NPP gap days kept",
+                 int(drop.sum()), int((viirs & sat.isin(NOAA20_SATS) & ~drop).sum()))
+    return det[~drop].reset_index(drop=True)
+
+
+def _mask_fixed_sources(det: pd.DataFrame, cell: float = 0.02) -> pd.DataFrame:
+    """Near-real-time files have no type column, so volcanoes (Etna, Stromboli, Vulcano)
+    would count as fires. Drop untyped detections in ~2 km cells (and their neighbours)
+    that the archive flags as volcanic (type 1). Industrial sites are not masked: a
+    6 km box around every flagged site also removes real farm fires."""
+    flagged = det[det["src_type"] == 1]
+    untyped = det["src_type"].isna()
+    if flagged.empty or not untyped.any():
+        return det
+    fi = np.floor(flagged["lat"].to_numpy() / cell).astype(int)
+    fj = np.floor(flagged["lon"].to_numpy() / cell).astype(int)
+    bad = {(i + di, j + dj) for i, j in set(zip(fi.tolist(), fj.tolist())) for di in (-1, 0, 1) for dj in (-1, 0, 1)}
+    ui = np.floor(det["lat"].to_numpy() / cell).astype(int)
+    uj = np.floor(det["lon"].to_numpy() / cell).astype(int)
+    hit = untyped.to_numpy() & np.fromiter(((a, b) in bad for a, b in zip(ui.tolist(), uj.tolist())), bool, len(det))
+    log.info("Masked %d untyped near-real-time detections at volcanoes", int(hit.sum()))
+    return det[~hit].reset_index(drop=True)
+
+
 @dataclass
 class FireStore:
     detections: pd.DataFrame  # harmonized detections (low confidence removed)
@@ -124,6 +163,8 @@ class FireStore:
         log.info("Fire files: %s", {os.path.basename(f): ("MODIS" if k == MODIS else "VIIRS" if k == VIIRS else "skipped") for f, k in kinds.items()})
         raw_counts = {"modis": len(modis), "viirs": len(viirs)}
         det = pd.concat([modis, viirs], ignore_index=True)
+        det = _one_viirs_stream(det)
+        det = _mask_fixed_sources(det)
         det = det[det["src_type"].isna() | (det["src_type"] == 0)]
         det = det[det["conf"] != "low"].drop(columns="src_type").reset_index(drop=True)
 

@@ -28,6 +28,12 @@ const periodLabel = (a, b) => (a === b ? fmtDay(a) : `${fmtDay(a)} – ${fmtDay(
 const daysBetween = (a, b) => (a && b ? Math.round((Date.parse(b) - Date.parse(a)) / 864e5) + 1 : 0)
 const addDays = (iso, n) => new Date(Date.parse(iso) + n * 864e5).toISOString().slice(0, 10)
 
+// Which detections the analytics dashboard uses.
+const DATASETS = [
+  { id: 'viirs', label: 'Use VIIRS Data only (2012 onwards)' },
+  { id: 'harmonized', label: 'Use Harmonized (MODIS+VIIRS) Data (2003 - Present)' },
+]
+
 const LAYER_OPTIONS = [
   { id: 'points', label: 'Glowing fires', hint: 'Sized by FRP, colored by age' },
   { id: 'heat', label: 'Heat', hint: 'Burning at the current time' },
@@ -141,7 +147,14 @@ export default function ScientistMap() {
         : null
 
   // Analytics shown below the timeline
-  const analyticsNote = analyticsNote0
+  const [dataset, setDataset] = useState('harmonized') // 'harmonized' | 'viirs'
+  const viirsStart = meta?.viirs_start
+  // VIIRS-only analytics cannot cover periods that end before the sensor started.
+  const viirsTooEarly =
+    dataset === 'viirs' && viirsStart && hasDates && ((to && to < viirsStart) || (caseId >= 8 && bTo && bTo < viirsStart))
+  const analyticsNote = viirsTooEarly
+    ? `VIIRS-only analytics start on ${viirsStart}. Pick dates from then on, or switch to harmonized data.`
+    : analyticsNote0
   const [analytics, setAnalytics] = useState(null)
   const [analyticsLoading, setAnalyticsLoading] = useState(false)
   const [analyticsError, setAnalyticsError] = useState(null)
@@ -234,12 +247,13 @@ export default function ScientistMap() {
   // One analytics request per selection: side A, plus side B when comparing
   // (B swaps in its own area and/or dates).
   const analyticsBody = useMemo(() => {
-    if (!caseId || !area) return null
+    if (!caseId || !area || viirsTooEarly) return null
     const side = (ar, s0, s1) => ({ area: ar, ...(s0 && s1 ? { start: s0, end: s1 } : {}) })
     const body = { a: side(caseId === 2 ? null : area, hasDates ? from : null, to) }
     if (caseId >= 5) body.b = side(cmpArea ? pickB.area : area, hasDates ? bFrom : null, bTo)
+    body.dataset = dataset
     return JSON.stringify(body)
-  }, [caseId, area, hasDates, from, to, cmpArea, pickB.area, bFrom, bTo])
+  }, [caseId, area, hasDates, from, to, cmpArea, pickB.area, bFrom, bTo, dataset, viirsTooEarly])
 
   useEffect(() => {
     if (!analyticsBody) {
@@ -418,6 +432,7 @@ export default function ScientistMap() {
     a: `${aArea} · ${aPeriod}`,
     b: comparing ? `${bArea} · ${bPeriod}` : null,
     aArea,
+    dataset: DATASETS.find((d) => d.id === dataset).label,
     // Short names for sentences: whatever differs between A and B.
     aShort: cmpArea && cmpPeriod ? `${aArea} (${aPeriod})` : cmpPeriod ? aPeriod : aArea,
     bShort: cmpArea && cmpPeriod ? `${bArea} (${bPeriod})` : cmpPeriod ? bPeriod : bArea,
@@ -442,6 +457,20 @@ export default function ScientistMap() {
 
       <div className={`workspace ${panelCollapsed ? 'panel-collapsed' : ''}`} style={{ '--panel-w': `${panelW}px` }}>
         <aside className={`panel ${panelOpen ? 'open' : ''}`}>
+          <Group title="Type of analytics">
+            <div className="radio-cards" role="radiogroup" aria-label="Type of analytics">
+              {DATASETS.map((d) => (
+                <label key={d.id} className={`radio-card ${dataset === d.id ? 'on' : ''}`}>
+                  <input type="radio" name="dataset" value={d.id} checked={dataset === d.id} onChange={() => setDataset(d.id)} />
+                  <span className="radio-dot" aria-hidden="true" />
+                  <span className="toggle-text">
+                    <strong>{d.label}</strong>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </Group>
+
           <Group title="Area of interest">
             <AreaPicker picker={pickA} slot="A" {...pickerProps} />
             <div className="compare-block">

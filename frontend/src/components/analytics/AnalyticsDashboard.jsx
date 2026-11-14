@@ -1,6 +1,7 @@
 import { COLOR_A, COLOR_B, BarChart, CalendarDaily, HourStrip, LineChart, MONTHS, MonthMatrix, RankBars, fmt } from './charts.jsx'
 import { Panel, ScopeContext, Section } from './Panel.jsx'
 import PastAnalysis from './PastAnalysis.jsx'
+import Harmonisation from './Harmonisation.jsx'
 
 // Short title for each of the 11 selection cases.
 export const CASES = {
@@ -157,6 +158,8 @@ export default function AnalyticsDashboard({ caseId, data, labels, loading, erro
   const sides = cmp ? [['A', a], ['B', b]] : [['', a]]
   const dayLabels = (s) => (s.daily ? s.daily.map((_, i) => (cmp && !sameDates ? `Day ${i + 1}` : fmtDay(addDay(s.start, i)).replace(/ \d{4}$/, ''))) : [])
   const d = comparison?.diffs ?? {}
+  const harm = Boolean(a.harmonisation)
+  const yrs = (s) => (s.yearly ?? []).filter((r) => r.cell_days != null)
 
   return (
     <ScopeContext.Provider value={labels.b ? `A: ${labels.a}  ·  B: ${labels.b}` : labels.a}>
@@ -167,7 +170,13 @@ export default function AnalyticsDashboard({ caseId, data, labels, loading, erro
         <div className="stats-scope">
           <span><b className="tag a">{cmp ? 'A' : 'Selection'}</b>{labels.a} · {fmt(a.area_km2)} km² · {fmt(a.days)} day{a.days === 1 ? '' : 's'}</span>
           {cmp && <span><b className="tag b">B</b>{labels.b} · {fmt(b.area_km2)} km² · {fmt(b.days)} day{b.days === 1 ? '' : 's'}</span>}
+          {data.dataset && <span><b className="tag data">Data</b>{data.dataset.label}{data.dataset.id === 'viirs' ? ` · from ${fmtDay(data.dataset.start)}` : ''}</span>}
         </div>
+        {data.dataset?.trimmed?.length > 0 && (
+          <p className="hint warn stats-note">
+            {data.dataset.trimmed.join(' and ')}'s period starts before VIIRS; analysed from {fmtDay(data.dataset.start)}.
+          </p>
+        )}
         {note && <p className="hint warn stats-note">{note}</p>}
       </header>
 
@@ -227,34 +236,42 @@ export default function AnalyticsDashboard({ caseId, data, labels, loading, erro
         )}
       </Section>
 
+      <Harmonisation sides={sides} />
 
       {/* 2. Fire patterns (charts chosen per case) */}
       <Section title="Fire patterns">
         <div className="stats-cols">
           {/* Long-term views: cases 1 and 5 */}
           {a.yearly && (
-            <Panel title={cmp ? 'Fire cell-days per year, per 1,000 km²' : 'Fire activity by year'} wide
-              note={`Fire cell-days count each ~5 km cell once per day, so years before and after the 2012 VIIRS start stay comparable.${a.trend ? ` Trend ${a.trend.years}: ${a.trend.pct_per_year >= 0 ? '+' : ''}${fmt(a.trend.pct_per_year, 1)}% per year${b?.trend ? ` (A) vs ${b.trend.pct_per_year >= 0 ? '+' : ''}${fmt(b.trend.pct_per_year, 1)}% (B)` : ''}.` : ''} The last year is partial.`}>
+            <Panel title={cmp ? `Fire cell-days per year, per 1,000 km²${harm ? ' (harmonised)' : ''}` : harm ? 'Fire activity by year (harmonised, VIIRS scale)' : 'Fire activity by year'} wide
+              note={`${harm ? 'Before Feb 2012: MODIS converted to the VIIRS scale (shaded: 80% band); from Feb 2012: VIIRS observed. The grey dashed line is the straight splice of raw MODIS + VIIRS cell-days, with its false jump in 2012.' : 'Fire cell-days count each ~5 km cell once per day, so years before and after the 2012 VIIRS start stay comparable.'}${a.trend ? ` Trend ${a.trend.years}: ${a.trend.pct_per_year >= 0 ? '+' : ''}${fmt(a.trend.pct_per_year, 1)}% per year${b?.trend ? ` (A) vs ${b.trend.pct_per_year >= 0 ? '+' : ''}${fmt(b.trend.pct_per_year, 1)}% (B)` : ''}.` : ''} The last year is partial.`}>
               <LineChart
-                labels={a.yearly.map((r) => r.year)}
-                markers={a.yearly.some((r) => r.year === 2012) ? [{ index: a.yearly.findIndex((r) => r.year === 2012), label: 'VIIRS starts' }] : []}
+                labels={yrs(a).map((r) => r.year)}
+                markers={yrs(a).some((r) => r.year === 2012) ? [{ index: yrs(a).findIndex((r) => r.year === 2012), label: harm ? 'VIIRS observed →' : 'VIIRS starts' }] : []}
+                band={harm && !cmp ? { lo: yrs(a).map((r) => r.lo ?? r.cell_days), hi: yrs(a).map((r) => r.hi ?? r.cell_days), name: '80% band (converted)', color: 'rgba(234, 88, 12, 0.18)' } : undefined}
                 series={cmp
-                  ? sides.map(([k, s]) => ({ name: k, color: sideColor(k), values: s.yearly.map((r) => (1000 * r.cell_days) / s.area_km2) }))
-                  : [
-                      { name: 'Fire cell-days', color: COLOR_A, values: a.yearly.map((r) => r.cell_days) },
-                      { name: 'Detections', color: '#64748b', dashed: true, values: a.yearly.map((r) => r.detections) },
-                    ]}
+                  ? sides.map(([k, s]) => ({ name: k, color: sideColor(k), values: yrs(s).map((r) => (1000 * r.cell_days) / s.area_km2) }))
+                  : harm
+                    ? [
+                        { name: 'Harmonised fire cell-days', color: COLOR_A, values: yrs(a).map((r) => r.cell_days) },
+                        { name: 'Straight splice (raw)', color: '#94a3b8', dashed: true, values: yrs(a).map((r) => r.raw_cell_days ?? r.cell_days) },
+                      ]
+                    : [
+                        { name: 'Fire cell-days', color: COLOR_A, values: a.yearly.map((r) => r.cell_days) },
+                        { name: 'Detections', color: '#64748b', dashed: true, values: a.yearly.map((r) => r.detections) },
+                      ]}
               />
             </Panel>
           )}
           {longView && (
-            <Panel title={cmp ? 'Seasonal pattern, per 1,000 km²' : 'Seasonal pattern'} note="Average detections per calendar month over the years.">
+            <Panel title={cmp ? 'Seasonal pattern, per 1,000 km²' : 'Seasonal pattern'} note={a.seasonal_unit ? `Average ${a.seasonal_unit} per calendar month over the full years.` : 'Average detections per calendar month over the years.'}>
               <BarChart labels={MONTHS} series={sides.map(([k, s]) => ({ name: k || 'Average year', color: sideColor(k), values: cmp ? s.seasonal.map((v) => (1000 * v) / s.area_km2) : s.seasonal }))} />
             </Panel>
           )}
           {!cmp && a.month_matrix && (
-            <Panel title="Calendar: detections by year and month">
-              <MonthMatrix years={a.month_matrix.years} values={a.month_matrix.values} />
+            <Panel title={a.month_matrix.converted ? 'Calendar: fire activity by year and month (harmonised)' : 'Calendar: detections by year and month'}
+              note={a.month_matrix.converted ? `Fire cell-days on the VIIRS scale. Dashed cells (before Feb 2012) are converted from MODIS.${a.month_matrix.partial ? ` ${MONTHS[a.month_matrix.partial[1] - 1]} ${a.month_matrix.partial[0]} is incomplete (so far).` : ''}` : null}>
+              <MonthMatrix years={a.month_matrix.years} values={a.month_matrix.values} converted={a.month_matrix.converted} unit={a.month_matrix.unit} partial={a.month_matrix.partial} />
             </Panel>
           )}
 

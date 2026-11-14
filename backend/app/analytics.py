@@ -361,7 +361,47 @@ def era_comparison(all_det: pd.DataFrame, data_start: date, data_end: date, span
     return out
 
 
-def side_analytics(all_det: pd.DataFrame, area, start: date | None, end: date | None, data_start: date, data_end: date) -> dict:
+def _apply_harmonised(out: dict, harm: pd.DataFrame, s0: date, e0: date) -> None:
+    """Year and month views on the harmonised VIIRS-equivalent scale (model v3.1)."""
+    first = pd.Timestamp(s0.year, s0.month, 1)
+    h = harm[(pd.to_datetime(dict(year=harm["year"], month=harm["month"], day=1)) >= first)
+             & (pd.to_datetime(dict(year=harm["year"], month=harm["month"], day=1)) <= pd.Timestamp(e0))]
+    from .harmonised import yearly_band
+
+    by = yearly_band(h).rename(columns={"value": "v"})
+    for r in out["yearly"]:
+        y = r["year"]
+        if y in by.index:
+            b = by.loc[y]
+            r["raw_cell_days"] = r["cell_days"]
+            r["cell_days"] = _r(float(b.v), 0)
+            r["lo"], r["hi"] = _r(float(b.lo), 0), _r(float(b.hi), 0)
+            r["source"] = "converted" if b.conv >= 12 else "observed" if b.conv == 0 else "mixed"
+        else:  # 2000-2002: Terra only, outside the model
+            r["raw_cell_days"] = r["cell_days"]
+            r["cell_days"] = None
+            r["source"] = "not harmonised"
+    full = [r for r in out["yearly"] if not r["partial"] and r["cell_days"] is not None]
+    if full:
+        out["peak_year"] = max(full, key=lambda r: r["cell_days"])["year"]
+    years = [y for y in out["month_matrix"]["years"] if y in by.index]
+    hv = h.set_index(["year", "month"])
+    out["month_matrix"] = {
+        "years": years,
+        "values": [[_r(float(hv["value"].get((y, m), 0)), 0) for m in range(1, 13)] for y in years],
+        "converted": [[bool(hv["source"].get((y, m), "") == "converted") for m in range(1, 13)] for y in years],
+        "unit": "fire cell-days (VIIRS-equivalent)",
+        "partial": [e0.year, e0.month] if (pd.Timestamp(e0) + pd.Timedelta(days=1)).day != 1 else None,
+    }
+    full_years = [y for y in years if not any(r["year"] == y and r["partial"] for r in out["yearly"])]
+    if full_years:
+        moy = h[h["year"].isin(full_years)].groupby("month")["value"].sum().reindex(range(1, 13), fill_value=0) / len(full_years)
+        out["seasonal"] = [_r(float(v), 1) for v in moy.to_numpy()]
+        out["seasonal_unit"] = "fire cell-days (VIIRS-equivalent)"
+        out["peak_month"] = int(np.argmax(moy.to_numpy())) + 1
+
+
+def side_analytics(all_det: pd.DataFrame, area, start: date | None, end: date | None, data_start: date, data_end: date, harm: pd.DataFrame | None = None, harm_summary: dict | None = None) -> dict:
     """All modules for one side: an area (or None) over a period (or all history)."""
     has_dates = start is not None and end is not None
     s0, e0 = (start, end) if has_dates else (data_start, data_end)
@@ -467,7 +507,9 @@ def side_analytics(all_det: pd.DataFrame, area, start: date | None, end: date | 
         out["peak_year"] = max(full_years, key=lambda r: r["cell_days"])["year"] if len(sel) else None
         # Year x month matrix for the calendar heatmap of long periods.
         ym = sel.groupby([sel["date"].dt.year, sel["date"].dt.month]).size()
-        out["month_matrix"] = {"years": years, "values": [[int(ym.get((y, m), 0)) for m in range(1, 13)] for y in years]}
+        out["month_matrix"] = {"years": years, "values": [[int(ym.get((y, m), 0)) for m in range(1, 13)] for y in years], "unit": "detections"}
+        if harm is not None:
+            _apply_harmonised(out, harm, s0, e0)
 
     # Locations: top cells, recurring hotspots, and (for big areas) regions.
     if len(sel):
@@ -493,6 +535,9 @@ def side_analytics(all_det: pd.DataFrame, area, start: date | None, end: date | 
         out["cities"] = [{"name": k, "detections": int(v)} for k, v in cities.head(10).items()]
     else:
         out.update(top_cells=[], recurring_hotspots=0, regions=[], cities=[])
+
+    if harm_summary is not None:
+        out["harmonisation"] = harm_summary
 
     # Verdict against history (no dates: this year to date vs the same window before).
     if has_dates:

@@ -257,7 +257,7 @@ export function CalendarDaily({ start, values, color = COLOR_A, label }) {
 }
 
 // Years x months heatmap for long periods.
-export function MonthMatrix({ years, values, color = COLOR_A }) {
+export function MonthMatrix({ years, values, color = COLOR_A, converted, unit = 'detections', partial }) {
   const detail = useContext(DetailContext)
   const max = Math.max(1, ...values.flat())
   const cw = 26
@@ -275,8 +275,11 @@ export function MonthMatrix({ years, values, color = COLOR_A }) {
               <g key={j}>
                 <rect x={40 + j * (cw + 2)} y={14 + i * (ch + 2)} width={cw} height={ch} rx="2"
                   fill={v ? color : 'var(--surface-2)'} opacity={v ? 0.2 + 0.8 * Math.sqrt(v / max) : 1}>
-                  <title>{`${MONTHS[j]} ${y}: ${fmt(v)} detections`}</title>
+                  <title>{`${MONTHS[j]} ${y}: ${fmt(v)} ${unit}${converted?.[i]?.[j] ? ' (converted from MODIS)' : ''}${partial && partial[0] === y && partial[1] === j + 1 ? ' (incomplete month, so far)' : ''}`}</title>
                 </rect>
+                {converted?.[i]?.[j] && (
+                  <rect x={40 + j * (cw + 2) + 0.5} y={14 + i * (ch + 2) + 0.5} width={cw - 1} height={ch - 1} rx="2" fill="none" stroke="var(--muted)" strokeWidth="0.6" strokeDasharray="2 1.5" pointerEvents="none" />
+                )}
                 {detail && v > 0 && <text x={40 + j * (cw + 2) + cw / 2} y={14 + i * (ch + 2) + ch - 3} className="cell-value" textAnchor="middle">{v >= 1000 ? `${fmt(v / 1000, 1)}k` : fmt(v)}</text>}
               </g>
             ))}

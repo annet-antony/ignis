@@ -1,0 +1,73 @@
+{
+  "name": "MODIS-to-VIIRS monthly calibration per region (NB part of v3.1)",
+  "version": "3.1-nb",
+  "family": "NegativeBinomial(alpha=0.5), log link",
+  "unit": "fire cell-days per region-month, 0.05 degree cells, confidence nominal+high, vegetation fires",
+  "input": "AT = Aqua + Terra cell-days in the region-month (sum of the two satellites' own cell-day counts)",
+  "formula": "VIIRS_equivalent = exp(const_r + season_term_r + b_r * log(1 + AT))  (all terms specific to region r; winter DJF is the baseline season)",
+  "training": "2012-02 to 2025-12, 167 months per region; VIIRS target = S-NPP with NOAA-20 x 0.953 on S-NPP outage days (2018+)",
+  "coefficients_by_region": {
+    "Centre": {
+      "const": 0.7638496468083774,
+      "season_JJA": 1.0137873198308531,
+      "season_MAM": 0.5570821985919069,
+      "season_SON": 0.7514771379151235,
+      "lx": 0.8032803989093991
+    },
+    "North": {
+      "const": 2.0486271392428357,
+      "season_JJA": 0.989349023499583,
+      "season_MAM": 0.5706650756927703,
+      "season_SON": 0.2936966950143682,
+      "lx": 0.6499113958069219
+    },
+    "Sardinia": {
+      "const": 1.1944779516668413,
+      "season_JJA": 0.46131684774106485,
+      "season_MAM": 0.7038112832441535,
+      "season_SON": 0.6939860611110387,
+      "lx": 0.6968631312803815
+    },
+    "Sicily": {
+      "const": 1.6553268149674707,
+      "season_JJA": 0.42495513601230084,
+      "season_MAM": 0.43904016189517464,
+      "season_SON": 0.2945964912312663,
+      "lx": 0.8105454294242569
+    },
+    "South": {
+      "const": 1.5852862002689343,
+      "season_JJA": 0.767176015294915,
+      "season_MAM": 0.8167541996239409,
+      "season_SON": 0.4330129740995705,
+      "lx": 0.8061387775318318
+    }
+  },
+  "season_of_month": {
+    "12": "DJF",
+    "1": "DJF",
+    "2": "DJF",
+    "3": "MAM",
+    "4": "MAM",
+    "5": "MAM",
+    "6": "JJA",
+    "7": "JJA",
+    "8": "JJA",
+    "9": "SON",
+    "10": "SON",
+    "11": "SON"
+  },
+  "regions": {
+    "Sardinia": "lat 38.85-41.35, lon 8.1-9.85",
+    "Sicily": "lat 36.5-38.3, lon 12.3-15.6",
+    "North": "lat >= 43.8",
+    "Centre": "lat >= 41.8",
+    "South": "rest"
+  },
+  "validity": {
+    "high": "yearly totals, JJA, South and Sicily",
+    "medium": "monthly region totals",
+    "low": "weekly/daily values, quiet months, Sardinia/Centre/North in winter"
+  },
+  "changes_from_v1": "Refit of v2 on the gap-filled VIIRS target."
+}

@@ -1,0 +1,145 @@
+region,year,harmonised,harmonised_simple,modis_cell_days,burned_km2,calib_lo80,calib_hi80,source
+Centre,2003,558.3,542.0,195.0,15.7,,,converted from MODIS
+Centre,2004,520.2,512.3,184.0,42.3,,,converted from MODIS
+Centre,2005,312.5,301.0,89.0,0.0,,,converted from MODIS
+Centre,2006,339.2,320.3,95.0,13.5,,,converted from MODIS
+Centre,2007,1110.4,1095.6,491.0,256.7,,,converted from MODIS
+Centre,2008,554.8,539.0,196.0,28.8,,,converted from MODIS
+Centre,2009,388.2,370.5,120.0,3.9,,,converted from MODIS
+Centre,2010,340.8,327.4,98.0,6.9,,,converted from MODIS
+Centre,2011,515.3,488.7,186.0,4.1,,,converted from MODIS
+Centre,2012,974.5,972.5,401.0,30.5,,,mixed (Jan converted)
+Centre,2013,365.0,365.0,100.0,2.8,,,VIIRS observed
+Centre,2014,290.0,290.0,93.0,2.8,,,VIIRS observed
+Centre,2015,556.0,556.0,159.0,3.4,,,VIIRS observed
+Centre,2016,455.0,455.0,136.0,1.9,,,VIIRS observed
+Centre,2017,1015.0,1015.0,351.0,57.1,,,VIIRS observed
+Centre,2018,293.0,293.0,111.0,14.4,,,VIIRS observed
+Centre,2019,471.0,471.0,149.0,8.4,,,VIIRS observed
+Centre,2020,514.0,514.0,179.0,10.5,,,VIIRS observed
+Centre,2021,647.9,647.9,258.0,35.9,,,VIIRS observed
+Centre,2022,518.2,518.2,174.0,7.3,,,VIIRS observed
+Centre,2023,420.0,420.0,171.0,4.7,,,VIIRS observed
+Centre,2024,432.2,432.2,171.0,6.2,,,VIIRS observed
+Centre,2025,455.8,455.8,155.0,14.6,,,VIIRS observed
+Centre,2026,649.4,649.4,195.0,,,,"VIIRS observed (to 14 Nov, partial year)"
+Italy,2003,10123.0,10224.6,3463.0,1540.8,9947.9,10270.4,converted from MODIS
+Italy,2004,10063.9,10155.3,3374.0,1672.0,9889.8,10244.5,converted from MODIS
+Italy,2005,7129.0,7152.0,2038.0,567.8,7038.6,7189.3,converted from MODIS
+Italy,2006,7221.8,7194.4,2002.0,513.3,7157.7,7307.5,converted from MODIS
+Italy,2007,13733.3,13811.8,4944.0,2288.7,13356.5,14046.3,converted from MODIS
+Italy,2008,11571.5,11643.9,3798.0,1305.2,11361.1,11785.1,converted from MODIS
+Italy,2009,6947.8,6807.7,1990.0,543.5,6884.3,6994.6,converted from MODIS
+Italy,2010,8592.9,8687.0,2597.0,718.2,8437.9,8679.4,converted from MODIS
+Italy,2011,10859.6,10869.6,3575.0,874.3,10693.4,10970.9,converted from MODIS
+Italy,2012,12762.4,12747.9,4422.0,1577.1,12747.2,12768.3,mixed (Jan converted)
+Italy,2013,7586.0,7586.0,2016.0,363.2,7586.0,7586.0,VIIRS observed
+Italy,2014,8260.0,8260.0,2471.0,1023.1,8260.0,8260.0,VIIRS observed
+Italy,2015,7773.0,7773.0,2111.0,176.0,7773.0,7773.0,VIIRS observed
+Italy,2016,8607.0,8607.0,2494.0,551.7,8607.0,8607.0,VIIRS observed
+Italy,2017,13199.0,13199.0,4420.0,1224.0,13199.0,13199.0,VIIRS observed
+Italy,2018,5733.0,5733.0,1505.0,176.7,5733.0,5733.0,VIIRS observed
+Italy,2019,8833.0,8833.0,2583.0,698.3,8833.0,8833.0,VIIRS observed
+Italy,2020,8656.0,8656.0,2350.0,385.1,8656.0,8656.0,VIIRS observed
+Italy,2021,10282.8,10282.8,3573.0,2061.6,10282.8,10282.8,VIIRS observed
+Italy,2022,8738.6,8738.6,2549.0,388.4,8738.6,8738.6,VIIRS observed
+Italy,2023,9438.4,9438.4,2954.0,916.4,9438.4,9438.4,VIIRS observed
+Italy,2024,6350.9,6350.9,1606.0,159.5,6350.9,6350.9,VIIRS observed
+Italy,2025,8627.3,8627.3,2564.0,509.4,8627.3,8627.3,VIIRS observed
+Italy,2026,10533.0,10533.0,3032.0,,10533.0,10533.0,"VIIRS observed (to 14 Nov, partial year)"
+North,2003,2570.0,2687.0,1005.0,591.6,,,converted from MODIS
+North,2004,1566.6,1627.3,399.0,203.3,,,converted from MODIS
+North,2005,1762.8,1851.0,530.0,133.5,,,converted from MODIS
+North,2006,1912.7,1981.0,565.0,321.6,,,converted from MODIS
+North,2007,2089.2,2083.4,669.0,206.1,,,converted from MODIS
+North,2008,1939.0,2000.6,599.0,161.9,,,converted from MODIS
+North,2009,1976.6,1984.6,602.0,106.7,,,converted from MODIS
+North,2010,1692.0,1799.6,449.0,86.5,,,converted from MODIS
+North,2011,2124.4,2173.3,712.0,269.4,,,converted from MODIS
+North,2012,2021.8,2015.9,538.0,82.4,,,mixed (Jan converted)
+North,2013,1603.0,1603.0,380.0,42.7,,,VIIRS observed
+North,2014,1484.0,1484.0,412.0,83.1,,,VIIRS observed
+North,2015,1776.0,1776.0,508.0,48.5,,,VIIRS observed
+North,2016,1795.0,1795.0,495.0,91.4,,,VIIRS observed
+North,2017,2340.0,2340.0,710.0,234.0,,,VIIRS observed
+North,2018,1726.0,1726.0,398.0,25.3,,,VIIRS observed
+North,2019,1855.0,1855.0,552.0,24.0,,,VIIRS observed
+North,2020,1733.0,1733.0,352.0,17.0,,,VIIRS observed
+North,2021,1653.0,1653.0,454.0,28.8,,,VIIRS observed
+North,2022,1873.4,1873.4,506.0,66.6,,,VIIRS observed
+North,2023,1469.0,1469.0,312.0,9.9,,,VIIRS observed
+North,2024,1175.0,1175.0,241.0,27.3,,,VIIRS observed
+North,2025,1299.8,1299.8,416.0,17.0,,,VIIRS observed
+North,2026,2364.9,2364.9,875.0,,,,"VIIRS observed (to 14 Nov, partial year)"
+Sardinia,2003,436.6,429.4,229.0,73.4,,,converted from MODIS
+Sardinia,2004,479.8,479.8,265.0,141.3,,,converted from MODIS
+Sardinia,2005,357.1,357.3,151.0,26.8,,,converted from MODIS
+Sardinia,2006,270.5,257.0,81.0,19.1,,,converted from MODIS
+Sardinia,2007,534.4,532.0,288.0,254.2,,,converted from MODIS
+Sardinia,2008,287.2,278.0,93.0,19.1,,,converted from MODIS
+Sardinia,2009,357.3,349.8,175.0,284.4,,,converted from MODIS
+Sardinia,2010,340.7,334.3,128.0,33.9,,,converted from MODIS
+Sardinia,2011,341.2,337.2,138.0,78.6,,,converted from MODIS
+Sardinia,2012,443.7,442.3,163.0,57.3,,,mixed (Jan converted)
+Sardinia,2013,324.0,324.0,119.0,57.3,,,VIIRS observed
+Sardinia,2014,496.0,496.0,185.0,33.7,,,VIIRS observed
+Sardinia,2015,252.0,252.0,91.0,36.5,,,VIIRS observed
+Sardinia,2016,292.0,292.0,110.0,52.6,,,VIIRS observed
+Sardinia,2017,397.0,397.0,167.0,68.5,,,VIIRS observed
+Sardinia,2018,147.0,147.0,34.0,3.0,,,VIIRS observed
+Sardinia,2019,257.0,257.0,98.0,26.2,,,VIIRS observed
+Sardinia,2020,238.0,238.0,81.0,22.8,,,VIIRS observed
+Sardinia,2021,299.0,299.0,131.0,155.0,,,VIIRS observed
+Sardinia,2022,293.1,293.1,92.0,7.1,,,VIIRS observed
+Sardinia,2023,276.0,276.0,94.0,13.8,,,VIIRS observed
+Sardinia,2024,252.4,252.4,98.0,43.8,,,VIIRS observed
+Sardinia,2025,330.9,330.9,102.0,13.3,,,VIIRS observed
+Sardinia,2026,367.1,367.1,96.0,,,,"VIIRS observed (to 14 Nov, partial year)"
+Sicily,2003,2659.3,2660.7,926.0,655.6,,,converted from MODIS
+Sicily,2004,3401.7,3440.8,1271.0,779.4,,,converted from MODIS
+Sicily,2005,1769.6,1718.1,507.0,74.3,,,converted from MODIS
+Sicily,2006,1904.0,1867.7,558.0,83.5,,,converted from MODIS
+Sicily,2007,3470.7,3514.2,1273.0,977.6,,,converted from MODIS
+Sicily,2008,3041.3,3037.2,1031.0,444.6,,,converted from MODIS
+Sicily,2009,1553.2,1452.2,418.0,76.4,,,converted from MODIS
+Sicily,2010,2763.0,2792.4,962.0,446.5,,,converted from MODIS
+Sicily,2011,2738.6,2730.8,948.0,330.8,,,converted from MODIS
+Sicily,2012,3751.8,3753.4,1464.0,1112.2,,,mixed (Jan converted)
+Sicily,2013,1955.0,1955.0,505.0,168.5,,,VIIRS observed
+Sicily,2014,3362.0,3362.0,1153.0,883.3,,,VIIRS observed
+Sicily,2015,1627.0,1627.0,366.0,41.9,,,VIIRS observed
+Sicily,2016,2575.0,2575.0,842.0,332.5,,,VIIRS observed
+Sicily,2017,2950.0,2950.0,1014.0,420.5,,,VIIRS observed
+Sicily,2018,1678.0,1678.0,495.0,125.2,,,VIIRS observed
+Sicily,2019,2726.0,2726.0,846.0,591.4,,,VIIRS observed
+Sicily,2020,2617.0,2617.0,797.0,274.3,,,VIIRS observed
+Sicily,2021,2906.1,2906.1,1214.0,1412.0,,,VIIRS observed
+Sicily,2022,2550.0,2550.0,824.0,241.5,,,VIIRS observed
+Sicily,2023,3265.7,3265.7,1232.0,722.6,,,VIIRS observed
+Sicily,2024,1464.8,1464.8,317.0,44.0,,,VIIRS observed
+Sicily,2025,2552.3,2552.3,852.0,345.4,,,VIIRS observed
+Sicily,2026,2700.6,2700.6,778.0,,,,"VIIRS observed (to 14 Nov, partial year)"
+South,2003,3898.8,3905.6,1108.0,204.6,,,converted from MODIS
+South,2004,4095.6,4095.1,1255.0,505.8,,,converted from MODIS
+South,2005,2926.9,2924.7,761.0,333.2,,,converted from MODIS
+South,2006,2795.4,2768.3,703.0,75.6,,,converted from MODIS
+South,2007,6528.6,6586.6,2223.0,594.2,,,converted from MODIS
+South,2008,5749.1,5789.0,1879.0,650.8,,,converted from MODIS
+South,2009,2672.6,2650.6,675.0,72.1,,,converted from MODIS
+South,2010,3456.4,3433.3,960.0,144.5,,,converted from MODIS
+South,2011,5140.1,5139.7,1591.0,191.5,,,converted from MODIS
+South,2012,5570.7,5563.8,1856.0,294.7,,,mixed (Jan converted)
+South,2013,3339.0,3339.0,912.0,91.9,,,VIIRS observed
+South,2014,2628.0,2628.0,628.0,20.2,,,VIIRS observed
+South,2015,3562.0,3562.0,987.0,45.7,,,VIIRS observed
+South,2016,3490.0,3490.0,911.0,73.2,,,VIIRS observed
+South,2017,6497.0,6497.0,2178.0,443.9,,,VIIRS observed
+South,2018,1889.0,1889.0,467.0,8.8,,,VIIRS observed
+South,2019,3524.0,3524.0,938.0,48.3,,,VIIRS observed
+South,2020,3554.0,3554.0,941.0,60.5,,,VIIRS observed
+South,2021,4776.9,4776.9,1516.0,430.0,,,VIIRS observed
+South,2022,3504.0,3504.0,953.0,65.9,,,VIIRS observed
+South,2023,4007.7,4007.7,1145.0,165.5,,,VIIRS observed
+South,2024,3026.5,3026.5,779.0,38.2,,,VIIRS observed
+South,2025,3988.5,3988.5,1039.0,119.1,,,VIIRS observed
+South,2026,4451.0,4451.0,1088.0,,,,"VIIRS observed (to 14 Nov, partial year)"

@@ -1,0 +1,1436 @@
+region,year,month,date,season,modis_cell_days,viirs_cell_days,harmonised,pred_lo80,pred_hi80,calib_lo80,calib_hi80,source,reliability,n20_days,partial_month,harmonised_simple,gbm_weight,burned_km2
+Centre,2003,1,2003-01-01,DJF,0.0,,3.53,1.0,7.0,3.09,4.14,converted from MODIS,low,,False,2.15,0.5,0.0
+Centre,2003,2,2003-02-01,DJF,3.0,,8.66,3.0,15.0,7.72,10.01,converted from MODIS,low,,False,6.54,0.5,0.0
+Centre,2003,3,2003-03-01,MAM,8.0,,24.99,11.0,41.0,22.14,27.52,converted from MODIS,medium,,False,21.89,0.5,0.0
+Centre,2003,4,2003-04-01,MAM,4.0,,17.64,7.0,30.0,16.12,19.78,converted from MODIS,medium,,False,13.65,0.5,0.0
+Centre,2003,5,2003-05-01,MAM,3.0,,18.43,8.0,31.0,16.55,20.29,converted from MODIS,medium,,False,11.41,0.5,0.0
+Centre,2003,6,2003-06-01,JJA,9.0,,39.71,18.0,65.0,37.32,42.76,converted from MODIS,medium,,False,37.61,0.5,0.0
+Centre,2003,7,2003-07-01,JJA,69.0,,170.73,82.0,274.0,162.5,183.99,converted from MODIS,medium,,False,179.53,0.37,1.07
+Centre,2003,8,2003-08-01,JJA,79.0,,198.17,95.0,318.0,186.17,210.53,converted from MODIS,medium,,False,199.86,0.33,14.38
+Centre,2003,9,2003-09-01,SON,14.0,,47.45,22.0,77.0,43.16,50.29,converted from MODIS,medium,,False,40.07,0.5,0.22
+Centre,2003,10,2003-10-01,SON,5.0,,19.55,8.0,33.0,17.88,21.11,converted from MODIS,medium,,False,19.19,0.5,0.0
+Centre,2003,11,2003-11-01,SON,1.0,,6.06,2.0,11.0,5.77,6.96,converted from MODIS,medium,,False,7.94,0.5,0.0
+Centre,2003,12,2003-12-01,DJF,0.0,,3.38,1.0,7.0,3.05,4.13,converted from MODIS,low,,False,2.15,0.5,0.0
+Centre,2004,1,2004-01-01,DJF,1.0,,4.51,1.0,8.0,3.86,5.22,converted from MODIS,low,,False,3.75,0.5,0.0
+Centre,2004,2,2004-02-01,DJF,1.0,,4.66,1.0,9.0,3.94,5.46,converted from MODIS,low,,False,3.75,0.5,0.0
+Centre,2004,3,2004-03-01,MAM,0.0,,6.08,2.0,11.0,5.49,6.84,converted from MODIS,medium,,False,3.75,0.5,0.0
+Centre,2004,4,2004-04-01,MAM,1.0,,7.42,3.0,13.0,6.63,8.33,converted from MODIS,medium,,False,6.54,0.5,0.0
+Centre,2004,5,2004-05-01,MAM,0.0,,8.62,3.0,15.0,7.16,9.94,converted from MODIS,medium,,False,3.75,0.5,0.0
+Centre,2004,6,2004-06-01,JJA,6.0,,27.21,12.0,45.0,25.46,30.19,converted from MODIS,medium,,False,28.24,0.5,4.72
+Centre,2004,7,2004-07-01,JJA,65.0,,164.64,79.0,265.0,157.26,177.07,converted from MODIS,medium,,False,171.25,0.39,24.9
+Centre,2004,8,2004-08-01,JJA,53.0,,148.78,71.0,239.0,138.01,151.74,converted from MODIS,medium,,False,145.75,0.43,11.38
+Centre,2004,9,2004-09-01,SON,35.0,,89.5,42.0,145.0,86.15,95.74,converted from MODIS,medium,,False,80.96,0.5,1.29
+Centre,2004,10,2004-10-01,SON,21.0,,48.15,22.0,78.0,43.74,50.67,converted from MODIS,medium,,False,54.51,0.5,0.0
+Centre,2004,11,2004-11-01,SON,1.0,,7.79,3.0,14.0,6.82,8.47,converted from MODIS,medium,,False,7.94,0.5,0.0
+Centre,2004,12,2004-12-01,DJF,0.0,,2.84,0.0,6.0,2.52,3.37,converted from MODIS,low,,False,2.15,0.5,0.0
+Centre,2005,1,2005-01-01,DJF,0.0,,3.01,1.0,6.0,2.54,3.74,converted from MODIS,low,,False,2.15,0.5,0.0
+Centre,2005,2,2005-02-01,DJF,1.0,,4.82,1.0,9.0,4.1,5.69,converted from MODIS,low,,False,3.75,0.5,0.0
+Centre,2005,3,2005-03-01,MAM,12.0,,26.96,12.0,45.0,24.69,28.74,converted from MODIS,medium,,False,29.41,0.5,0.0
+Centre,2005,4,2005-04-01,MAM,12.0,,29.45,13.0,49.0,27.34,32.02,converted from MODIS,medium,,False,29.41,0.5,0.0
+Centre,2005,5,2005-05-01,MAM,3.0,,15.31,6.0,26.0,14.52,17.35,converted from MODIS,medium,,False,11.41,0.5,0.0
+Centre,2005,6,2005-06-01,JJA,12.0,,46.04,21.0,75.0,42.26,48.35,converted from MODIS,medium,,False,46.43,0.5,0.0
+Centre,2005,7,2005-07-01,JJA,24.0,,76.93,36.0,124.0,74.09,82.88,converted from MODIS,medium,,False,78.52,0.5,0.0
+Centre,2005,8,2005-08-01,JJA,16.0,,62.06,29.0,101.0,59.07,65.68,converted from MODIS,medium,,False,57.6,0.5,0.0
+Centre,2005,9,2005-09-01,SON,6.0,,28.07,12.0,46.0,25.46,30.35,converted from MODIS,medium,,False,21.72,0.5,0.0
+Centre,2005,10,2005-10-01,SON,3.0,,12.78,5.0,22.0,11.42,13.61,converted from MODIS,medium,,False,13.86,0.5,0.0
+Centre,2005,11,2005-11-01,SON,0.0,,3.97,1.0,8.0,3.7,4.62,converted from MODIS,medium,,False,4.55,0.5,0.0
+Centre,2005,12,2005-12-01,DJF,0.0,,3.13,1.0,6.0,2.56,3.7,converted from MODIS,low,,False,2.15,0.5,0.0
+Centre,2006,1,2006-01-01,DJF,0.0,,3.03,1.0,6.0,2.53,3.95,converted from MODIS,low,,False,2.15,0.5,0.0
+Centre,2006,2,2006-02-01,DJF,4.0,,7.54,3.0,13.0,6.62,9.07,converted from MODIS,low,,False,7.82,0.5,0.0
+Centre,2006,3,2006-03-01,MAM,3.0,,9.67,4.0,17.0,8.94,10.87,converted from MODIS,medium,,False,11.41,0.5,0.0
+Centre,2006,4,2006-04-01,MAM,5.0,,17.69,7.0,30.0,15.75,19.51,converted from MODIS,medium,,False,15.8,0.5,0.0
+Centre,2006,5,2006-05-01,MAM,4.0,,17.62,7.0,30.0,16.57,19.79,converted from MODIS,medium,,False,13.65,0.5,0.0
+Centre,2006,6,2006-06-01,JJA,12.0,,43.93,20.0,72.0,41.67,47.44,converted from MODIS,medium,,False,46.43,0.5,0.0
+Centre,2006,7,2006-07-01,JJA,34.0,,101.69,48.0,164.0,96.8,107.46,converted from MODIS,medium,,False,102.88,0.5,3.44
+Centre,2006,8,2006-08-01,JJA,17.0,,63.51,30.0,103.0,60.44,66.83,converted from MODIS,medium,,False,60.31,0.5,10.09
+Centre,2006,9,2006-09-01,SON,8.0,,35.19,16.0,58.0,32.24,37.2,converted from MODIS,medium,,False,26.58,0.5,0.0
+Centre,2006,10,2006-10-01,SON,8.0,,29.82,13.0,49.0,27.53,30.66,converted from MODIS,medium,,False,26.58,0.5,0.0
+Centre,2006,11,2006-11-01,SON,0.0,,6.25,2.0,11.0,5.5,6.75,converted from MODIS,medium,,False,4.55,0.5,0.0
+Centre,2006,12,2006-12-01,DJF,0.0,,3.3,1.0,6.0,3.04,4.0,converted from MODIS,low,,False,2.15,0.5,0.0
+Centre,2007,1,2007-01-01,DJF,1.0,,4.46,1.0,8.0,3.99,5.27,converted from MODIS,low,,False,3.75,0.5,0.0
+Centre,2007,2,2007-02-01,DJF,2.0,,5.77,2.0,10.0,5.1,6.86,converted from MODIS,low,,False,5.19,0.5,0.0
+Centre,2007,3,2007-03-01,MAM,9.0,,22.57,10.0,38.0,20.57,23.95,converted from MODIS,medium,,False,23.82,0.5,0.0
+Centre,2007,4,2007-04-01,MAM,13.0,,35.67,16.0,58.0,33.14,38.91,converted from MODIS,medium,,False,31.21,0.5,0.0
+Centre,2007,5,2007-05-01,MAM,10.0,,31.82,14.0,52.0,29.37,33.76,converted from MODIS,medium,,False,25.72,0.5,0.0
+Centre,2007,6,2007-06-01,JJA,25.0,,75.42,35.0,122.0,70.96,79.03,converted from MODIS,medium,,False,81.03,0.5,9.02
+Centre,2007,7,2007-07-01,JJA,276.0,,542.02,262.0,868.0,472.99,604.18,converted from MODIS,medium,,False,542.02,0.0,223.03
+Centre,2007,8,2007-08-01,JJA,87.0,,214.54,103.0,344.0,199.21,223.87,converted from MODIS,medium,,False,215.77,0.3,21.68
+Centre,2007,9,2007-09-01,SON,41.0,,101.16,48.0,163.0,95.39,106.6,converted from MODIS,medium,,False,91.63,0.48,3.01
+Centre,2007,10,2007-10-01,SON,25.0,,61.72,29.0,100.0,57.14,64.81,converted from MODIS,medium,,False,62.33,0.5,0.0
+Centre,2007,11,2007-11-01,SON,2.0,,11.9,5.0,20.0,10.87,13.27,converted from MODIS,medium,,False,11.0,0.5,0.0
+Centre,2007,12,2007-12-01,DJF,0.0,,3.31,1.0,6.0,3.01,4.15,converted from MODIS,low,,False,2.15,0.5,0.0
+Centre,2008,1,2008-01-01,DJF,0.0,,3.41,1.0,7.0,3.06,4.15,converted from MODIS,low,,False,2.15,0.5,0.0
+Centre,2008,2,2008-02-01,DJF,7.0,,13.13,5.0,22.0,11.59,15.28,converted from MODIS,low,,False,11.41,0.5,0.0
+Centre,2008,3,2008-03-01,MAM,5.0,,14.95,6.0,25.0,13.13,15.67,converted from MODIS,medium,,False,15.8,0.5,0.0
+Centre,2008,4,2008-04-01,MAM,6.0,,19.62,8.0,33.0,18.2,21.43,converted from MODIS,medium,,False,17.89,0.5,0.0
+Centre,2008,5,2008-05-01,MAM,5.0,,21.06,9.0,35.0,19.83,23.31,converted from MODIS,medium,,False,15.8,0.5,0.0
+Centre,2008,6,2008-06-01,JJA,9.0,,37.33,17.0,61.0,35.09,40.15,converted from MODIS,medium,,False,37.61,0.5,3.01
+Centre,2008,7,2008-07-01,JJA,47.0,,130.95,62.0,211.0,123.98,139.75,converted from MODIS,medium,,False,132.59,0.45,9.02
+Centre,2008,8,2008-08-01,JJA,56.0,,152.84,73.0,246.0,141.74,159.23,converted from MODIS,medium,,False,152.22,0.42,14.17
+Centre,2008,9,2008-09-01,SON,40.0,,98.23,47.0,159.0,91.11,105.37,converted from MODIS,medium,,False,89.87,0.48,2.58
+Centre,2008,10,2008-10-01,SON,19.0,,51.63,24.0,84.0,48.35,54.73,converted from MODIS,medium,,False,50.49,0.5,0.0
+Centre,2008,11,2008-11-01,SON,2.0,,8.88,3.0,16.0,8.02,9.64,converted from MODIS,medium,,False,11.0,0.5,0.0
+Centre,2008,12,2008-12-01,DJF,0.0,,2.82,0.0,6.0,2.51,3.38,converted from MODIS,low,,False,2.15,0.5,0.0
+Centre,2009,1,2009-01-01,DJF,0.0,,2.91,0.0,6.0,2.52,3.66,converted from MODIS,low,,False,2.15,0.5,0.0
+Centre,2009,2,2009-02-01,DJF,2.0,,6.72,2.0,12.0,5.62,7.68,converted from MODIS,low,,False,5.19,0.5,0.0
+Centre,2009,3,2009-03-01,MAM,13.0,,30.06,13.0,49.0,27.65,32.05,converted from MODIS,medium,,False,31.21,0.5,0.0
+Centre,2009,4,2009-04-01,MAM,4.0,,16.65,7.0,28.0,13.6,17.15,converted from MODIS,medium,,False,13.65,0.5,0.0
+Centre,2009,5,2009-05-01,MAM,8.0,,26.19,12.0,43.0,24.67,28.81,converted from MODIS,medium,,False,21.89,0.5,0.0
+Centre,2009,6,2009-06-01,JJA,11.0,,39.29,18.0,64.0,36.94,42.99,converted from MODIS,medium,,False,43.54,0.5,0.0
+Centre,2009,7,2009-07-01,JJA,14.0,,54.65,25.0,89.0,50.97,58.39,converted from MODIS,medium,,False,52.09,0.5,0.0
+Centre,2009,8,2009-08-01,JJA,33.0,,104.51,50.0,169.0,98.39,109.4,converted from MODIS,medium,,False,100.51,0.5,3.44
+Centre,2009,9,2009-09-01,SON,23.0,,64.49,30.0,105.0,62.35,69.3,converted from MODIS,medium,,False,58.45,0.5,0.43
+Centre,2009,10,2009-10-01,SON,11.0,,33.61,15.0,55.0,31.45,35.39,converted from MODIS,medium,,False,33.5,0.5,0.0
+Centre,2009,11,2009-11-01,SON,0.0,,4.95,1.0,9.0,4.49,5.62,converted from MODIS,medium,,False,4.55,0.5,0.0
+Centre,2009,12,2009-12-01,DJF,1.0,,4.13,1.0,8.0,3.49,4.67,converted from MODIS,low,,False,3.75,0.5,0.0
+Centre,2010,1,2010-01-01,DJF,0.0,,2.86,0.0,6.0,2.51,3.62,converted from MODIS,low,,False,2.15,0.5,0.0
+Centre,2010,2,2010-02-01,DJF,0.0,,3.63,1.0,7.0,3.06,4.36,converted from MODIS,low,,False,2.15,0.5,0.0
+Centre,2010,3,2010-03-01,MAM,3.0,,11.03,4.0,19.0,9.81,12.02,converted from MODIS,medium,,False,11.41,0.5,0.0
+Centre,2010,4,2010-04-01,MAM,8.0,,22.98,10.0,38.0,20.96,25.33,converted from MODIS,medium,,False,21.89,0.5,0.0
+Centre,2010,5,2010-05-01,MAM,1.0,,7.88,3.0,14.0,7.82,9.5,converted from MODIS,medium,,False,6.54,0.5,1.29
+Centre,2010,6,2010-06-01,JJA,10.0,,37.18,17.0,61.0,34.87,40.46,converted from MODIS,medium,,False,40.6,0.5,1.72
+Centre,2010,7,2010-07-01,JJA,24.0,,80.59,38.0,130.0,76.73,85.68,converted from MODIS,medium,,False,78.52,0.5,3.22
+Centre,2010,8,2010-08-01,JJA,25.0,,85.99,41.0,139.0,78.83,87.72,converted from MODIS,medium,,False,81.03,0.5,0.64
+Centre,2010,9,2010-09-01,SON,22.0,,63.33,30.0,103.0,58.71,67.86,converted from MODIS,medium,,False,56.49,0.5,0.0
+Centre,2010,10,2010-10-01,SON,4.0,,16.3,7.0,27.0,14.73,17.43,converted from MODIS,medium,,False,16.58,0.5,0.0
+Centre,2010,11,2010-11-01,SON,1.0,,6.24,2.0,11.0,5.81,6.9,converted from MODIS,medium,,False,7.94,0.5,0.0
+Centre,2010,12,2010-12-01,DJF,0.0,,2.84,0.0,6.0,2.43,3.43,converted from MODIS,low,,False,2.15,0.5,0.0
+Centre,2011,1,2011-01-01,DJF,1.0,,3.84,1.0,7.0,3.38,4.77,converted from MODIS,low,,False,3.75,0.5,0.0
+Centre,2011,2,2011-02-01,DJF,10.0,,16.92,7.0,28.0,14.92,18.67,converted from MODIS,low,,False,14.73,0.5,0.0
+Centre,2011,3,2011-03-01,MAM,8.0,,20.73,9.0,35.0,19.12,21.92,converted from MODIS,medium,,False,21.89,0.5,0.0
+Centre,2011,4,2011-04-01,MAM,14.0,,36.06,16.0,59.0,33.23,39.59,converted from MODIS,medium,,False,32.99,0.5,0.0
+Centre,2011,5,2011-05-01,MAM,10.0,,29.97,13.0,49.0,28.14,33.05,converted from MODIS,medium,,False,25.72,0.5,0.0
+Centre,2011,6,2011-06-01,JJA,7.0,,32.23,14.0,53.0,29.99,35.29,converted from MODIS,medium,,False,31.44,0.5,0.0
+Centre,2011,7,2011-07-01,JJA,14.0,,56.52,26.0,92.0,53.29,59.83,converted from MODIS,medium,,False,52.09,0.5,1.07
+Centre,2011,8,2011-08-01,JJA,28.0,,93.78,44.0,151.0,87.59,98.07,converted from MODIS,medium,,False,88.46,0.5,1.07
+Centre,2011,9,2011-09-01,SON,34.0,,97.64,46.0,158.0,88.92,98.95,converted from MODIS,medium,,False,79.14,0.5,1.72
+Centre,2011,10,2011-10-01,SON,49.0,,98.6,47.0,159.0,94.36,108.4,converted from MODIS,medium,,False,105.4,0.45,0.22
+Centre,2011,11,2011-11-01,SON,8.0,,22.7,10.0,38.0,20.22,24.33,converted from MODIS,medium,,False,26.58,0.5,0.0
+Centre,2011,12,2011-12-01,DJF,3.0,,6.28,2.0,11.0,5.74,7.52,converted from MODIS,low,,False,6.54,0.5,0.0
+Centre,2012,1,2012-01-01,DJF,8.0,,14.48,6.0,25.0,13.01,16.6,converted from MODIS,low,,False,12.54,0.5,0.0
+Centre,2012,2,2012-02-01,DJF,8.0,9.0,9.0,9.0,9.0,9.0,9.0,VIIRS observed,observed,0.0,False,9.0,,0.43
+Centre,2012,3,2012-03-01,MAM,65.0,115.0,115.0,115.0,115.0,115.0,115.0,VIIRS observed,observed,0.0,False,115.0,,0.0
+Centre,2012,4,2012-04-01,MAM,11.0,15.0,15.0,15.0,15.0,15.0,15.0,VIIRS observed,observed,0.0,False,15.0,,0.0
+Centre,2012,5,2012-05-01,MAM,15.0,25.0,25.0,25.0,25.0,25.0,25.0,VIIRS observed,observed,0.0,False,25.0,,1.29
+Centre,2012,6,2012-06-01,JJA,36.0,98.0,98.0,98.0,98.0,98.0,98.0,VIIRS observed,observed,0.0,False,98.0,,0.0
+Centre,2012,7,2012-07-01,JJA,119.0,275.0,275.0,275.0,275.0,275.0,275.0,VIIRS observed,observed,0.0,False,275.0,,18.68
+Centre,2012,8,2012-08-01,JJA,112.0,331.0,331.0,331.0,331.0,331.0,331.0,VIIRS observed,observed,0.0,False,331.0,,5.37
+Centre,2012,9,2012-09-01,SON,12.0,57.0,57.0,57.0,57.0,57.0,57.0,VIIRS observed,observed,0.0,False,57.0,,4.72
+Centre,2012,10,2012-10-01,SON,13.0,30.0,30.0,30.0,30.0,30.0,30.0,VIIRS observed,observed,0.0,False,30.0,,0.0
+Centre,2012,11,2012-11-01,SON,0.0,4.0,4.0,4.0,4.0,4.0,4.0,VIIRS observed,observed,0.0,False,4.0,,0.0
+Centre,2012,12,2012-12-01,DJF,2.0,1.0,1.0,1.0,1.0,1.0,1.0,VIIRS observed,observed,0.0,False,1.0,,0.0
+Centre,2013,1,2013-01-01,DJF,7.0,9.0,9.0,9.0,9.0,9.0,9.0,VIIRS observed,observed,0.0,False,9.0,,0.0
+Centre,2013,2,2013-02-01,DJF,2.0,6.0,6.0,6.0,6.0,6.0,6.0,VIIRS observed,observed,0.0,False,6.0,,0.0
+Centre,2013,3,2013-03-01,MAM,5.0,8.0,8.0,8.0,8.0,8.0,8.0,VIIRS observed,observed,0.0,False,8.0,,0.0
+Centre,2013,4,2013-04-01,MAM,3.0,28.0,28.0,28.0,28.0,28.0,28.0,VIIRS observed,observed,0.0,False,28.0,,0.0
+Centre,2013,5,2013-05-01,MAM,4.0,5.0,5.0,5.0,5.0,5.0,5.0,VIIRS observed,observed,0.0,False,5.0,,0.0
+Centre,2013,6,2013-06-01,JJA,9.0,23.0,23.0,23.0,23.0,23.0,23.0,VIIRS observed,observed,0.0,False,23.0,,0.0
+Centre,2013,7,2013-07-01,JJA,28.0,71.0,71.0,71.0,71.0,71.0,71.0,VIIRS observed,observed,0.0,False,71.0,,0.86
+Centre,2013,8,2013-08-01,JJA,19.0,102.0,102.0,102.0,102.0,102.0,102.0,VIIRS observed,observed,0.0,False,102.0,,0.64
+Centre,2013,9,2013-09-01,SON,13.0,76.0,76.0,76.0,76.0,76.0,76.0,VIIRS observed,observed,0.0,False,76.0,,1.29
+Centre,2013,10,2013-10-01,SON,6.0,21.0,21.0,21.0,21.0,21.0,21.0,VIIRS observed,observed,0.0,False,21.0,,0.0
+Centre,2013,11,2013-11-01,SON,3.0,16.0,16.0,16.0,16.0,16.0,16.0,VIIRS observed,observed,0.0,False,16.0,,0.0
+Centre,2013,12,2013-12-01,DJF,1.0,0.0,0.0,0.0,0.0,0.0,0.0,VIIRS observed,observed,0.0,False,0.0,,0.0
+Centre,2014,1,2014-01-01,DJF,1.0,1.0,1.0,1.0,1.0,1.0,1.0,VIIRS observed,observed,0.0,False,1.0,,0.0
+Centre,2014,2,2014-02-01,DJF,6.0,6.0,6.0,6.0,6.0,6.0,6.0,VIIRS observed,observed,0.0,False,6.0,,0.0
+Centre,2014,3,2014-03-01,MAM,9.0,27.0,27.0,27.0,27.0,27.0,27.0,VIIRS observed,observed,0.0,False,27.0,,0.0
+Centre,2014,4,2014-04-01,MAM,4.0,13.0,13.0,13.0,13.0,13.0,13.0,VIIRS observed,observed,0.0,False,13.0,,0.0
+Centre,2014,5,2014-05-01,MAM,10.0,13.0,13.0,13.0,13.0,13.0,13.0,VIIRS observed,observed,0.0,False,13.0,,0.0
+Centre,2014,6,2014-06-01,JJA,7.0,34.0,34.0,34.0,34.0,34.0,34.0,VIIRS observed,observed,0.0,False,34.0,,0.0
+Centre,2014,7,2014-07-01,JJA,10.0,54.0,54.0,54.0,54.0,54.0,54.0,VIIRS observed,observed,0.0,False,54.0,,0.0
+Centre,2014,8,2014-08-01,JJA,21.0,61.0,61.0,61.0,61.0,61.0,61.0,VIIRS observed,observed,0.0,False,61.0,,0.0
+Centre,2014,9,2014-09-01,SON,3.0,34.0,34.0,34.0,34.0,34.0,34.0,VIIRS observed,observed,0.0,False,34.0,,0.0
+Centre,2014,10,2014-10-01,SON,16.0,37.0,37.0,37.0,37.0,37.0,37.0,VIIRS observed,observed,0.0,False,37.0,,2.79
+Centre,2014,11,2014-11-01,SON,4.0,9.0,9.0,9.0,9.0,9.0,9.0,VIIRS observed,observed,0.0,False,9.0,,0.0
+Centre,2014,12,2014-12-01,DJF,2.0,1.0,1.0,1.0,1.0,1.0,1.0,VIIRS observed,observed,0.0,False,1.0,,0.0
+Centre,2015,1,2015-01-01,DJF,3.0,3.0,3.0,3.0,3.0,3.0,3.0,VIIRS observed,observed,0.0,False,3.0,,0.0
+Centre,2015,2,2015-02-01,DJF,5.0,2.0,2.0,2.0,2.0,2.0,2.0,VIIRS observed,observed,0.0,False,2.0,,0.0
+Centre,2015,3,2015-03-01,MAM,8.0,19.0,19.0,19.0,19.0,19.0,19.0,VIIRS observed,observed,0.0,False,19.0,,0.0
+Centre,2015,4,2015-04-01,MAM,8.0,31.0,31.0,31.0,31.0,31.0,31.0,VIIRS observed,observed,0.0,False,31.0,,0.0
+Centre,2015,5,2015-05-01,MAM,9.0,24.0,24.0,24.0,24.0,24.0,24.0,VIIRS observed,observed,0.0,False,24.0,,0.0
+Centre,2015,6,2015-06-01,JJA,18.0,44.0,44.0,44.0,44.0,44.0,44.0,VIIRS observed,observed,0.0,False,44.0,,0.0
+Centre,2015,7,2015-07-01,JJA,47.0,189.0,189.0,189.0,189.0,189.0,189.0,VIIRS observed,observed,0.0,False,189.0,,0.43
+Centre,2015,8,2015-08-01,JJA,22.0,114.0,114.0,114.0,114.0,114.0,114.0,VIIRS observed,observed,0.0,False,114.0,,0.22
+Centre,2015,9,2015-09-01,SON,30.0,98.0,98.0,98.0,98.0,98.0,98.0,VIIRS observed,observed,0.0,False,98.0,,2.79
+Centre,2015,10,2015-10-01,SON,2.0,23.0,23.0,23.0,23.0,23.0,23.0,VIIRS observed,observed,0.0,False,23.0,,0.0
+Centre,2015,11,2015-11-01,SON,6.0,6.0,6.0,6.0,6.0,6.0,6.0,VIIRS observed,observed,0.0,False,6.0,,0.0
+Centre,2015,12,2015-12-01,DJF,1.0,3.0,3.0,3.0,3.0,3.0,3.0,VIIRS observed,observed,0.0,False,3.0,,0.0
+Centre,2016,1,2016-01-01,DJF,7.0,8.0,8.0,8.0,8.0,8.0,8.0,VIIRS observed,observed,0.0,False,8.0,,0.0
+Centre,2016,2,2016-02-01,DJF,0.0,5.0,5.0,5.0,5.0,5.0,5.0,VIIRS observed,observed,0.0,False,5.0,,0.0
+Centre,2016,3,2016-03-01,MAM,5.0,12.0,12.0,12.0,12.0,12.0,12.0,VIIRS observed,observed,0.0,False,12.0,,0.0
+Centre,2016,4,2016-04-01,MAM,12.0,17.0,17.0,17.0,17.0,17.0,17.0,VIIRS observed,observed,0.0,False,17.0,,0.0
+Centre,2016,5,2016-05-01,MAM,6.0,14.0,14.0,14.0,14.0,14.0,14.0,VIIRS observed,observed,0.0,False,14.0,,0.0
+Centre,2016,6,2016-06-01,JJA,9.0,25.0,25.0,25.0,25.0,25.0,25.0,VIIRS observed,observed,0.0,False,25.0,,0.0
+Centre,2016,7,2016-07-01,JJA,21.0,80.0,80.0,80.0,80.0,80.0,80.0,VIIRS observed,observed,0.0,False,80.0,,0.0
+Centre,2016,8,2016-08-01,JJA,50.0,197.0,197.0,197.0,197.0,197.0,197.0,VIIRS observed,observed,0.0,False,197.0,,1.93
+Centre,2016,9,2016-09-01,SON,15.0,67.0,67.0,67.0,67.0,67.0,67.0,VIIRS observed,observed,0.0,False,67.0,,0.0
+Centre,2016,10,2016-10-01,SON,7.0,13.0,13.0,13.0,13.0,13.0,13.0,VIIRS observed,observed,0.0,False,13.0,,0.0
+Centre,2016,11,2016-11-01,SON,4.0,6.0,6.0,6.0,6.0,6.0,6.0,VIIRS observed,observed,0.0,False,6.0,,0.0
+Centre,2016,12,2016-12-01,DJF,0.0,11.0,11.0,11.0,11.0,11.0,11.0,VIIRS observed,observed,0.0,False,11.0,,0.0
+Centre,2017,1,2017-01-01,DJF,0.0,7.0,7.0,7.0,7.0,7.0,7.0,VIIRS observed,observed,0.0,False,7.0,,0.0
+Centre,2017,2,2017-02-01,DJF,3.0,8.0,8.0,8.0,8.0,8.0,8.0,VIIRS observed,observed,0.0,False,8.0,,0.0
+Centre,2017,3,2017-03-01,MAM,13.0,69.0,69.0,69.0,69.0,69.0,69.0,VIIRS observed,observed,0.0,False,69.0,,0.0
+Centre,2017,4,2017-04-01,MAM,14.0,35.0,35.0,35.0,35.0,35.0,35.0,VIIRS observed,observed,0.0,False,35.0,,0.0
+Centre,2017,5,2017-05-01,MAM,12.0,35.0,35.0,35.0,35.0,35.0,35.0,VIIRS observed,observed,0.0,False,35.0,,0.0
+Centre,2017,6,2017-06-01,JJA,22.0,85.0,85.0,85.0,85.0,85.0,85.0,VIIRS observed,observed,0.0,False,85.0,,0.0
+Centre,2017,7,2017-07-01,JJA,78.0,272.0,272.0,272.0,272.0,272.0,272.0,VIIRS observed,observed,0.0,False,272.0,,13.1
+Centre,2017,8,2017-08-01,JJA,166.0,402.0,402.0,402.0,402.0,402.0,402.0,VIIRS observed,observed,0.0,False,402.0,,37.35
+Centre,2017,9,2017-09-01,SON,23.0,54.0,54.0,54.0,54.0,54.0,54.0,VIIRS observed,observed,0.0,False,54.0,,6.65
+Centre,2017,10,2017-10-01,SON,15.0,39.0,39.0,39.0,39.0,39.0,39.0,VIIRS observed,observed,0.0,False,39.0,,0.0
+Centre,2017,11,2017-11-01,SON,3.0,5.0,5.0,5.0,5.0,5.0,5.0,VIIRS observed,observed,0.0,False,5.0,,0.0
+Centre,2017,12,2017-12-01,DJF,2.0,4.0,4.0,4.0,4.0,4.0,4.0,VIIRS observed,observed,0.0,False,4.0,,0.0
+Centre,2018,1,2018-01-01,DJF,7.0,3.0,3.0,3.0,3.0,3.0,3.0,VIIRS observed,observed,0.0,False,3.0,,0.0
+Centre,2018,2,2018-02-01,DJF,0.0,1.0,1.0,1.0,1.0,1.0,1.0,VIIRS observed,observed,0.0,False,1.0,,0.0
+Centre,2018,3,2018-03-01,MAM,4.0,4.0,4.0,4.0,4.0,4.0,4.0,VIIRS observed,observed,0.0,False,4.0,,0.0
+Centre,2018,4,2018-04-01,MAM,10.0,23.0,23.0,23.0,23.0,23.0,23.0,VIIRS observed,observed,0.0,False,23.0,,0.0
+Centre,2018,5,2018-05-01,MAM,8.0,13.0,13.0,13.0,13.0,13.0,13.0,VIIRS observed,observed,0.0,False,13.0,,0.0
+Centre,2018,6,2018-06-01,JJA,8.0,31.0,31.0,31.0,31.0,31.0,31.0,VIIRS observed,observed,0.0,False,31.0,,0.0
+Centre,2018,7,2018-07-01,JJA,17.0,47.0,47.0,47.0,47.0,47.0,47.0,VIIRS observed,observed,0.0,False,47.0,,0.0
+Centre,2018,8,2018-08-01,JJA,21.0,67.0,67.0,67.0,67.0,67.0,67.0,VIIRS observed,observed,0.0,False,67.0,,0.0
+Centre,2018,9,2018-09-01,SON,22.0,66.0,66.0,66.0,66.0,66.0,66.0,VIIRS observed,observed,0.0,False,66.0,,14.38
+Centre,2018,10,2018-10-01,SON,9.0,30.0,30.0,30.0,30.0,30.0,30.0,VIIRS observed,observed,0.0,False,30.0,,0.0
+Centre,2018,11,2018-11-01,SON,5.0,4.0,4.0,4.0,4.0,4.0,4.0,VIIRS observed,observed,0.0,False,4.0,,0.0
+Centre,2018,12,2018-12-01,DJF,0.0,4.0,4.0,4.0,4.0,4.0,4.0,VIIRS observed,observed,0.0,False,4.0,,0.0
+Centre,2019,1,2019-01-01,DJF,1.0,6.0,6.0,6.0,6.0,6.0,6.0,VIIRS observed,observed,0.0,False,6.0,,0.0
+Centre,2019,2,2019-02-01,DJF,20.0,38.0,38.0,38.0,38.0,38.0,38.0,VIIRS observed,observed,0.0,False,38.0,,0.22
+Centre,2019,3,2019-03-01,MAM,24.0,71.0,71.0,71.0,71.0,71.0,71.0,VIIRS observed,observed,0.0,False,71.0,,0.43
+Centre,2019,4,2019-04-01,MAM,5.0,19.0,19.0,19.0,19.0,19.0,19.0,VIIRS observed,observed,0.0,False,19.0,,0.0
+Centre,2019,5,2019-05-01,MAM,7.0,7.0,7.0,7.0,7.0,7.0,7.0,VIIRS observed,observed,0.0,False,7.0,,0.0
+Centre,2019,6,2019-06-01,JJA,15.0,33.0,33.0,33.0,33.0,33.0,33.0,VIIRS observed,observed,0.0,False,33.0,,7.51
+Centre,2019,7,2019-07-01,JJA,14.0,62.0,62.0,62.0,62.0,62.0,62.0,VIIRS observed,observed,0.0,False,62.0,,0.0
+Centre,2019,8,2019-08-01,JJA,26.0,97.0,97.0,97.0,97.0,97.0,97.0,VIIRS observed,observed,0.0,False,97.0,,0.0
+Centre,2019,9,2019-09-01,SON,15.0,79.0,79.0,79.0,79.0,79.0,79.0,VIIRS observed,observed,0.0,False,79.0,,0.0
+Centre,2019,10,2019-10-01,SON,17.0,50.0,50.0,50.0,50.0,50.0,50.0,VIIRS observed,observed,0.0,False,50.0,,0.22
+Centre,2019,11,2019-11-01,SON,3.0,5.0,5.0,5.0,5.0,5.0,5.0,VIIRS observed,observed,0.0,False,5.0,,0.0
+Centre,2019,12,2019-12-01,DJF,2.0,4.0,4.0,4.0,4.0,4.0,4.0,VIIRS observed,observed,0.0,False,4.0,,0.0
+Centre,2020,1,2020-01-01,DJF,1.0,7.0,7.0,7.0,7.0,7.0,7.0,VIIRS observed,observed,0.0,False,7.0,,0.0
+Centre,2020,2,2020-02-01,DJF,17.0,41.0,41.0,41.0,41.0,41.0,41.0,VIIRS observed,observed,0.0,False,41.0,,0.0
+Centre,2020,3,2020-03-01,MAM,12.0,30.0,30.0,30.0,30.0,30.0,30.0,VIIRS observed,observed,0.0,False,30.0,,0.0
+Centre,2020,4,2020-04-01,MAM,19.0,27.0,27.0,27.0,27.0,27.0,27.0,VIIRS observed,observed,0.0,False,27.0,,0.0
+Centre,2020,5,2020-05-01,MAM,5.0,24.0,24.0,24.0,24.0,24.0,24.0,VIIRS observed,observed,0.0,False,24.0,,0.0
+Centre,2020,6,2020-06-01,JJA,17.0,35.0,35.0,35.0,35.0,35.0,35.0,VIIRS observed,observed,0.0,False,35.0,,0.0
+Centre,2020,7,2020-07-01,JJA,42.0,112.0,112.0,112.0,112.0,112.0,112.0,VIIRS observed,observed,0.0,False,112.0,,2.58
+Centre,2020,8,2020-08-01,JJA,39.0,151.0,151.0,151.0,151.0,151.0,151.0,VIIRS observed,observed,0.0,False,151.0,,1.5
+Centre,2020,9,2020-09-01,SON,17.0,60.0,60.0,60.0,60.0,60.0,60.0,VIIRS observed,observed,0.0,False,60.0,,6.44
+Centre,2020,10,2020-10-01,SON,5.0,18.0,18.0,18.0,18.0,18.0,18.0,VIIRS observed,observed,0.0,False,18.0,,0.0
+Centre,2020,11,2020-11-01,SON,4.0,5.0,5.0,5.0,5.0,5.0,5.0,VIIRS observed,observed,0.0,False,5.0,,0.0
+Centre,2020,12,2020-12-01,DJF,1.0,4.0,4.0,4.0,4.0,4.0,4.0,VIIRS observed,observed,0.0,False,4.0,,0.0
+Centre,2021,1,2021-01-01,DJF,4.0,1.0,1.0,1.0,1.0,1.0,1.0,VIIRS observed,observed,0.0,False,1.0,,0.0
+Centre,2021,2,2021-02-01,DJF,11.0,9.0,9.0,9.0,9.0,9.0,9.0,VIIRS observed,observed,0.0,False,9.0,,6.23
+Centre,2021,3,2021-03-01,MAM,14.0,31.0,31.0,31.0,31.0,31.0,31.0,VIIRS observed,observed,0.0,False,31.0,,0.0
+Centre,2021,4,2021-04-01,MAM,8.0,40.0,40.0,40.0,40.0,40.0,40.0,VIIRS observed,observed,0.0,False,40.0,,0.0
+Centre,2021,5,2021-05-01,MAM,8.0,13.0,13.0,13.0,13.0,13.0,13.0,VIIRS observed,observed,0.0,False,13.0,,0.0
+Centre,2021,6,2021-06-01,JJA,21.0,44.0,44.0,44.0,44.0,44.0,44.0,VIIRS observed,observed,0.0,False,44.0,,0.0
+Centre,2021,7,2021-07-01,JJA,50.0,152.0,152.0,152.0,152.0,152.0,152.0,VIIRS observed,observed,0.0,False,152.0,,6.01
+Centre,2021,8,2021-08-01,JJA,90.0,187.86,187.86,187.86,187.86,187.86,187.86,VIIRS observed,observed,1.0,False,187.86,,23.4
+Centre,2021,9,2021-09-01,SON,30.0,114.0,114.0,114.0,114.0,114.0,114.0,VIIRS observed,observed,0.0,False,114.0,,0.22
+Centre,2021,10,2021-10-01,SON,19.0,48.0,48.0,48.0,48.0,48.0,48.0,VIIRS observed,observed,0.0,False,48.0,,0.0
+Centre,2021,11,2021-11-01,SON,2.0,6.0,6.0,6.0,6.0,6.0,6.0,VIIRS observed,observed,0.0,False,6.0,,0.0
+Centre,2021,12,2021-12-01,DJF,1.0,2.0,2.0,2.0,2.0,2.0,2.0,VIIRS observed,observed,0.0,False,2.0,,0.0
+Centre,2022,1,2022-01-01,DJF,8.0,8.0,8.0,8.0,8.0,8.0,8.0,VIIRS observed,observed,0.0,False,8.0,,0.0
+Centre,2022,2,2022-02-01,DJF,13.0,21.0,21.0,21.0,21.0,21.0,21.0,VIIRS observed,observed,0.0,False,21.0,,0.0
+Centre,2022,3,2022-03-01,MAM,17.0,55.0,55.0,55.0,55.0,55.0,55.0,VIIRS observed,observed,0.0,False,55.0,,0.0
+Centre,2022,4,2022-04-01,MAM,12.0,33.0,33.0,33.0,33.0,33.0,33.0,VIIRS observed,observed,0.0,False,33.0,,0.0
+Centre,2022,5,2022-05-01,MAM,5.0,25.0,25.0,25.0,25.0,25.0,25.0,VIIRS observed,observed,0.0,False,25.0,,0.0
+Centre,2022,6,2022-06-01,JJA,30.0,71.0,71.0,71.0,71.0,71.0,71.0,VIIRS observed,observed,0.0,False,71.0,,0.86
+Centre,2022,7,2022-07-01,JJA,38.0,143.25,143.25,143.25,143.25,143.25,143.25,VIIRS observed,observed,4.0,False,143.25,,6.01
+Centre,2022,8,2022-08-01,JJA,35.0,101.92,101.92,101.92,101.92,101.92,101.92,VIIRS observed,observed,10.0,False,101.92,,0.43
+Centre,2022,9,2022-09-01,SON,9.0,27.0,27.0,27.0,27.0,27.0,27.0,VIIRS observed,observed,0.0,False,27.0,,0.0
+Centre,2022,10,2022-10-01,SON,6.0,29.0,29.0,29.0,29.0,29.0,29.0,VIIRS observed,observed,0.0,False,29.0,,0.0
+Centre,2022,11,2022-11-01,SON,0.0,3.0,3.0,3.0,3.0,3.0,3.0,VIIRS observed,observed,0.0,False,3.0,,0.0
+Centre,2022,12,2022-12-01,DJF,1.0,1.0,1.0,1.0,1.0,1.0,1.0,VIIRS observed,observed,0.0,False,1.0,,0.0
+Centre,2023,1,2023-01-01,DJF,1.0,3.0,3.0,3.0,3.0,3.0,3.0,VIIRS observed,observed,0.0,False,3.0,,0.0
+Centre,2023,2,2023-02-01,DJF,6.0,6.0,6.0,6.0,6.0,6.0,6.0,VIIRS observed,observed,0.0,False,6.0,,0.0
+Centre,2023,3,2023-03-01,MAM,9.0,18.0,18.0,18.0,18.0,18.0,18.0,VIIRS observed,observed,0.0,False,18.0,,0.0
+Centre,2023,4,2023-04-01,MAM,3.0,21.0,21.0,21.0,21.0,21.0,21.0,VIIRS observed,observed,0.0,False,21.0,,0.0
+Centre,2023,5,2023-05-01,MAM,10.0,4.0,4.0,4.0,4.0,4.0,4.0,VIIRS observed,observed,0.0,False,4.0,,0.0
+Centre,2023,6,2023-06-01,JJA,17.0,16.0,16.0,16.0,16.0,16.0,16.0,VIIRS observed,observed,0.0,False,16.0,,1.29
+Centre,2023,7,2023-07-01,JJA,14.0,51.0,51.0,51.0,51.0,51.0,51.0,VIIRS observed,observed,0.0,False,51.0,,3.44
+Centre,2023,8,2023-08-01,JJA,35.0,109.0,109.0,109.0,109.0,109.0,109.0,VIIRS observed,observed,0.0,False,109.0,,0.0
+Centre,2023,9,2023-09-01,SON,23.0,85.0,85.0,85.0,85.0,85.0,85.0,VIIRS observed,observed,0.0,False,85.0,,0.0
+Centre,2023,10,2023-10-01,SON,47.0,83.0,83.0,83.0,83.0,83.0,83.0,VIIRS observed,observed,0.0,False,83.0,,0.0
+Centre,2023,11,2023-11-01,SON,4.0,14.0,14.0,14.0,14.0,14.0,14.0,VIIRS observed,observed,0.0,False,14.0,,0.0
+Centre,2023,12,2023-12-01,DJF,2.0,10.0,10.0,10.0,10.0,10.0,10.0,VIIRS observed,observed,0.0,False,10.0,,0.0
+Centre,2024,1,2024-01-01,DJF,6.0,9.91,9.91,9.91,9.91,9.91,9.91,VIIRS observed,observed,1.0,False,9.91,,0.0
+Centre,2024,2,2024-02-01,DJF,9.0,10.0,10.0,10.0,10.0,10.0,10.0,VIIRS observed,observed,0.0,False,10.0,,0.0
+Centre,2024,3,2024-03-01,MAM,3.0,16.0,16.0,16.0,16.0,16.0,16.0,VIIRS observed,observed,0.0,False,16.0,,0.0
+Centre,2024,4,2024-04-01,MAM,7.0,22.0,22.0,22.0,22.0,22.0,22.0,VIIRS observed,observed,0.0,False,22.0,,0.0
+Centre,2024,5,2024-05-01,MAM,9.0,22.86,22.86,22.86,22.86,22.86,22.86,VIIRS observed,observed,1.0,False,22.86,,0.0
+Centre,2024,6,2024-06-01,JJA,22.0,41.86,41.86,41.86,41.86,41.86,41.86,VIIRS observed,observed,2.0,False,41.86,,0.0
+Centre,2024,7,2024-07-01,JJA,47.0,123.92,123.92,123.92,123.92,123.92,123.92,VIIRS observed,observed,11.0,False,123.92,,4.08
+Centre,2024,8,2024-08-01,JJA,33.0,104.0,104.0,104.0,104.0,104.0,104.0,VIIRS observed,observed,0.0,False,104.0,,1.93
+Centre,2024,9,2024-09-01,SON,17.0,49.72,49.72,49.72,49.72,49.72,49.72,VIIRS observed,observed,2.0,False,49.72,,0.22
+Centre,2024,10,2024-10-01,SON,12.0,15.0,15.0,15.0,15.0,15.0,15.0,VIIRS observed,observed,0.0,False,15.0,,0.0
+Centre,2024,11,2024-11-01,SON,5.0,9.91,9.91,9.91,9.91,9.91,9.91,VIIRS observed,observed,1.0,False,9.91,,0.0
+Centre,2024,12,2024-12-01,DJF,1.0,7.0,7.0,7.0,7.0,7.0,7.0,VIIRS observed,observed,0.0,False,7.0,,0.0
+Centre,2025,1,2025-01-01,DJF,1.0,8.0,8.0,8.0,8.0,8.0,8.0,VIIRS observed,observed,0.0,False,8.0,,0.0
+Centre,2025,2,2025-02-01,DJF,1.0,1.0,1.0,1.0,1.0,1.0,1.0,VIIRS observed,observed,0.0,False,1.0,,0.0
+Centre,2025,3,2025-03-01,MAM,5.0,9.0,9.0,9.0,9.0,9.0,9.0,VIIRS observed,observed,0.0,False,9.0,,0.0
+Centre,2025,4,2025-04-01,MAM,7.0,26.0,26.0,26.0,26.0,26.0,26.0,VIIRS observed,observed,0.0,False,26.0,,0.0
+Centre,2025,5,2025-05-01,MAM,14.0,15.0,15.0,15.0,15.0,15.0,15.0,VIIRS observed,observed,0.0,False,15.0,,4.08
+Centre,2025,6,2025-06-01,JJA,23.0,66.0,66.0,66.0,66.0,66.0,66.0,VIIRS observed,observed,0.0,False,66.0,,1.29
+Centre,2025,7,2025-07-01,JJA,36.0,120.81,120.81,120.81,120.81,120.81,120.81,VIIRS observed,observed,1.0,False,120.81,,7.08
+Centre,2025,8,2025-08-01,JJA,24.0,98.0,98.0,98.0,98.0,98.0,98.0,VIIRS observed,observed,0.0,False,98.0,,2.15
+Centre,2025,9,2025-09-01,SON,24.0,60.0,60.0,60.0,60.0,60.0,60.0,VIIRS observed,observed,0.0,False,60.0,,0.0
+Centre,2025,10,2025-10-01,SON,17.0,38.0,38.0,38.0,38.0,38.0,38.0,VIIRS observed,observed,0.0,False,38.0,,0.0
+Centre,2025,11,2025-11-01,SON,3.0,12.0,12.0,12.0,12.0,12.0,12.0,VIIRS observed,observed,0.0,False,12.0,,0.0
+Centre,2025,12,2025-12-01,DJF,0.0,2.0,2.0,2.0,2.0,2.0,2.0,VIIRS observed,observed,0.0,False,2.0,,0.0
+Centre,2026,1,2026-01-01,DJF,0.0,1.0,1.0,1.0,1.0,1.0,1.0,VIIRS observed,observed,0.0,False,1.0,,
+Centre,2026,2,2026-02-01,DJF,2.0,2.0,2.0,2.0,2.0,2.0,2.0,VIIRS observed,observed,0.0,False,2.0,,
+Centre,2026,3,2026-03-01,MAM,7.0,8.0,8.0,8.0,8.0,8.0,8.0,VIIRS observed,observed,0.0,False,8.0,,
+Centre,2026,4,2026-04-01,MAM,17.0,41.77,41.77,41.77,41.77,41.77,41.77,VIIRS observed,observed,2.0,False,41.77,,
+Centre,2026,5,2026-05-01,MAM,13.0,24.79,24.79,24.79,24.79,24.79,24.79,VIIRS observed,observed,11.0,False,24.79,,
+Centre,2026,6,2026-06-01,JJA,11.0,47.91,47.91,47.91,47.91,47.91,47.91,VIIRS observed,observed,1.0,False,47.91,,
+Centre,2026,7,2026-07-01,JJA,42.0,137.88,137.88,137.88,137.88,137.88,137.88,VIIRS observed,observed,6.0,False,137.88,,
+Centre,2026,8,2026-08-01,JJA,69.0,167.67,167.67,167.67,167.67,167.67,167.67,VIIRS observed,observed,1.0,False,167.67,,
+Centre,2026,9,2026-09-01,SON,30.0,135.0,135.0,135.0,135.0,135.0,135.0,VIIRS observed,observed,0.0,False,135.0,,
+Centre,2026,10,2026-10-01,SON,4.0,79.53,79.53,79.53,79.53,79.53,79.53,VIIRS observed,observed,19.0,False,79.53,,
+Centre,2026,11,2026-11-01,SON,0.0,3.81,3.81,3.81,3.81,3.81,3.81,VIIRS observed,observed,4.0,True,3.81,,
+North,2003,1,2003-01-01,DJF,1.0,,14.11,6.0,24.0,11.55,15.74,converted from MODIS,low,,False,12.17,0.5,0.0
+North,2003,2,2003-02-01,DJF,31.0,,78.99,37.0,128.0,71.66,85.25,converted from MODIS,low,,False,73.78,0.5,0.0
+North,2003,3,2003-03-01,MAM,88.0,,229.93,111.0,369.0,221.43,240.06,converted from MODIS,low,,False,253.79,0.45,0.0
+North,2003,4,2003-04-01,MAM,84.0,,234.19,113.0,376.0,222.04,244.96,converted from MODIS,low,,False,246.32,0.46,1.93
+North,2003,5,2003-05-01,MAM,39.0,,162.78,78.0,262.0,153.12,168.82,converted from MODIS,low,,False,150.92,0.5,0.0
+North,2003,6,2003-06-01,JJA,62.0,,270.8,130.0,434.0,262.73,285.05,converted from MODIS,low,,False,308.17,0.5,0.0
+North,2003,7,2003-07-01,JJA,69.0,,309.95,150.0,497.0,297.31,330.28,converted from MODIS,low,,False,330.01,0.5,4.08
+North,2003,8,2003-08-01,JJA,139.0,,490.27,237.0,785.0,463.86,521.85,converted from MODIS,low,,False,517.81,0.29,20.82
+North,2003,9,2003-09-01,SON,271.0,,397.66,192.0,637.0,372.35,432.76,converted from MODIS,low,,False,397.66,0.0,468.81
+North,2003,10,2003-10-01,SON,211.0,,333.75,161.0,535.0,317.48,362.76,converted from MODIS,low,,False,338.2,0.08,95.95
+North,2003,11,2003-11-01,SON,5.0,,24.74,11.0,41.0,22.77,26.76,converted from MODIS,low,,False,33.34,0.5,0.0
+North,2003,12,2003-12-01,DJF,5.0,,22.88,10.0,38.0,20.35,24.2,converted from MODIS,low,,False,24.86,0.5,0.0
+North,2004,1,2004-01-01,DJF,1.0,,13.64,5.0,23.0,11.6,15.35,converted from MODIS,low,,False,12.17,0.5,0.0
+North,2004,2,2004-02-01,DJF,13.0,,34.84,16.0,57.0,31.79,38.34,converted from MODIS,low,,False,43.11,0.5,0.0
+North,2004,3,2004-03-01,MAM,47.0,,135.95,65.0,219.0,130.28,143.14,converted from MODIS,low,,False,169.9,0.5,0.0
+North,2004,4,2004-04-01,MAM,28.0,,113.96,54.0,184.0,108.65,119.12,converted from MODIS,low,,False,122.45,0.5,0.22
+North,2004,5,2004-05-01,MAM,39.0,,155.09,74.0,249.0,145.67,159.92,converted from MODIS,low,,False,150.92,0.5,56.03
+North,2004,6,2004-06-01,JJA,51.0,,241.0,116.0,387.0,225.22,249.16,converted from MODIS,low,,False,272.04,0.5,0.0
+North,2004,7,2004-07-01,JJA,56.0,,261.06,126.0,419.0,247.69,274.78,converted from MODIS,low,,False,288.76,0.5,0.0
+North,2004,8,2004-08-01,JJA,30.0,,201.98,97.0,324.0,190.39,215.28,converted from MODIS,low,,False,194.37,0.5,2.15
+North,2004,9,2004-09-01,SON,77.0,,233.11,112.0,374.0,222.48,244.0,converted from MODIS,low,,False,176.58,0.48,33.7
+North,2004,10,2004-10-01,SON,39.0,,103.82,49.0,167.0,98.01,108.55,converted from MODIS,low,,False,114.41,0.5,111.19
+North,2004,11,2004-11-01,SON,14.0,,52.11,24.0,85.0,48.83,56.11,converted from MODIS,low,,False,60.48,0.5,0.0
+North,2004,12,2004-12-01,DJF,4.0,,20.01,9.0,33.0,17.82,22.06,converted from MODIS,low,,False,22.08,0.5,0.0
+North,2005,1,2005-01-01,DJF,16.0,,48.14,22.0,78.0,45.46,51.36,converted from MODIS,low,,False,48.91,0.5,0.0
+North,2005,2,2005-02-01,DJF,54.0,,107.18,51.0,173.0,97.96,115.74,converted from MODIS,low,,False,104.9,0.5,7.94
+North,2005,3,2005-03-01,MAM,81.0,,201.05,97.0,323.0,194.58,211.91,converted from MODIS,low,,False,240.63,0.47,41.86
+North,2005,4,2005-04-01,MAM,65.0,,196.94,95.0,316.0,183.68,203.5,converted from MODIS,low,,False,208.97,0.5,0.0
+North,2005,5,2005-05-01,MAM,63.0,,207.44,100.0,333.0,195.35,218.6,converted from MODIS,low,,False,204.83,0.5,0.64
+North,2005,6,2005-06-01,JJA,60.0,,254.8,123.0,409.0,247.73,268.22,converted from MODIS,low,,False,301.77,0.5,0.0
+North,2005,7,2005-07-01,JJA,37.0,,220.35,106.0,354.0,210.1,233.21,converted from MODIS,low,,False,221.87,0.5,0.0
+North,2005,8,2005-08-01,JJA,28.0,,194.41,93.0,312.0,178.21,208.85,converted from MODIS,low,,False,186.13,0.5,0.86
+North,2005,9,2005-09-01,SON,44.0,,159.05,76.0,256.0,151.36,171.95,converted from MODIS,low,,False,123.51,0.5,35.85
+North,2005,10,2005-10-01,SON,80.0,,146.41,70.0,236.0,137.25,156.34,converted from MODIS,low,,False,180.97,0.47,46.15
+North,2005,11,2005-11-01,SON,1.0,,13.69,5.0,23.0,11.99,15.61,converted from MODIS,low,,False,16.33,0.5,0.22
+North,2005,12,2005-12-01,DJF,1.0,,13.37,5.0,23.0,11.49,14.57,converted from MODIS,low,,False,12.17,0.5,0.0
+North,2006,1,2006-01-01,DJF,2.0,,16.76,7.0,28.0,13.92,18.61,converted from MODIS,low,,False,15.84,0.5,0.0
+North,2006,2,2006-02-01,DJF,8.0,,32.82,15.0,54.0,29.73,35.57,converted from MODIS,low,,False,32.35,0.5,0.0
+North,2006,3,2006-03-01,MAM,99.0,,229.83,111.0,369.0,223.71,240.89,converted from MODIS,low,,False,273.76,0.41,117.63
+North,2006,4,2006-04-01,MAM,45.0,,168.86,81.0,271.0,158.64,174.5,converted from MODIS,low,,False,165.27,0.5,0.0
+North,2006,5,2006-05-01,MAM,26.0,,130.49,62.0,210.0,124.37,135.24,converted from MODIS,low,,False,116.9,0.5,0.0
+North,2006,6,2006-06-01,JJA,53.0,,241.94,116.0,388.0,233.37,254.14,converted from MODIS,low,,False,278.79,0.5,0.0
+North,2006,7,2006-07-01,JJA,81.0,,341.84,165.0,548.0,330.04,368.18,converted from MODIS,low,,False,365.75,0.47,0.43
+North,2006,8,2006-08-01,JJA,45.0,,237.36,114.0,381.0,220.6,243.03,converted from MODIS,low,,False,251.2,0.5,7.3
+North,2006,9,2006-09-01,SON,52.0,,177.96,85.0,286.0,172.45,185.98,converted from MODIS,low,,False,137.37,0.5,35.2
+North,2006,10,2006-10-01,SON,125.0,,243.51,117.0,391.0,235.45,259.97,converted from MODIS,low,,False,241.16,0.34,151.77
+North,2006,11,2006-11-01,SON,29.0,,80.73,38.0,131.0,75.99,84.48,converted from MODIS,low,,False,94.9,0.5,5.37
+North,2006,12,2006-12-01,DJF,0.0,,10.63,4.0,18.0,9.3,11.95,converted from MODIS,low,,False,7.76,0.5,3.86
+North,2007,1,2007-01-01,DJF,16.0,,41.35,19.0,68.0,37.07,44.54,converted from MODIS,low,,False,48.91,0.5,2.79
+North,2007,2,2007-02-01,DJF,6.0,,27.34,12.0,45.0,24.64,29.56,converted from MODIS,low,,False,27.48,0.5,0.86
+North,2007,3,2007-03-01,MAM,78.0,,204.74,98.0,329.0,196.46,215.35,converted from MODIS,low,,False,234.87,0.48,1.29
+North,2007,4,2007-04-01,MAM,51.0,,197.34,95.0,317.0,186.73,204.21,converted from MODIS,low,,False,178.98,0.5,0.0
+North,2007,5,2007-05-01,MAM,54.0,,201.3,97.0,323.0,192.47,212.79,converted from MODIS,low,,False,185.62,0.5,0.0
+North,2007,6,2007-06-01,JJA,29.0,,173.08,83.0,278.0,163.0,177.66,converted from MODIS,low,,False,190.27,0.5,0.0
+North,2007,7,2007-07-01,JJA,94.0,,369.44,178.0,592.0,357.49,394.45,converted from MODIS,low,,False,402.46,0.43,0.0
+North,2007,8,2007-08-01,JJA,30.0,,208.6,100.0,335.0,190.96,220.07,converted from MODIS,low,,False,194.37,0.5,7.3
+North,2007,9,2007-09-01,SON,65.0,,210.17,101.0,337.0,197.77,221.06,converted from MODIS,low,,False,158.42,0.5,16.32
+North,2007,10,2007-10-01,SON,210.0,,336.07,162.0,539.0,320.48,364.87,converted from MODIS,low,,False,337.16,0.08,145.54
+North,2007,11,2007-11-01,SON,29.0,,88.89,42.0,144.0,84.48,95.28,converted from MODIS,low,,False,94.9,0.5,31.99
+North,2007,12,2007-12-01,DJF,7.0,,30.87,14.0,51.0,28.77,35.62,converted from MODIS,low,,False,29.97,0.5,0.0
+North,2008,1,2008-01-01,DJF,2.0,,15.5,6.0,26.0,13.03,17.05,converted from MODIS,low,,False,15.84,0.5,0.0
+North,2008,2,2008-02-01,DJF,22.0,,64.53,30.0,105.0,58.37,68.61,converted from MODIS,low,,False,59.53,0.5,9.88
+North,2008,3,2008-03-01,MAM,104.0,,247.25,119.0,397.0,239.15,261.94,converted from MODIS,low,,False,282.58,0.4,1.29
+North,2008,4,2008-04-01,MAM,45.0,,157.22,75.0,253.0,151.32,162.5,converted from MODIS,low,,False,165.27,0.5,0.0
+North,2008,5,2008-05-01,MAM,39.0,,151.51,72.0,244.0,143.24,156.17,converted from MODIS,low,,False,150.92,0.5,0.0
+North,2008,6,2008-06-01,JJA,47.0,,218.76,105.0,351.0,205.36,226.33,converted from MODIS,low,,False,258.25,0.5,4.29
+North,2008,7,2008-07-01,JJA,61.0,,283.13,136.0,454.0,270.12,296.11,converted from MODIS,low,,False,304.98,0.5,0.0
+North,2008,8,2008-08-01,JJA,61.0,,309.45,149.0,496.0,287.24,323.12,converted from MODIS,low,,False,304.98,0.5,0.0
+North,2008,9,2008-09-01,SON,45.0,,156.21,75.0,251.0,153.61,168.99,converted from MODIS,low,,False,125.29,0.5,29.41
+North,2008,10,2008-10-01,SON,168.0,,300.21,145.0,481.0,284.07,318.95,converted from MODIS,low,,False,291.87,0.21,116.78
+North,2008,11,2008-11-01,SON,5.0,,25.23,11.0,42.0,24.07,27.04,converted from MODIS,low,,False,33.34,0.5,0.22
+North,2008,12,2008-12-01,DJF,0.0,,10.04,4.0,17.0,8.43,11.24,converted from MODIS,low,,False,7.76,0.5,0.0
+North,2009,1,2009-01-01,DJF,0.0,,9.21,3.0,16.0,7.11,11.02,converted from MODIS,low,,False,7.76,0.5,0.0
+North,2009,2,2009-02-01,DJF,20.0,,57.96,27.0,94.0,54.75,64.16,converted from MODIS,low,,False,56.11,0.5,5.58
+North,2009,3,2009-03-01,MAM,73.0,,195.52,94.0,314.0,188.59,207.37,converted from MODIS,low,,False,225.1,0.49,0.64
+North,2009,4,2009-04-01,MAM,33.0,,133.56,64.0,215.0,120.87,136.79,converted from MODIS,low,,False,135.79,0.5,0.0
+North,2009,5,2009-05-01,MAM,57.0,,205.32,99.0,330.0,191.0,212.27,converted from MODIS,low,,False,192.14,0.5,0.0
+North,2009,6,2009-06-01,JJA,54.0,,249.77,120.0,401.0,232.4,257.17,converted from MODIS,low,,False,282.14,0.5,0.0
+North,2009,7,2009-07-01,JJA,50.0,,263.87,127.0,423.0,248.42,275.77,converted from MODIS,low,,False,268.62,0.5,0.0
+North,2009,8,2009-08-01,JJA,59.0,,308.47,149.0,495.0,284.65,320.37,converted from MODIS,low,,False,298.55,0.5,3.65
+North,2009,9,2009-09-01,SON,109.0,,260.12,125.0,417.0,253.99,280.51,converted from MODIS,low,,False,220.79,0.38,51.73
+North,2009,10,2009-10-01,SON,144.0,,262.07,126.0,420.0,255.34,284.52,converted from MODIS,low,,False,264.21,0.28,44.65
+North,2009,11,2009-11-01,SON,3.0,,19.66,8.0,33.0,16.81,21.2,converted from MODIS,low,,False,25.62,0.5,0.43
+North,2009,12,2009-12-01,DJF,0.0,,11.03,4.0,19.0,9.3,12.71,converted from MODIS,low,,False,7.76,0.5,0.0
+North,2010,1,2010-01-01,DJF,0.0,,11.32,4.0,19.0,8.81,13.45,converted from MODIS,low,,False,7.76,0.5,0.0
+North,2010,2,2010-02-01,DJF,6.0,,24.45,11.0,41.0,21.68,27.17,converted from MODIS,low,,False,27.48,0.5,0.0
+North,2010,3,2010-03-01,MAM,38.0,,124.09,59.0,200.0,118.59,130.75,converted from MODIS,low,,False,148.46,0.5,0.43
+North,2010,4,2010-04-01,MAM,55.0,,191.68,92.0,308.0,182.29,198.62,converted from MODIS,low,,False,187.81,0.5,0.0
+North,2010,5,2010-05-01,MAM,26.0,,123.12,59.0,198.0,115.67,126.47,converted from MODIS,low,,False,116.9,0.5,0.0
+North,2010,6,2010-06-01,JJA,66.0,,265.87,128.0,427.0,254.35,275.94,converted from MODIS,low,,False,320.75,0.5,0.22
+North,2010,7,2010-07-01,JJA,62.0,,286.11,138.0,459.0,272.92,301.92,converted from MODIS,low,,False,308.17,0.5,0.0
+North,2010,8,2010-08-01,JJA,73.0,,310.9,150.0,499.0,297.51,329.75,converted from MODIS,low,,False,342.15,0.49,0.0
+North,2010,9,2010-09-01,SON,50.0,,171.95,82.0,276.0,165.68,180.81,converted from MODIS,low,,False,133.98,0.5,1.93
+North,2010,10,2010-10-01,SON,67.0,,146.58,70.0,236.0,144.69,156.13,converted from MODIS,low,,False,161.52,0.5,83.93
+North,2010,11,2010-11-01,SON,6.0,,25.16,11.0,42.0,22.85,28.32,converted from MODIS,low,,False,36.86,0.5,0.0
+North,2010,12,2010-12-01,DJF,0.0,,10.79,4.0,19.0,9.07,13.35,converted from MODIS,low,,False,7.76,0.5,0.0
+North,2011,1,2011-01-01,DJF,2.0,,15.69,6.0,26.0,11.81,18.71,converted from MODIS,low,,False,15.84,0.5,0.0
+North,2011,2,2011-02-01,DJF,20.0,,49.04,23.0,80.0,43.42,54.62,converted from MODIS,low,,False,56.11,0.5,0.0
+North,2011,3,2011-03-01,MAM,82.0,,202.58,97.0,325.0,192.72,216.41,converted from MODIS,low,,False,242.54,0.46,3.01
+North,2011,4,2011-04-01,MAM,62.0,,202.07,97.0,325.0,191.89,213.21,converted from MODIS,low,,False,202.75,0.5,5.8
+North,2011,5,2011-05-01,MAM,73.0,,226.37,109.0,363.0,217.45,239.68,converted from MODIS,low,,False,225.1,0.49,0.0
+North,2011,6,2011-06-01,JJA,38.0,,186.83,90.0,300.0,176.22,191.82,converted from MODIS,low,,False,225.65,0.5,0.0
+North,2011,7,2011-07-01,JJA,48.0,,241.59,116.0,388.0,229.45,253.46,converted from MODIS,low,,False,261.73,0.5,0.0
+North,2011,8,2011-08-01,JJA,63.0,,315.46,152.0,506.0,297.7,324.0,converted from MODIS,low,,False,311.34,0.5,8.59
+North,2011,9,2011-09-01,SON,96.0,,263.31,127.0,422.0,249.09,280.3,converted from MODIS,low,,False,203.46,0.42,176.02
+North,2011,10,2011-10-01,SON,203.0,,336.99,163.0,540.0,319.79,364.38,converted from MODIS,low,,False,329.85,0.1,70.19
+North,2011,11,2011-11-01,SON,13.0,,42.49,19.0,69.0,40.68,47.26,converted from MODIS,low,,False,57.83,0.5,1.07
+North,2011,12,2011-12-01,DJF,12.0,,42.01,19.0,69.0,39.7,46.54,converted from MODIS,low,,False,41.08,0.5,4.72
+North,2012,1,2012-01-01,DJF,16.0,,54.79,25.0,89.0,48.73,57.95,converted from MODIS,low,,False,48.91,0.5,0.0
+North,2012,2,2012-02-01,DJF,51.0,68.0,68.0,68.0,68.0,68.0,68.0,VIIRS observed,observed,0.0,False,68.0,,48.3
+North,2012,3,2012-03-01,MAM,130.0,254.0,254.0,254.0,254.0,254.0,254.0,VIIRS observed,observed,0.0,False,254.0,,0.0
+North,2012,4,2012-04-01,MAM,18.0,163.0,163.0,163.0,163.0,163.0,163.0,VIIRS observed,observed,0.0,False,163.0,,0.22
+North,2012,5,2012-05-01,MAM,49.0,235.0,235.0,235.0,235.0,235.0,235.0,VIIRS observed,observed,0.0,False,235.0,,0.0
+North,2012,6,2012-06-01,JJA,56.0,190.0,190.0,190.0,190.0,190.0,190.0,VIIRS observed,observed,0.0,False,190.0,,1.07
+North,2012,7,2012-07-01,JJA,51.0,281.0,281.0,281.0,281.0,281.0,281.0,VIIRS observed,observed,0.0,False,281.0,,0.0
+North,2012,8,2012-08-01,JJA,43.0,437.0,437.0,437.0,437.0,437.0,437.0,VIIRS observed,observed,0.0,False,437.0,,19.1
+North,2012,9,2012-09-01,SON,40.0,159.0,159.0,159.0,159.0,159.0,159.0,VIIRS observed,observed,0.0,False,159.0,,13.74
+North,2012,10,2012-10-01,SON,80.0,159.0,159.0,159.0,159.0,159.0,159.0,VIIRS observed,observed,0.0,False,159.0,,0.0
+North,2012,11,2012-11-01,SON,3.0,9.0,9.0,9.0,9.0,9.0,9.0,VIIRS observed,observed,0.0,False,9.0,,0.0
+North,2012,12,2012-12-01,DJF,1.0,12.0,12.0,12.0,12.0,12.0,12.0,VIIRS observed,observed,0.0,False,12.0,,0.0
+North,2013,1,2013-01-01,DJF,2.0,41.0,41.0,41.0,41.0,41.0,41.0,VIIRS observed,observed,0.0,False,41.0,,0.0
+North,2013,2,2013-02-01,DJF,9.0,25.0,25.0,25.0,25.0,25.0,25.0,VIIRS observed,observed,0.0,False,25.0,,0.0
+North,2013,3,2013-03-01,MAM,22.0,54.0,54.0,54.0,54.0,54.0,54.0,VIIRS observed,observed,0.0,False,54.0,,0.0
+North,2013,4,2013-04-01,MAM,32.0,189.0,189.0,189.0,189.0,189.0,189.0,VIIRS observed,observed,0.0,False,189.0,,0.0
+North,2013,5,2013-05-01,MAM,34.0,120.0,120.0,120.0,120.0,120.0,120.0,VIIRS observed,observed,0.0,False,120.0,,7.94
+North,2013,6,2013-06-01,JJA,61.0,188.0,188.0,188.0,188.0,188.0,188.0,VIIRS observed,observed,0.0,False,188.0,,11.59
+North,2013,7,2013-07-01,JJA,70.0,304.0,304.0,304.0,304.0,304.0,304.0,VIIRS observed,observed,0.0,False,304.0,,2.15
+North,2013,8,2013-08-01,JJA,72.0,402.0,402.0,402.0,402.0,402.0,402.0,VIIRS observed,observed,0.0,False,402.0,,9.23
+North,2013,9,2013-09-01,SON,38.0,178.0,178.0,178.0,178.0,178.0,178.0,VIIRS observed,observed,0.0,False,178.0,,4.51
+North,2013,10,2013-10-01,SON,17.0,41.0,41.0,41.0,41.0,41.0,41.0,VIIRS observed,observed,0.0,False,41.0,,0.86
+North,2013,11,2013-11-01,SON,20.0,39.0,39.0,39.0,39.0,39.0,39.0,VIIRS observed,observed,0.0,False,39.0,,6.44
+North,2013,12,2013-12-01,DJF,3.0,22.0,22.0,22.0,22.0,22.0,22.0,VIIRS observed,observed,0.0,False,22.0,,0.0
+North,2014,1,2014-01-01,DJF,4.0,6.0,6.0,6.0,6.0,6.0,6.0,VIIRS observed,observed,0.0,False,6.0,,0.0
+North,2014,2,2014-02-01,DJF,20.0,24.0,24.0,24.0,24.0,24.0,24.0,VIIRS observed,observed,0.0,False,24.0,,0.0
+North,2014,3,2014-03-01,MAM,103.0,143.0,143.0,143.0,143.0,143.0,143.0,VIIRS observed,observed,0.0,False,143.0,,12.45
+North,2014,4,2014-04-01,MAM,30.0,180.0,180.0,180.0,180.0,180.0,180.0,VIIRS observed,observed,0.0,False,180.0,,1.93
+North,2014,5,2014-05-01,MAM,55.0,198.0,198.0,198.0,198.0,198.0,198.0,VIIRS observed,observed,0.0,False,198.0,,0.0
+North,2014,6,2014-06-01,JJA,28.0,164.0,164.0,164.0,164.0,164.0,164.0,VIIRS observed,observed,0.0,False,164.0,,0.0
+North,2014,7,2014-07-01,JJA,22.0,197.0,197.0,197.0,197.0,197.0,197.0,VIIRS observed,observed,0.0,False,197.0,,0.0
+North,2014,8,2014-08-01,JJA,23.0,229.0,229.0,229.0,229.0,229.0,229.0,VIIRS observed,observed,0.0,False,229.0,,0.0
+North,2014,9,2014-09-01,SON,47.0,175.0,175.0,175.0,175.0,175.0,175.0,VIIRS observed,observed,0.0,False,175.0,,7.3
+North,2014,10,2014-10-01,SON,62.0,148.0,148.0,148.0,148.0,148.0,148.0,VIIRS observed,observed,0.0,False,148.0,,60.96
+North,2014,11,2014-11-01,SON,15.0,14.0,14.0,14.0,14.0,14.0,14.0,VIIRS observed,observed,0.0,False,14.0,,0.43
+North,2014,12,2014-12-01,DJF,3.0,6.0,6.0,6.0,6.0,6.0,6.0,VIIRS observed,observed,0.0,False,6.0,,0.0
+North,2015,1,2015-01-01,DJF,5.0,37.0,37.0,37.0,37.0,37.0,37.0,VIIRS observed,observed,0.0,False,37.0,,0.0
+North,2015,2,2015-02-01,DJF,14.0,31.0,31.0,31.0,31.0,31.0,31.0,VIIRS observed,observed,0.0,False,31.0,,2.79
+North,2015,3,2015-03-01,MAM,74.0,153.0,153.0,153.0,153.0,153.0,153.0,VIIRS observed,observed,0.0,False,153.0,,38.21
+North,2015,4,2015-04-01,MAM,49.0,258.0,258.0,258.0,258.0,258.0,258.0,VIIRS observed,observed,0.0,False,258.0,,0.0
+North,2015,5,2015-05-01,MAM,45.0,147.0,147.0,147.0,147.0,147.0,147.0,VIIRS observed,observed,0.0,False,147.0,,0.0
+North,2015,6,2015-06-01,JJA,74.0,183.0,183.0,183.0,183.0,183.0,183.0,VIIRS observed,observed,0.0,False,183.0,,0.0
+North,2015,7,2015-07-01,JJA,64.0,252.0,252.0,252.0,252.0,252.0,252.0,VIIRS observed,observed,0.0,False,252.0,,0.22
+North,2015,8,2015-08-01,JJA,53.0,285.0,285.0,285.0,285.0,285.0,285.0,VIIRS observed,observed,0.0,False,285.0,,7.09
+North,2015,9,2015-09-01,SON,63.0,220.0,220.0,220.0,220.0,220.0,220.0,VIIRS observed,observed,0.0,False,220.0,,0.22
+North,2015,10,2015-10-01,SON,23.0,71.0,71.0,71.0,71.0,71.0,71.0,VIIRS observed,observed,0.0,False,71.0,,0.0
+North,2015,11,2015-11-01,SON,33.0,74.0,74.0,74.0,74.0,74.0,74.0,VIIRS observed,observed,0.0,False,74.0,,0.0
+North,2015,12,2015-12-01,DJF,11.0,65.0,65.0,65.0,65.0,65.0,65.0,VIIRS observed,observed,0.0,False,65.0,,0.0
+North,2016,1,2016-01-01,DJF,10.0,44.0,44.0,44.0,44.0,44.0,44.0,VIIRS observed,observed,0.0,False,44.0,,0.0
+North,2016,2,2016-02-01,DJF,11.0,29.0,29.0,29.0,29.0,29.0,29.0,VIIRS observed,observed,0.0,False,29.0,,0.0
+North,2016,3,2016-03-01,MAM,65.0,100.0,100.0,100.0,100.0,100.0,100.0,VIIRS observed,observed,0.0,False,100.0,,43.36
+North,2016,4,2016-04-01,MAM,37.0,171.0,171.0,171.0,171.0,171.0,171.0,VIIRS observed,observed,0.0,False,171.0,,0.0
+North,2016,5,2016-05-01,MAM,75.0,117.0,117.0,117.0,117.0,117.0,117.0,VIIRS observed,observed,0.0,False,117.0,,0.0
+North,2016,6,2016-06-01,JJA,54.0,147.0,147.0,147.0,147.0,147.0,147.0,VIIRS observed,observed,0.0,False,147.0,,0.22
+North,2016,7,2016-07-01,JJA,51.0,244.0,244.0,244.0,244.0,244.0,244.0,VIIRS observed,observed,0.0,False,244.0,,0.0
+North,2016,8,2016-08-01,JJA,43.0,459.0,459.0,459.0,459.0,459.0,459.0,VIIRS observed,observed,0.0,False,459.0,,9.66
+North,2016,9,2016-09-01,SON,61.0,277.0,277.0,277.0,277.0,277.0,277.0,VIIRS observed,observed,0.0,False,277.0,,16.96
+North,2016,10,2016-10-01,SON,69.0,149.0,149.0,149.0,149.0,149.0,149.0,VIIRS observed,observed,0.0,False,149.0,,20.39
+North,2016,11,2016-11-01,SON,10.0,25.0,25.0,25.0,25.0,25.0,25.0,VIIRS observed,observed,0.0,False,25.0,,0.0
+North,2016,12,2016-12-01,DJF,9.0,33.0,33.0,33.0,33.0,33.0,33.0,VIIRS observed,observed,0.0,False,33.0,,0.86
+North,2017,1,2017-01-01,DJF,40.0,106.0,106.0,106.0,106.0,106.0,106.0,VIIRS observed,observed,0.0,False,106.0,,7.94
+North,2017,2,2017-02-01,DJF,24.0,37.0,37.0,37.0,37.0,37.0,37.0,VIIRS observed,observed,0.0,False,37.0,,0.0
+North,2017,3,2017-03-01,MAM,74.0,154.0,154.0,154.0,154.0,154.0,154.0,VIIRS observed,observed,0.0,False,154.0,,0.0
+North,2017,4,2017-04-01,MAM,53.0,236.0,236.0,236.0,236.0,236.0,236.0,VIIRS observed,observed,0.0,False,236.0,,0.0
+North,2017,5,2017-05-01,MAM,42.0,212.0,212.0,212.0,212.0,212.0,212.0,VIIRS observed,observed,0.0,False,212.0,,0.0
+North,2017,6,2017-06-01,JJA,52.0,204.0,204.0,204.0,204.0,204.0,204.0,VIIRS observed,observed,0.0,False,204.0,,0.0
+North,2017,7,2017-07-01,JJA,54.0,293.0,293.0,293.0,293.0,293.0,293.0,VIIRS observed,observed,0.0,False,293.0,,3.43
+North,2017,8,2017-08-01,JJA,67.0,438.0,438.0,438.0,438.0,438.0,438.0,VIIRS observed,observed,0.0,False,438.0,,19.96
+North,2017,9,2017-09-01,SON,50.0,176.0,176.0,176.0,176.0,176.0,176.0,VIIRS observed,observed,0.0,False,176.0,,33.7
+North,2017,10,2017-10-01,SON,237.0,448.0,448.0,448.0,448.0,448.0,448.0,VIIRS observed,observed,0.0,False,448.0,,164.0
+North,2017,11,2017-11-01,SON,17.0,22.0,22.0,22.0,22.0,22.0,22.0,VIIRS observed,observed,0.0,False,22.0,,4.51
+North,2017,12,2017-12-01,DJF,0.0,14.0,14.0,14.0,14.0,14.0,14.0,VIIRS observed,observed,0.0,False,14.0,,0.43
+North,2018,1,2018-01-01,DJF,2.0,18.0,18.0,18.0,18.0,18.0,18.0,VIIRS observed,observed,0.0,False,18.0,,0.0
+North,2018,2,2018-02-01,DJF,7.0,15.0,15.0,15.0,15.0,15.0,15.0,VIIRS observed,observed,0.0,False,15.0,,0.0
+North,2018,3,2018-03-01,MAM,55.0,87.0,87.0,87.0,87.0,87.0,87.0,VIIRS observed,observed,0.0,False,87.0,,0.0
+North,2018,4,2018-04-01,MAM,47.0,228.0,228.0,228.0,228.0,228.0,228.0,VIIRS observed,observed,0.0,False,228.0,,0.0
+North,2018,5,2018-05-01,MAM,24.0,134.0,134.0,134.0,134.0,134.0,134.0,VIIRS observed,observed,0.0,False,134.0,,0.0
+North,2018,6,2018-06-01,JJA,34.0,169.0,169.0,169.0,169.0,169.0,169.0,VIIRS observed,observed,0.0,False,169.0,,0.0
+North,2018,7,2018-07-01,JJA,57.0,204.0,204.0,204.0,204.0,204.0,204.0,VIIRS observed,observed,0.0,False,204.0,,0.0
+North,2018,8,2018-08-01,JJA,35.0,375.0,375.0,375.0,375.0,375.0,375.0,VIIRS observed,observed,0.0,False,375.0,,0.0
+North,2018,9,2018-09-01,SON,63.0,302.0,302.0,302.0,302.0,302.0,302.0,VIIRS observed,observed,0.0,False,302.0,,11.16
+North,2018,10,2018-10-01,SON,70.0,157.0,157.0,157.0,157.0,157.0,157.0,VIIRS observed,observed,0.0,False,157.0,,12.88
+North,2018,11,2018-11-01,SON,2.0,11.0,11.0,11.0,11.0,11.0,11.0,VIIRS observed,observed,0.0,False,11.0,,1.29
+North,2018,12,2018-12-01,DJF,2.0,26.0,26.0,26.0,26.0,26.0,26.0,VIIRS observed,observed,0.0,False,26.0,,0.0
+North,2019,1,2019-01-01,DJF,9.0,62.0,62.0,62.0,62.0,62.0,62.0,VIIRS observed,observed,0.0,False,62.0,,0.86
+North,2019,2,2019-02-01,DJF,50.0,98.0,98.0,98.0,98.0,98.0,98.0,VIIRS observed,observed,0.0,False,98.0,,1.72
+North,2019,3,2019-03-01,MAM,157.0,285.0,285.0,285.0,285.0,285.0,285.0,VIIRS observed,observed,0.0,False,285.0,,10.52
+North,2019,4,2019-04-01,MAM,43.0,155.0,155.0,155.0,155.0,155.0,155.0,VIIRS observed,observed,0.0,False,155.0,,0.64
+North,2019,5,2019-05-01,MAM,46.0,171.0,171.0,171.0,171.0,171.0,171.0,VIIRS observed,observed,0.0,False,171.0,,0.0
+North,2019,6,2019-06-01,JJA,71.0,215.0,215.0,215.0,215.0,215.0,215.0,VIIRS observed,observed,0.0,False,215.0,,8.37
+North,2019,7,2019-07-01,JJA,55.0,291.0,291.0,291.0,291.0,291.0,291.0,VIIRS observed,observed,0.0,False,291.0,,0.22
+North,2019,8,2019-08-01,JJA,35.0,309.0,309.0,309.0,309.0,309.0,309.0,VIIRS observed,observed,0.0,False,309.0,,1.07
+North,2019,9,2019-09-01,SON,36.0,173.0,173.0,173.0,173.0,173.0,173.0,VIIRS observed,observed,0.0,False,173.0,,0.0
+North,2019,10,2019-10-01,SON,39.0,81.0,81.0,81.0,81.0,81.0,81.0,VIIRS observed,observed,0.0,False,81.0,,0.64
+North,2019,11,2019-11-01,SON,10.0,5.0,5.0,5.0,5.0,5.0,5.0,VIIRS observed,observed,0.0,False,5.0,,0.0
+North,2019,12,2019-12-01,DJF,1.0,10.0,10.0,10.0,10.0,10.0,10.0,VIIRS observed,observed,0.0,False,10.0,,0.0
+North,2020,1,2020-01-01,DJF,3.0,27.0,27.0,27.0,27.0,27.0,27.0,VIIRS observed,observed,0.0,False,27.0,,0.0
+North,2020,2,2020-02-01,DJF,21.0,69.0,69.0,69.0,69.0,69.0,69.0,VIIRS observed,observed,0.0,False,69.0,,0.43
+North,2020,3,2020-03-01,MAM,47.0,103.0,103.0,103.0,103.0,103.0,103.0,VIIRS observed,observed,0.0,False,103.0,,1.29
+North,2020,4,2020-04-01,MAM,50.0,268.0,268.0,268.0,268.0,268.0,268.0,VIIRS observed,observed,0.0,False,268.0,,0.0
+North,2020,5,2020-05-01,MAM,37.0,195.0,195.0,195.0,195.0,195.0,195.0,VIIRS observed,observed,0.0,False,195.0,,0.0
+North,2020,6,2020-06-01,JJA,36.0,171.0,171.0,171.0,171.0,171.0,171.0,VIIRS observed,observed,0.0,False,171.0,,0.0
+North,2020,7,2020-07-01,JJA,55.0,283.0,283.0,283.0,283.0,283.0,283.0,VIIRS observed,observed,0.0,False,283.0,,0.0
+North,2020,8,2020-08-01,JJA,25.0,313.0,313.0,313.0,313.0,313.0,313.0,VIIRS observed,observed,0.0,False,313.0,,12.45
+North,2020,9,2020-09-01,SON,33.0,214.0,214.0,214.0,214.0,214.0,214.0,VIIRS observed,observed,0.0,False,214.0,,2.79
+North,2020,10,2020-10-01,SON,20.0,50.0,50.0,50.0,50.0,50.0,50.0,VIIRS observed,observed,0.0,False,50.0,,0.0
+North,2020,11,2020-11-01,SON,25.0,29.0,29.0,29.0,29.0,29.0,29.0,VIIRS observed,observed,0.0,False,29.0,,0.0
+North,2020,12,2020-12-01,DJF,0.0,11.0,11.0,11.0,11.0,11.0,11.0,VIIRS observed,observed,0.0,False,11.0,,0.0
+North,2021,1,2021-01-01,DJF,2.0,11.0,11.0,11.0,11.0,11.0,11.0,VIIRS observed,observed,0.0,False,11.0,,0.0
+North,2021,2,2021-02-01,DJF,17.0,48.0,48.0,48.0,48.0,48.0,48.0,VIIRS observed,observed,0.0,False,48.0,,0.0
+North,2021,3,2021-03-01,MAM,103.0,187.0,187.0,187.0,187.0,187.0,187.0,VIIRS observed,observed,0.0,False,187.0,,0.0
+North,2021,4,2021-04-01,MAM,30.0,194.0,194.0,194.0,194.0,194.0,194.0,VIIRS observed,observed,0.0,False,194.0,,0.0
+North,2021,5,2021-05-01,MAM,47.0,146.0,146.0,146.0,146.0,146.0,146.0,VIIRS observed,observed,0.0,False,146.0,,0.0
+North,2021,6,2021-06-01,JJA,57.0,215.0,215.0,215.0,215.0,215.0,215.0,VIIRS observed,observed,0.0,False,215.0,,2.36
+North,2021,7,2021-07-01,JJA,39.0,186.0,186.0,186.0,186.0,186.0,186.0,VIIRS observed,observed,0.0,False,186.0,,0.0
+North,2021,8,2021-08-01,JJA,41.0,300.0,300.0,300.0,300.0,300.0,300.0,VIIRS observed,observed,0.0,False,300.0,,20.82
+North,2021,9,2021-09-01,SON,30.0,212.0,212.0,212.0,212.0,212.0,212.0,VIIRS observed,observed,0.0,False,212.0,,5.58
+North,2021,10,2021-10-01,SON,75.0,125.0,125.0,125.0,125.0,125.0,125.0,VIIRS observed,observed,0.0,False,125.0,,0.0
+North,2021,11,2021-11-01,SON,10.0,16.0,16.0,16.0,16.0,16.0,16.0,VIIRS observed,observed,0.0,False,16.0,,0.0
+North,2021,12,2021-12-01,DJF,3.0,13.0,13.0,13.0,13.0,13.0,13.0,VIIRS observed,observed,0.0,False,13.0,,0.0
+North,2022,1,2022-01-01,DJF,16.0,47.0,47.0,47.0,47.0,47.0,47.0,VIIRS observed,observed,0.0,False,47.0,,0.0
+North,2022,2,2022-02-01,DJF,53.0,104.0,104.0,104.0,104.0,104.0,104.0,VIIRS observed,observed,0.0,False,104.0,,0.0
+North,2022,3,2022-03-01,MAM,115.0,214.0,214.0,214.0,214.0,214.0,214.0,VIIRS observed,observed,0.0,False,214.0,,4.29
+North,2022,4,2022-04-01,MAM,57.0,214.0,214.0,214.0,214.0,214.0,214.0,VIIRS observed,observed,0.0,False,214.0,,1.93
+North,2022,5,2022-05-01,MAM,34.0,169.0,169.0,169.0,169.0,169.0,169.0,VIIRS observed,observed,0.0,False,169.0,,0.22
+North,2022,6,2022-06-01,JJA,43.0,189.0,189.0,189.0,189.0,189.0,189.0,VIIRS observed,observed,0.0,False,189.0,,4.94
+North,2022,7,2022-07-01,JJA,72.0,284.76,284.76,284.76,284.76,284.76,284.76,VIIRS observed,observed,5.0,False,284.76,,28.12
+North,2022,8,2022-08-01,JJA,43.0,339.6,339.6,339.6,339.6,339.6,339.6,VIIRS observed,observed,10.0,False,339.6,,27.05
+North,2022,9,2022-09-01,SON,40.0,161.0,161.0,161.0,161.0,161.0,161.0,VIIRS observed,observed,0.0,False,161.0,,0.0
+North,2022,10,2022-10-01,SON,24.0,123.0,123.0,123.0,123.0,123.0,123.0,VIIRS observed,observed,0.0,False,123.0,,0.0
+North,2022,11,2022-11-01,SON,9.0,22.0,22.0,22.0,22.0,22.0,22.0,VIIRS observed,observed,0.0,False,22.0,,0.0
+North,2022,12,2022-12-01,DJF,0.0,6.0,6.0,6.0,6.0,6.0,6.0,VIIRS observed,observed,0.0,False,6.0,,0.0
+North,2023,1,2023-01-01,DJF,2.0,16.0,16.0,16.0,16.0,16.0,16.0,VIIRS observed,observed,0.0,False,16.0,,0.0
+North,2023,2,2023-02-01,DJF,18.0,41.0,41.0,41.0,41.0,41.0,41.0,VIIRS observed,observed,0.0,False,41.0,,0.0
+North,2023,3,2023-03-01,MAM,51.0,91.0,91.0,91.0,91.0,91.0,91.0,VIIRS observed,observed,0.0,False,91.0,,0.0
+North,2023,4,2023-04-01,MAM,21.0,169.0,169.0,169.0,169.0,169.0,169.0,VIIRS observed,observed,0.0,False,169.0,,0.0
+North,2023,5,2023-05-01,MAM,33.0,99.0,99.0,99.0,99.0,99.0,99.0,VIIRS observed,observed,0.0,False,99.0,,0.0
+North,2023,6,2023-06-01,JJA,33.0,160.0,160.0,160.0,160.0,160.0,160.0,VIIRS observed,observed,0.0,False,160.0,,4.72
+North,2023,7,2023-07-01,JJA,49.0,216.0,216.0,216.0,216.0,216.0,216.0,VIIRS observed,observed,0.0,False,216.0,,0.22
+North,2023,8,2023-08-01,JJA,38.0,322.0,322.0,322.0,322.0,322.0,322.0,VIIRS observed,observed,0.0,False,322.0,,4.94
+North,2023,9,2023-09-01,SON,30.0,198.0,198.0,198.0,198.0,198.0,198.0,VIIRS observed,observed,0.0,False,198.0,,0.0
+North,2023,10,2023-10-01,SON,24.0,101.0,101.0,101.0,101.0,101.0,101.0,VIIRS observed,observed,0.0,False,101.0,,0.0
+North,2023,11,2023-11-01,SON,5.0,26.0,26.0,26.0,26.0,26.0,26.0,VIIRS observed,observed,0.0,False,26.0,,0.0
+North,2023,12,2023-12-01,DJF,8.0,30.0,30.0,30.0,30.0,30.0,30.0,VIIRS observed,observed,0.0,False,30.0,,0.0
+North,2024,1,2024-01-01,DJF,3.0,21.86,21.86,21.86,21.86,21.86,21.86,VIIRS observed,observed,1.0,False,21.86,,0.0
+North,2024,2,2024-02-01,DJF,11.0,28.0,28.0,28.0,28.0,28.0,28.0,VIIRS observed,observed,0.0,False,28.0,,0.0
+North,2024,3,2024-03-01,MAM,24.0,71.0,71.0,71.0,71.0,71.0,71.0,VIIRS observed,observed,0.0,False,71.0,,0.0
+North,2024,4,2024-04-01,MAM,30.0,154.0,154.0,154.0,154.0,154.0,154.0,VIIRS observed,observed,0.0,False,154.0,,0.0
+North,2024,5,2024-05-01,MAM,21.0,131.86,131.86,131.86,131.86,131.86,131.86,VIIRS observed,observed,1.0,False,131.86,,0.0
+North,2024,6,2024-06-01,JJA,36.0,91.63,91.63,91.63,91.63,91.63,91.63,VIIRS observed,observed,1.0,False,91.63,,0.0
+North,2024,7,2024-07-01,JJA,34.0,179.97,179.97,179.97,179.97,179.97,179.97,VIIRS observed,observed,11.0,False,179.97,,0.0
+North,2024,8,2024-08-01,JJA,34.0,295.0,295.0,295.0,295.0,295.0,295.0,VIIRS observed,observed,0.0,False,295.0,,27.26
+North,2024,9,2024-09-01,SON,20.0,121.86,121.86,121.86,121.86,121.86,121.86,VIIRS observed,observed,2.0,False,121.86,,0.0
+North,2024,10,2024-10-01,SON,13.0,34.0,34.0,34.0,34.0,34.0,34.0,VIIRS observed,observed,0.0,False,34.0,,0.0
+North,2024,11,2024-11-01,SON,11.0,26.86,26.86,26.86,26.86,26.86,26.86,VIIRS observed,observed,1.0,False,26.86,,0.0
+North,2024,12,2024-12-01,DJF,4.0,19.0,19.0,19.0,19.0,19.0,19.0,VIIRS observed,observed,0.0,False,19.0,,0.0
+North,2025,1,2025-01-01,DJF,3.0,9.0,9.0,9.0,9.0,9.0,9.0,VIIRS observed,observed,0.0,False,9.0,,0.0
+North,2025,2,2025-02-01,DJF,7.0,26.0,26.0,26.0,26.0,26.0,26.0,VIIRS observed,observed,0.0,False,26.0,,0.0
+North,2025,3,2025-03-01,MAM,33.0,120.0,120.0,120.0,120.0,120.0,120.0,VIIRS observed,observed,0.0,False,120.0,,0.0
+North,2025,4,2025-04-01,MAM,54.0,124.0,124.0,124.0,124.0,124.0,124.0,VIIRS observed,observed,0.0,False,124.0,,0.0
+North,2025,5,2025-05-01,MAM,49.0,172.0,172.0,172.0,172.0,172.0,172.0,VIIRS observed,observed,0.0,False,172.0,,3.65
+North,2025,6,2025-06-01,JJA,104.0,173.0,173.0,173.0,173.0,173.0,173.0,VIIRS observed,observed,0.0,False,173.0,,0.86
+North,2025,7,2025-07-01,JJA,49.0,178.86,178.86,178.86,178.86,178.86,178.86,VIIRS observed,observed,1.0,False,178.86,,0.86
+North,2025,8,2025-08-01,JJA,44.0,248.0,248.0,248.0,248.0,248.0,248.0,VIIRS observed,observed,0.0,False,248.0,,11.6
+North,2025,9,2025-09-01,SON,29.0,134.0,134.0,134.0,134.0,134.0,134.0,VIIRS observed,observed,0.0,False,134.0,,0.0
+North,2025,10,2025-10-01,SON,35.0,84.0,84.0,84.0,84.0,84.0,84.0,VIIRS observed,observed,0.0,False,84.0,,0.0
+North,2025,11,2025-11-01,SON,9.0,22.91,22.91,22.91,22.91,22.91,22.91,VIIRS observed,observed,1.0,False,22.91,,0.0
+North,2025,12,2025-12-01,DJF,0.0,8.0,8.0,8.0,8.0,8.0,8.0,VIIRS observed,observed,0.0,False,8.0,,0.0
+North,2026,1,2026-01-01,DJF,2.0,12.0,12.0,12.0,12.0,12.0,12.0,VIIRS observed,observed,0.0,False,12.0,,
+North,2026,2,2026-02-01,DJF,9.0,35.0,35.0,35.0,35.0,35.0,35.0,VIIRS observed,observed,0.0,False,35.0,,
+North,2026,3,2026-03-01,MAM,21.0,91.0,91.0,91.0,91.0,91.0,91.0,VIIRS observed,observed,0.0,False,91.0,,
+North,2026,4,2026-04-01,MAM,61.0,250.51,250.51,250.51,250.51,250.51,250.51,VIIRS observed,observed,3.0,False,250.51,,
+North,2026,5,2026-05-01,MAM,69.0,178.27,178.27,178.27,178.27,178.27,178.27,VIIRS observed,observed,20.0,False,178.27,,
+North,2026,6,2026-06-01,JJA,61.0,165.49,165.49,165.49,165.49,165.49,165.49,VIIRS observed,observed,2.0,False,165.49,,
+North,2026,7,2026-07-01,JJA,287.0,416.85,416.85,416.85,416.85,416.85,416.85,VIIRS observed,observed,5.0,False,416.85,,
+North,2026,8,2026-08-01,JJA,218.0,560.69,560.69,560.69,560.69,560.69,560.69,VIIRS observed,observed,1.0,False,560.69,,
+North,2026,9,2026-09-01,SON,126.0,389.0,389.0,389.0,389.0,389.0,389.0,VIIRS observed,observed,0.0,False,389.0,,
+North,2026,10,2026-10-01,SON,21.0,238.48,238.48,238.48,238.48,238.48,238.48,VIIRS observed,observed,23.0,False,238.48,,
+North,2026,11,2026-11-01,SON,0.0,27.65,27.65,27.65,27.65,27.65,27.65,VIIRS observed,observed,8.0,True,27.65,,
+Sardinia,2003,1,2003-01-01,DJF,0.0,,4.29,1.0,8.0,3.68,4.8,converted from MODIS,low,,False,3.3,0.5,0.0
+Sardinia,2003,2,2003-02-01,DJF,0.0,,6.24,2.0,10.0,4.93,7.73,converted from MODIS,low,,False,3.3,0.5,0.0
+Sardinia,2003,3,2003-03-01,MAM,3.0,,16.22,8.0,25.0,15.14,18.21,converted from MODIS,medium,,False,17.54,0.5,0.0
+Sardinia,2003,4,2003-04-01,MAM,3.0,,17.41,9.0,27.0,16.19,18.67,converted from MODIS,medium,,False,17.54,0.5,0.0
+Sardinia,2003,5,2003-05-01,MAM,7.0,,27.51,15.0,41.0,25.68,28.5,converted from MODIS,medium,,False,28.43,0.5,0.0
+Sardinia,2003,6,2003-06-01,JJA,59.0,,90.83,55.0,131.0,82.53,101.47,converted from MODIS,medium,,False,90.83,0.0,9.45
+Sardinia,2003,7,2003-07-01,JJA,80.0,,111.96,68.0,161.0,99.66,127.01,converted from MODIS,medium,,False,111.96,0.0,37.14
+Sardinia,2003,8,2003-08-01,JJA,67.0,,99.11,60.0,143.0,89.39,111.34,converted from MODIS,medium,,False,99.11,0.0,26.62
+Sardinia,2003,9,2003-09-01,SON,5.0,,26.23,15.0,39.0,24.59,28.57,converted from MODIS,medium,,False,23.04,0.5,0.22
+Sardinia,2003,10,2003-10-01,SON,4.0,,22.94,13.0,35.0,20.11,24.65,converted from MODIS,medium,,False,20.29,0.5,0.0
+Sardinia,2003,11,2003-11-01,SON,1.0,,9.07,4.0,15.0,8.18,10.48,converted from MODIS,medium,,False,10.71,0.5,0.0
+Sardinia,2003,12,2003-12-01,DJF,0.0,,4.74,2.0,8.0,4.24,5.2,converted from MODIS,low,,False,3.3,0.5,0.0
+Sardinia,2004,1,2004-01-01,DJF,0.0,,4.05,1.0,7.0,3.61,4.76,converted from MODIS,low,,False,3.3,0.5,0.0
+Sardinia,2004,2,2004-02-01,DJF,0.0,,4.82,2.0,8.0,4.19,5.21,converted from MODIS,low,,False,3.3,0.5,0.0
+Sardinia,2004,3,2004-03-01,MAM,2.0,,14.13,7.0,22.0,12.71,16.2,converted from MODIS,medium,,False,14.35,0.5,0.0
+Sardinia,2004,4,2004-04-01,MAM,0.0,,8.72,4.0,14.0,7.81,9.97,converted from MODIS,medium,,False,6.67,0.5,0.0
+Sardinia,2004,5,2004-05-01,MAM,0.0,,8.58,4.0,14.0,8.08,10.54,converted from MODIS,medium,,False,6.67,0.5,0.0
+Sardinia,2004,6,2004-06-01,JJA,19.0,,39.05,23.0,57.0,36.05,41.79,converted from MODIS,medium,,False,42.24,0.5,4.94
+Sardinia,2004,7,2004-07-01,JJA,60.0,,91.88,55.0,133.0,83.39,102.78,converted from MODIS,medium,,False,91.88,0.0,26.4
+Sardinia,2004,8,2004-08-01,JJA,116.0,,144.66,88.0,208.0,126.27,167.74,converted from MODIS,medium,,False,144.66,0.0,60.97
+Sardinia,2004,9,2004-09-01,SON,27.0,,64.55,38.0,94.0,59.64,70.43,converted from MODIS,medium,,False,67.39,0.48,48.3
+Sardinia,2004,10,2004-10-01,SON,41.0,,88.93,53.0,128.0,79.69,97.98,converted from MODIS,medium,,False,89.4,0.23,0.43
+Sardinia,2004,11,2004-11-01,SON,0.0,,6.27,3.0,11.0,5.31,7.2,converted from MODIS,medium,,False,6.61,0.5,0.22
+Sardinia,2004,12,2004-12-01,DJF,0.0,,4.11,1.0,7.0,3.69,4.69,converted from MODIS,low,,False,3.3,0.5,0.0
+Sardinia,2005,1,2005-01-01,DJF,0.0,,4.05,1.0,7.0,3.54,4.7,converted from MODIS,low,,False,3.3,0.5,0.0
+Sardinia,2005,2,2005-02-01,DJF,0.0,,4.66,2.0,8.0,4.13,5.62,converted from MODIS,low,,False,3.3,0.5,0.0
+Sardinia,2005,3,2005-03-01,MAM,8.0,,26.46,15.0,40.0,24.93,29.47,converted from MODIS,medium,,False,30.86,0.5,0.0
+Sardinia,2005,4,2005-04-01,MAM,3.0,,15.88,8.0,24.0,14.94,17.48,converted from MODIS,medium,,False,17.54,0.5,0.0
+Sardinia,2005,5,2005-05-01,MAM,3.0,,18.02,10.0,27.0,16.82,19.74,converted from MODIS,medium,,False,17.54,0.5,0.0
+Sardinia,2005,6,2005-06-01,JJA,6.0,,21.07,11.0,32.0,19.27,22.59,converted from MODIS,medium,,False,20.32,0.5,0.0
+Sardinia,2005,7,2005-07-01,JJA,67.0,,99.11,60.0,143.0,89.39,111.34,converted from MODIS,medium,,False,99.11,0.0,12.66
+Sardinia,2005,8,2005-08-01,JJA,38.0,,69.55,41.0,101.0,65.39,74.81,converted from MODIS,medium,,False,67.28,0.28,11.59
+Sardinia,2005,9,2005-09-01,SON,9.0,,33.93,19.0,50.0,31.72,36.27,converted from MODIS,medium,,False,32.89,0.5,2.58
+Sardinia,2005,10,2005-10-01,SON,13.0,,43.13,25.0,63.0,37.82,46.26,converted from MODIS,medium,,False,41.58,0.5,0.0
+Sardinia,2005,11,2005-11-01,SON,4.0,,16.91,9.0,26.0,15.22,18.48,converted from MODIS,medium,,False,20.29,0.5,0.0
+Sardinia,2005,12,2005-12-01,DJF,0.0,,4.34,1.0,8.0,3.84,4.86,converted from MODIS,low,,False,3.3,0.5,0.0
+Sardinia,2006,1,2006-01-01,DJF,0.0,,4.51,2.0,8.0,3.94,5.09,converted from MODIS,low,,False,3.3,0.5,0.0
+Sardinia,2006,2,2006-02-01,DJF,1.0,,6.08,2.0,10.0,5.5,7.02,converted from MODIS,low,,False,5.35,0.5,0.0
+Sardinia,2006,3,2006-03-01,MAM,1.0,,11.08,5.0,18.0,9.79,12.55,converted from MODIS,medium,,False,10.82,0.5,0.0
+Sardinia,2006,4,2006-04-01,MAM,3.0,,17.9,9.0,27.0,16.48,19.07,converted from MODIS,medium,,False,17.54,0.5,0.0
+Sardinia,2006,5,2006-05-01,MAM,7.0,,26.71,15.0,40.0,25.14,27.34,converted from MODIS,medium,,False,28.43,0.5,0.22
+Sardinia,2006,6,2006-06-01,JJA,24.0,,49.34,29.0,72.0,46.22,52.61,converted from MODIS,medium,,False,49.35,0.5,5.15
+Sardinia,2006,7,2006-07-01,JJA,11.0,,33.41,19.0,49.0,31.85,35.65,converted from MODIS,medium,,False,29.59,0.5,13.31
+Sardinia,2006,8,2006-08-01,JJA,20.0,,46.76,27.0,68.0,44.64,49.18,converted from MODIS,medium,,False,43.7,0.5,0.43
+Sardinia,2006,9,2006-09-01,SON,4.0,,23.36,13.0,35.0,21.84,25.74,converted from MODIS,medium,,False,20.29,0.5,0.0
+Sardinia,2006,10,2006-10-01,SON,5.0,,26.36,15.0,39.0,23.47,28.19,converted from MODIS,medium,,False,23.04,0.5,0.0
+Sardinia,2006,11,2006-11-01,SON,4.0,,19.49,10.0,30.0,18.07,22.81,converted from MODIS,medium,,False,20.29,0.5,0.0
+Sardinia,2006,12,2006-12-01,DJF,1.0,,5.54,2.0,9.0,5.0,6.22,converted from MODIS,low,,False,5.35,0.5,0.0
+Sardinia,2007,1,2007-01-01,DJF,1.0,,5.53,2.0,9.0,5.0,6.24,converted from MODIS,low,,False,5.35,0.5,0.0
+Sardinia,2007,2,2007-02-01,DJF,0.0,,4.71,2.0,8.0,4.03,5.24,converted from MODIS,low,,False,3.3,0.5,0.0
+Sardinia,2007,3,2007-03-01,MAM,0.0,,8.4,4.0,14.0,7.21,9.89,converted from MODIS,medium,,False,6.67,0.5,0.0
+Sardinia,2007,4,2007-04-01,MAM,2.0,,15.55,8.0,24.0,14.39,16.87,converted from MODIS,medium,,False,14.35,0.5,0.0
+Sardinia,2007,5,2007-05-01,MAM,1.0,,12.97,6.0,20.0,11.78,14.12,converted from MODIS,medium,,False,10.82,0.5,0.0
+Sardinia,2007,6,2007-06-01,JJA,20.0,,41.34,24.0,61.0,39.34,44.32,converted from MODIS,medium,,False,43.7,0.5,0.0
+Sardinia,2007,7,2007-07-01,JJA,118.0,,146.38,89.0,210.0,127.64,169.91,converted from MODIS,medium,,False,146.38,0.0,146.61
+Sardinia,2007,8,2007-08-01,JJA,35.0,,65.6,39.0,95.0,62.35,70.23,converted from MODIS,medium,,False,63.63,0.34,14.81
+Sardinia,2007,9,2007-09-01,SON,39.0,,85.19,51.0,123.0,76.6,93.72,converted from MODIS,medium,,False,86.41,0.27,72.56
+Sardinia,2007,10,2007-10-01,SON,67.0,,125.07,76.0,180.0,106.96,143.49,converted from MODIS,medium,,False,125.07,0.0,20.18
+Sardinia,2007,11,2007-11-01,SON,5.0,,19.75,11.0,30.0,17.93,21.92,converted from MODIS,medium,,False,23.04,0.5,0.0
+Sardinia,2007,12,2007-12-01,DJF,0.0,,3.96,1.0,7.0,3.61,4.55,converted from MODIS,low,,False,3.3,0.5,0.0
+Sardinia,2008,1,2008-01-01,DJF,2.0,,7.69,3.0,13.0,6.76,8.06,converted from MODIS,low,,False,7.1,0.5,0.0
+Sardinia,2008,2,2008-02-01,DJF,3.0,,9.38,4.0,15.0,8.44,9.89,converted from MODIS,low,,False,8.68,0.5,0.0
+Sardinia,2008,3,2008-03-01,MAM,1.0,,10.79,5.0,17.0,9.42,12.55,converted from MODIS,medium,,False,10.82,0.5,0.0
+Sardinia,2008,4,2008-04-01,MAM,5.0,,22.95,13.0,35.0,20.71,23.35,converted from MODIS,medium,,False,23.26,0.5,0.0
+Sardinia,2008,5,2008-05-01,MAM,5.0,,23.06,13.0,35.0,21.4,23.64,converted from MODIS,medium,,False,23.26,0.5,0.0
+Sardinia,2008,6,2008-06-01,JJA,7.0,,23.89,13.0,36.0,22.16,25.27,converted from MODIS,medium,,False,22.31,0.5,4.72
+Sardinia,2008,7,2008-07-01,JJA,23.0,,49.52,29.0,72.0,47.21,52.3,converted from MODIS,medium,,False,47.96,0.5,0.86
+Sardinia,2008,8,2008-08-01,JJA,22.0,,49.76,29.0,73.0,47.52,52.94,converted from MODIS,medium,,False,46.56,0.5,4.72
+Sardinia,2008,9,2008-09-01,SON,20.0,,53.63,32.0,78.0,50.0,58.61,converted from MODIS,medium,,False,55.15,0.5,8.8
+Sardinia,2008,10,2008-10-01,SON,5.0,,25.8,14.0,39.0,22.88,28.2,converted from MODIS,medium,,False,23.04,0.5,0.0
+Sardinia,2008,11,2008-11-01,SON,0.0,,6.55,3.0,11.0,6.0,7.6,converted from MODIS,medium,,False,6.61,0.5,0.0
+Sardinia,2008,12,2008-12-01,DJF,0.0,,4.16,1.0,7.0,3.64,4.67,converted from MODIS,low,,False,3.3,0.5,0.0
+Sardinia,2009,1,2009-01-01,DJF,0.0,,4.05,1.0,7.0,3.61,4.71,converted from MODIS,low,,False,3.3,0.5,0.0
+Sardinia,2009,2,2009-02-01,DJF,0.0,,6.72,3.0,11.0,5.6,8.25,converted from MODIS,low,,False,3.3,0.5,0.0
+Sardinia,2009,3,2009-03-01,MAM,4.0,,17.84,9.0,27.0,16.46,19.91,converted from MODIS,medium,,False,20.49,0.5,0.0
+Sardinia,2009,4,2009-04-01,MAM,0.0,,6.53,3.0,11.0,6.15,7.8,converted from MODIS,medium,,False,6.67,0.5,0.0
+Sardinia,2009,5,2009-05-01,MAM,1.0,,12.83,6.0,20.0,11.89,14.3,converted from MODIS,medium,,False,10.82,0.5,0.0
+Sardinia,2009,6,2009-06-01,JJA,17.0,,38.36,22.0,56.0,34.92,39.8,converted from MODIS,medium,,False,39.25,0.5,2.36
+Sardinia,2009,7,2009-07-01,JJA,116.0,,144.66,88.0,208.0,126.27,167.74,converted from MODIS,medium,,False,144.66,0.0,273.05
+Sardinia,2009,8,2009-08-01,JJA,20.0,,46.01,27.0,67.0,44.02,49.48,converted from MODIS,medium,,False,43.7,0.5,7.94
+Sardinia,2009,9,2009-09-01,SON,6.0,,27.75,16.0,41.0,25.8,29.72,converted from MODIS,medium,,False,25.65,0.5,1.07
+Sardinia,2009,10,2009-10-01,SON,5.0,,24.6,14.0,37.0,21.79,25.82,converted from MODIS,medium,,False,23.04,0.5,0.0
+Sardinia,2009,11,2009-11-01,SON,6.0,,23.41,13.0,35.0,21.5,26.15,converted from MODIS,medium,,False,25.65,0.5,0.0
+Sardinia,2009,12,2009-12-01,DJF,0.0,,4.58,2.0,8.0,4.07,5.13,converted from MODIS,low,,False,3.3,0.5,0.0
+Sardinia,2010,1,2010-01-01,DJF,0.0,,4.05,1.0,7.0,3.57,4.66,converted from MODIS,low,,False,3.3,0.5,0.0
+Sardinia,2010,2,2010-02-01,DJF,0.0,,4.51,2.0,8.0,3.95,5.29,converted from MODIS,low,,False,3.3,0.5,0.0
+Sardinia,2010,3,2010-03-01,MAM,2.0,,14.29,7.0,22.0,12.96,16.16,converted from MODIS,medium,,False,14.35,0.5,0.0
+Sardinia,2010,4,2010-04-01,MAM,2.0,,14.25,7.0,22.0,13.3,15.89,converted from MODIS,medium,,False,14.35,0.5,0.0
+Sardinia,2010,5,2010-05-01,MAM,0.0,,9.43,4.0,15.0,8.59,10.82,converted from MODIS,medium,,False,6.67,0.5,0.0
+Sardinia,2010,6,2010-06-01,JJA,6.0,,22.45,12.0,34.0,19.99,23.65,converted from MODIS,medium,,False,20.32,0.5,0.0
+Sardinia,2010,7,2010-07-01,JJA,19.0,,44.42,26.0,65.0,42.68,47.27,converted from MODIS,medium,,False,42.24,0.5,6.22
+Sardinia,2010,8,2010-08-01,JJA,28.0,,55.51,33.0,81.0,53.57,60.09,converted from MODIS,medium,,False,54.73,0.46,6.22
+Sardinia,2010,9,2010-09-01,SON,32.0,,75.18,45.0,109.0,67.64,80.96,converted from MODIS,medium,,False,75.57,0.39,19.32
+Sardinia,2010,10,2010-10-01,SON,37.0,,81.63,49.0,118.0,74.01,90.49,converted from MODIS,medium,,False,83.38,0.3,2.15
+Sardinia,2010,11,2010-11-01,SON,1.0,,8.94,4.0,14.0,7.99,10.16,converted from MODIS,medium,,False,10.71,0.5,0.0
+Sardinia,2010,12,2010-12-01,DJF,1.0,,6.0,2.0,10.0,5.51,6.8,converted from MODIS,low,,False,5.35,0.5,0.0
+Sardinia,2011,1,2011-01-01,DJF,1.0,,5.38,2.0,9.0,4.74,5.88,converted from MODIS,low,,False,5.35,0.5,0.0
+Sardinia,2011,2,2011-02-01,DJF,0.0,,4.66,2.0,8.0,4.23,5.68,converted from MODIS,low,,False,3.3,0.5,0.0
+Sardinia,2011,3,2011-03-01,MAM,0.0,,6.62,3.0,11.0,6.07,7.78,converted from MODIS,medium,,False,6.67,0.5,0.0
+Sardinia,2011,4,2011-04-01,MAM,2.0,,15.49,8.0,24.0,14.38,16.95,converted from MODIS,medium,,False,14.35,0.5,0.0
+Sardinia,2011,5,2011-05-01,MAM,1.0,,12.62,6.0,20.0,11.78,14.18,converted from MODIS,medium,,False,10.82,0.5,0.0
+Sardinia,2011,6,2011-06-01,JJA,23.0,,45.37,26.0,66.0,41.78,48.2,converted from MODIS,medium,,False,47.96,0.5,0.64
+Sardinia,2011,7,2011-07-01,JJA,35.0,,65.42,39.0,95.0,60.19,69.66,converted from MODIS,medium,,False,63.63,0.34,27.48
+Sardinia,2011,8,2011-08-01,JJA,42.0,,71.64,43.0,104.0,67.87,78.61,converted from MODIS,medium,,False,72.01,0.21,24.26
+Sardinia,2011,9,2011-09-01,SON,8.0,,32.29,18.0,48.0,30.34,34.55,converted from MODIS,medium,,False,30.56,0.5,26.19
+Sardinia,2011,10,2011-10-01,SON,20.0,,58.28,34.0,85.0,53.46,63.31,converted from MODIS,medium,,False,55.15,0.5,0.0
+Sardinia,2011,11,2011-11-01,SON,4.0,,15.85,8.0,24.0,14.69,17.94,converted from MODIS,medium,,False,20.29,0.5,0.0
+Sardinia,2011,12,2011-12-01,DJF,2.0,,7.57,3.0,12.0,6.89,8.5,converted from MODIS,low,,False,7.1,0.5,0.0
+Sardinia,2012,1,2012-01-01,DJF,0.0,,4.68,2.0,8.0,4.13,5.2,converted from MODIS,low,,False,3.3,0.5,0.0
+Sardinia,2012,2,2012-02-01,DJF,2.0,2.0,2.0,2.0,2.0,2.0,2.0,VIIRS observed,observed,0.0,False,2.0,,0.0
+Sardinia,2012,3,2012-03-01,MAM,15.0,58.0,58.0,58.0,58.0,58.0,58.0,VIIRS observed,observed,0.0,False,58.0,,0.0
+Sardinia,2012,4,2012-04-01,MAM,3.0,12.0,12.0,12.0,12.0,12.0,12.0,VIIRS observed,observed,0.0,False,12.0,,0.0
+Sardinia,2012,5,2012-05-01,MAM,1.0,6.0,6.0,6.0,6.0,6.0,6.0,VIIRS observed,observed,0.0,False,6.0,,0.0
+Sardinia,2012,6,2012-06-01,JJA,25.0,49.0,49.0,49.0,49.0,49.0,49.0,VIIRS observed,observed,0.0,False,49.0,,0.0
+Sardinia,2012,7,2012-07-01,JJA,51.0,72.0,72.0,72.0,72.0,72.0,72.0,VIIRS observed,observed,0.0,False,72.0,,19.75
+Sardinia,2012,8,2012-08-01,JJA,39.0,80.0,80.0,80.0,80.0,80.0,80.0,VIIRS observed,observed,0.0,False,80.0,,13.31
+Sardinia,2012,9,2012-09-01,SON,13.0,61.0,61.0,61.0,61.0,61.0,61.0,VIIRS observed,observed,0.0,False,61.0,,24.26
+Sardinia,2012,10,2012-10-01,SON,14.0,86.0,86.0,86.0,86.0,86.0,86.0,VIIRS observed,observed,0.0,False,86.0,,0.0
+Sardinia,2012,11,2012-11-01,SON,0.0,11.0,11.0,11.0,11.0,11.0,11.0,VIIRS observed,observed,0.0,False,11.0,,0.0
+Sardinia,2012,12,2012-12-01,DJF,0.0,2.0,2.0,2.0,2.0,2.0,2.0,VIIRS observed,observed,0.0,False,2.0,,0.0
+Sardinia,2013,1,2013-01-01,DJF,1.0,8.0,8.0,8.0,8.0,8.0,8.0,VIIRS observed,observed,0.0,False,8.0,,0.0
+Sardinia,2013,2,2013-02-01,DJF,2.0,2.0,2.0,2.0,2.0,2.0,2.0,VIIRS observed,observed,0.0,False,2.0,,0.0
+Sardinia,2013,3,2013-03-01,MAM,0.0,2.0,2.0,2.0,2.0,2.0,2.0,VIIRS observed,observed,0.0,False,2.0,,0.0
+Sardinia,2013,4,2013-04-01,MAM,1.0,6.0,6.0,6.0,6.0,6.0,6.0,VIIRS observed,observed,0.0,False,6.0,,0.0
+Sardinia,2013,5,2013-05-01,MAM,2.0,9.0,9.0,9.0,9.0,9.0,9.0,VIIRS observed,observed,0.0,False,9.0,,0.22
+Sardinia,2013,6,2013-06-01,JJA,41.0,83.0,83.0,83.0,83.0,83.0,83.0,VIIRS observed,observed,0.0,False,83.0,,6.23
+Sardinia,2013,7,2013-07-01,JJA,16.0,39.0,39.0,39.0,39.0,39.0,39.0,VIIRS observed,observed,0.0,False,39.0,,0.86
+Sardinia,2013,8,2013-08-01,JJA,27.0,58.0,58.0,58.0,58.0,58.0,58.0,VIIRS observed,observed,0.0,False,58.0,,37.99
+Sardinia,2013,9,2013-09-01,SON,11.0,39.0,39.0,39.0,39.0,39.0,39.0,VIIRS observed,observed,0.0,False,39.0,,12.02
+Sardinia,2013,10,2013-10-01,SON,16.0,66.0,66.0,66.0,66.0,66.0,66.0,VIIRS observed,observed,0.0,False,66.0,,0.0
+Sardinia,2013,11,2013-11-01,SON,1.0,9.0,9.0,9.0,9.0,9.0,9.0,VIIRS observed,observed,0.0,False,9.0,,0.0
+Sardinia,2013,12,2013-12-01,DJF,1.0,3.0,3.0,3.0,3.0,3.0,3.0,VIIRS observed,observed,0.0,False,3.0,,0.0
+Sardinia,2014,1,2014-01-01,DJF,0.0,3.0,3.0,3.0,3.0,3.0,3.0,VIIRS observed,observed,0.0,False,3.0,,0.0
+Sardinia,2014,2,2014-02-01,DJF,3.0,6.0,6.0,6.0,6.0,6.0,6.0,VIIRS observed,observed,0.0,False,6.0,,0.0
+Sardinia,2014,3,2014-03-01,MAM,0.0,5.0,5.0,5.0,5.0,5.0,5.0,VIIRS observed,observed,0.0,False,5.0,,0.0
+Sardinia,2014,4,2014-04-01,MAM,1.0,8.0,8.0,8.0,8.0,8.0,8.0,VIIRS observed,observed,0.0,False,8.0,,0.0
+Sardinia,2014,5,2014-05-01,MAM,2.0,15.0,15.0,15.0,15.0,15.0,15.0,VIIRS observed,observed,0.0,False,15.0,,0.0
+Sardinia,2014,6,2014-06-01,JJA,16.0,43.0,43.0,43.0,43.0,43.0,43.0,VIIRS observed,observed,0.0,False,43.0,,0.43
+Sardinia,2014,7,2014-07-01,JJA,18.0,40.0,40.0,40.0,40.0,40.0,40.0,VIIRS observed,observed,0.0,False,40.0,,26.19
+Sardinia,2014,8,2014-08-01,JJA,34.0,56.0,56.0,56.0,56.0,56.0,56.0,VIIRS observed,observed,0.0,False,56.0,,1.07
+Sardinia,2014,9,2014-09-01,SON,27.0,60.0,60.0,60.0,60.0,60.0,60.0,VIIRS observed,observed,0.0,False,60.0,,5.58
+Sardinia,2014,10,2014-10-01,SON,41.0,142.0,142.0,142.0,142.0,142.0,142.0,VIIRS observed,observed,0.0,False,142.0,,0.43
+Sardinia,2014,11,2014-11-01,SON,43.0,113.0,113.0,113.0,113.0,113.0,113.0,VIIRS observed,observed,0.0,False,113.0,,0.0
+Sardinia,2014,12,2014-12-01,DJF,0.0,5.0,5.0,5.0,5.0,5.0,5.0,VIIRS observed,observed,0.0,False,5.0,,0.0
+Sardinia,2015,1,2015-01-01,DJF,2.0,9.0,9.0,9.0,9.0,9.0,9.0,VIIRS observed,observed,0.0,False,9.0,,0.0
+Sardinia,2015,2,2015-02-01,DJF,0.0,2.0,2.0,2.0,2.0,2.0,2.0,VIIRS observed,observed,0.0,False,2.0,,0.0
+Sardinia,2015,3,2015-03-01,MAM,3.0,7.0,7.0,7.0,7.0,7.0,7.0,VIIRS observed,observed,0.0,False,7.0,,0.0
+Sardinia,2015,4,2015-04-01,MAM,0.0,19.0,19.0,19.0,19.0,19.0,19.0,VIIRS observed,observed,0.0,False,19.0,,0.0
+Sardinia,2015,5,2015-05-01,MAM,2.0,18.0,18.0,18.0,18.0,18.0,18.0,VIIRS observed,observed,0.0,False,18.0,,0.0
+Sardinia,2015,6,2015-06-01,JJA,25.0,34.0,34.0,34.0,34.0,34.0,34.0,VIIRS observed,observed,0.0,False,34.0,,25.76
+Sardinia,2015,7,2015-07-01,JJA,25.0,70.0,70.0,70.0,70.0,70.0,70.0,VIIRS observed,observed,0.0,False,70.0,,6.22
+Sardinia,2015,8,2015-08-01,JJA,19.0,32.0,32.0,32.0,32.0,32.0,32.0,VIIRS observed,observed,0.0,False,32.0,,4.51
+Sardinia,2015,9,2015-09-01,SON,7.0,30.0,30.0,30.0,30.0,30.0,30.0,VIIRS observed,observed,0.0,False,30.0,,0.0
+Sardinia,2015,10,2015-10-01,SON,2.0,18.0,18.0,18.0,18.0,18.0,18.0,VIIRS observed,observed,0.0,False,18.0,,0.0
+Sardinia,2015,11,2015-11-01,SON,4.0,11.0,11.0,11.0,11.0,11.0,11.0,VIIRS observed,observed,0.0,False,11.0,,0.0
+Sardinia,2015,12,2015-12-01,DJF,2.0,2.0,2.0,2.0,2.0,2.0,2.0,VIIRS observed,observed,0.0,False,2.0,,0.0
+Sardinia,2016,1,2016-01-01,DJF,1.0,6.0,6.0,6.0,6.0,6.0,6.0,VIIRS observed,observed,0.0,False,6.0,,0.0
+Sardinia,2016,2,2016-02-01,DJF,1.0,4.0,4.0,4.0,4.0,4.0,4.0,VIIRS observed,observed,0.0,False,4.0,,0.0
+Sardinia,2016,3,2016-03-01,MAM,0.0,3.0,3.0,3.0,3.0,3.0,3.0,VIIRS observed,observed,0.0,False,3.0,,0.0
+Sardinia,2016,4,2016-04-01,MAM,1.0,14.0,14.0,14.0,14.0,14.0,14.0,VIIRS observed,observed,0.0,False,14.0,,0.0
+Sardinia,2016,5,2016-05-01,MAM,3.0,25.0,25.0,25.0,25.0,25.0,25.0,VIIRS observed,observed,0.0,False,25.0,,0.0
+Sardinia,2016,6,2016-06-01,JJA,8.0,21.0,21.0,21.0,21.0,21.0,21.0,VIIRS observed,observed,0.0,False,21.0,,1.07
+Sardinia,2016,7,2016-07-01,JJA,43.0,65.0,65.0,65.0,65.0,65.0,65.0,VIIRS observed,observed,0.0,False,65.0,,32.2
+Sardinia,2016,8,2016-08-01,JJA,20.0,40.0,40.0,40.0,40.0,40.0,40.0,VIIRS observed,observed,0.0,False,40.0,,18.46
+Sardinia,2016,9,2016-09-01,SON,7.0,22.0,22.0,22.0,22.0,22.0,22.0,VIIRS observed,observed,0.0,False,22.0,,0.86
+Sardinia,2016,10,2016-10-01,SON,18.0,62.0,62.0,62.0,62.0,62.0,62.0,VIIRS observed,observed,0.0,False,62.0,,0.0
+Sardinia,2016,11,2016-11-01,SON,7.0,26.0,26.0,26.0,26.0,26.0,26.0,VIIRS observed,observed,0.0,False,26.0,,0.0
+Sardinia,2016,12,2016-12-01,DJF,1.0,4.0,4.0,4.0,4.0,4.0,4.0,VIIRS observed,observed,0.0,False,4.0,,0.0
+Sardinia,2017,1,2017-01-01,DJF,0.0,7.0,7.0,7.0,7.0,7.0,7.0,VIIRS observed,observed,0.0,False,7.0,,0.0
+Sardinia,2017,2,2017-02-01,DJF,0.0,5.0,5.0,5.0,5.0,5.0,5.0,VIIRS observed,observed,0.0,False,5.0,,0.0
+Sardinia,2017,3,2017-03-01,MAM,11.0,48.0,48.0,48.0,48.0,48.0,48.0,VIIRS observed,observed,0.0,False,48.0,,0.0
+Sardinia,2017,4,2017-04-01,MAM,0.0,18.0,18.0,18.0,18.0,18.0,18.0,VIIRS observed,observed,0.0,False,18.0,,0.0
+Sardinia,2017,5,2017-05-01,MAM,11.0,32.0,32.0,32.0,32.0,32.0,32.0,VIIRS observed,observed,0.0,False,32.0,,0.0
+Sardinia,2017,6,2017-06-01,JJA,13.0,37.0,37.0,37.0,37.0,37.0,37.0,VIIRS observed,observed,0.0,False,37.0,,3.44
+Sardinia,2017,7,2017-07-01,JJA,53.0,67.0,67.0,67.0,67.0,67.0,67.0,VIIRS observed,observed,0.0,False,67.0,,39.5
+Sardinia,2017,8,2017-08-01,JJA,33.0,46.0,46.0,46.0,46.0,46.0,46.0,VIIRS observed,observed,0.0,False,46.0,,25.55
+Sardinia,2017,9,2017-09-01,SON,17.0,37.0,37.0,37.0,37.0,37.0,37.0,VIIRS observed,observed,0.0,False,37.0,,0.0
+Sardinia,2017,10,2017-10-01,SON,19.0,75.0,75.0,75.0,75.0,75.0,75.0,VIIRS observed,observed,0.0,False,75.0,,0.0
+Sardinia,2017,11,2017-11-01,SON,10.0,21.0,21.0,21.0,21.0,21.0,21.0,VIIRS observed,observed,0.0,False,21.0,,0.0
+Sardinia,2017,12,2017-12-01,DJF,0.0,4.0,4.0,4.0,4.0,4.0,4.0,VIIRS observed,observed,0.0,False,4.0,,0.0
+Sardinia,2018,1,2018-01-01,DJF,2.0,16.0,16.0,16.0,16.0,16.0,16.0,VIIRS observed,observed,0.0,False,16.0,,0.0
+Sardinia,2018,2,2018-02-01,DJF,0.0,2.0,2.0,2.0,2.0,2.0,2.0,VIIRS observed,observed,0.0,False,2.0,,0.0
+Sardinia,2018,3,2018-03-01,MAM,0.0,1.0,1.0,1.0,1.0,1.0,1.0,VIIRS observed,observed,0.0,False,1.0,,0.0
+Sardinia,2018,4,2018-04-01,MAM,0.0,14.0,14.0,14.0,14.0,14.0,14.0,VIIRS observed,observed,0.0,False,14.0,,0.0
+Sardinia,2018,5,2018-05-01,MAM,0.0,3.0,3.0,3.0,3.0,3.0,3.0,VIIRS observed,observed,0.0,False,3.0,,0.0
+Sardinia,2018,6,2018-06-01,JJA,4.0,10.0,10.0,10.0,10.0,10.0,10.0,VIIRS observed,observed,0.0,False,10.0,,0.0
+Sardinia,2018,7,2018-07-01,JJA,12.0,33.0,33.0,33.0,33.0,33.0,33.0,VIIRS observed,observed,0.0,False,33.0,,0.0
+Sardinia,2018,8,2018-08-01,JJA,5.0,18.0,18.0,18.0,18.0,18.0,18.0,VIIRS observed,observed,0.0,False,18.0,,2.15
+Sardinia,2018,9,2018-09-01,SON,4.0,27.0,27.0,27.0,27.0,27.0,27.0,VIIRS observed,observed,0.0,False,27.0,,0.86
+Sardinia,2018,10,2018-10-01,SON,7.0,17.0,17.0,17.0,17.0,17.0,17.0,VIIRS observed,observed,0.0,False,17.0,,0.0
+Sardinia,2018,11,2018-11-01,SON,0.0,2.0,2.0,2.0,2.0,2.0,2.0,VIIRS observed,observed,0.0,False,2.0,,0.0
+Sardinia,2018,12,2018-12-01,DJF,0.0,4.0,4.0,4.0,4.0,4.0,4.0,VIIRS observed,observed,0.0,False,4.0,,0.0
+Sardinia,2019,1,2019-01-01,DJF,0.0,3.0,3.0,3.0,3.0,3.0,3.0,VIIRS observed,observed,0.0,False,3.0,,0.0
+Sardinia,2019,2,2019-02-01,DJF,5.0,9.0,9.0,9.0,9.0,9.0,9.0,VIIRS observed,observed,0.0,False,9.0,,0.0
+Sardinia,2019,3,2019-03-01,MAM,3.0,31.0,31.0,31.0,31.0,31.0,31.0,VIIRS observed,observed,0.0,False,31.0,,0.0
+Sardinia,2019,4,2019-04-01,MAM,0.0,4.0,4.0,4.0,4.0,4.0,4.0,VIIRS observed,observed,0.0,False,4.0,,0.0
+Sardinia,2019,5,2019-05-01,MAM,0.0,5.0,5.0,5.0,5.0,5.0,5.0,VIIRS observed,observed,0.0,False,5.0,,0.0
+Sardinia,2019,6,2019-06-01,JJA,5.0,16.0,16.0,16.0,16.0,16.0,16.0,VIIRS observed,observed,0.0,False,16.0,,0.0
+Sardinia,2019,7,2019-07-01,JJA,21.0,37.0,37.0,37.0,37.0,37.0,37.0,VIIRS observed,observed,0.0,False,37.0,,14.38
+Sardinia,2019,8,2019-08-01,JJA,16.0,35.0,35.0,35.0,35.0,35.0,35.0,VIIRS observed,observed,0.0,False,35.0,,9.45
+Sardinia,2019,9,2019-09-01,SON,10.0,41.0,41.0,41.0,41.0,41.0,41.0,VIIRS observed,observed,0.0,False,41.0,,2.36
+Sardinia,2019,10,2019-10-01,SON,32.0,71.0,71.0,71.0,71.0,71.0,71.0,VIIRS observed,observed,0.0,False,71.0,,0.0
+Sardinia,2019,11,2019-11-01,SON,3.0,2.0,2.0,2.0,2.0,2.0,2.0,VIIRS observed,observed,0.0,False,2.0,,0.0
+Sardinia,2019,12,2019-12-01,DJF,3.0,3.0,3.0,3.0,3.0,3.0,3.0,VIIRS observed,observed,0.0,False,3.0,,0.0
+Sardinia,2020,1,2020-01-01,DJF,2.0,6.0,6.0,6.0,6.0,6.0,6.0,VIIRS observed,observed,0.0,False,6.0,,0.0
+Sardinia,2020,2,2020-02-01,DJF,7.0,35.0,35.0,35.0,35.0,35.0,35.0,VIIRS observed,observed,0.0,False,35.0,,0.0
+Sardinia,2020,3,2020-03-01,MAM,4.0,12.0,12.0,12.0,12.0,12.0,12.0,VIIRS observed,observed,0.0,False,12.0,,0.0
+Sardinia,2020,4,2020-04-01,MAM,7.0,24.0,24.0,24.0,24.0,24.0,24.0,VIIRS observed,observed,0.0,False,24.0,,0.0
+Sardinia,2020,5,2020-05-01,MAM,1.0,3.0,3.0,3.0,3.0,3.0,3.0,VIIRS observed,observed,0.0,False,3.0,,0.0
+Sardinia,2020,6,2020-06-01,JJA,7.0,17.0,17.0,17.0,17.0,17.0,17.0,VIIRS observed,observed,0.0,False,17.0,,0.0
+Sardinia,2020,7,2020-07-01,JJA,10.0,39.0,39.0,39.0,39.0,39.0,39.0,VIIRS observed,observed,0.0,False,39.0,,0.0
+Sardinia,2020,8,2020-08-01,JJA,30.0,52.0,52.0,52.0,52.0,52.0,52.0,VIIRS observed,observed,0.0,False,52.0,,22.54
+Sardinia,2020,9,2020-09-01,SON,4.0,13.0,13.0,13.0,13.0,13.0,13.0,VIIRS observed,observed,0.0,False,13.0,,0.22
+Sardinia,2020,10,2020-10-01,SON,8.0,22.0,22.0,22.0,22.0,22.0,22.0,VIIRS observed,observed,0.0,False,22.0,,0.0
+Sardinia,2020,11,2020-11-01,SON,1.0,15.0,15.0,15.0,15.0,15.0,15.0,VIIRS observed,observed,0.0,False,15.0,,0.0
+Sardinia,2020,12,2020-12-01,DJF,0.0,0.0,0.0,0.0,0.0,0.0,0.0,VIIRS observed,observed,0.0,False,0.0,,0.0
+Sardinia,2021,1,2021-01-01,DJF,1.0,1.0,1.0,1.0,1.0,1.0,1.0,VIIRS observed,observed,0.0,False,1.0,,0.0
+Sardinia,2021,2,2021-02-01,DJF,7.0,9.0,9.0,9.0,9.0,9.0,9.0,VIIRS observed,observed,0.0,False,9.0,,0.0
+Sardinia,2021,3,2021-03-01,MAM,4.0,13.0,13.0,13.0,13.0,13.0,13.0,VIIRS observed,observed,0.0,False,13.0,,0.0
+Sardinia,2021,4,2021-04-01,MAM,0.0,10.0,10.0,10.0,10.0,10.0,10.0,VIIRS observed,observed,0.0,False,10.0,,0.0
+Sardinia,2021,5,2021-05-01,MAM,1.0,6.0,6.0,6.0,6.0,6.0,6.0,VIIRS observed,observed,0.0,False,6.0,,0.0
+Sardinia,2021,6,2021-06-01,JJA,10.0,26.0,26.0,26.0,26.0,26.0,26.0,VIIRS observed,observed,0.0,False,26.0,,3.22
+Sardinia,2021,7,2021-07-01,JJA,54.0,75.0,75.0,75.0,75.0,75.0,75.0,VIIRS observed,observed,0.0,False,75.0,,136.52
+Sardinia,2021,8,2021-08-01,JJA,13.0,27.0,27.0,27.0,27.0,27.0,27.0,VIIRS observed,observed,0.0,False,27.0,,13.74
+Sardinia,2021,9,2021-09-01,SON,6.0,40.0,40.0,40.0,40.0,40.0,40.0,VIIRS observed,observed,0.0,False,40.0,,1.5
+Sardinia,2021,10,2021-10-01,SON,33.0,87.0,87.0,87.0,87.0,87.0,87.0,VIIRS observed,observed,0.0,False,87.0,,0.0
+Sardinia,2021,11,2021-11-01,SON,1.0,3.0,3.0,3.0,3.0,3.0,3.0,VIIRS observed,observed,0.0,False,3.0,,0.0
+Sardinia,2021,12,2021-12-01,DJF,1.0,2.0,2.0,2.0,2.0,2.0,2.0,VIIRS observed,observed,0.0,False,2.0,,0.0
+Sardinia,2022,1,2022-01-01,DJF,0.0,5.0,5.0,5.0,5.0,5.0,5.0,VIIRS observed,observed,0.0,False,5.0,,0.0
+Sardinia,2022,2,2022-02-01,DJF,8.0,33.0,33.0,33.0,33.0,33.0,33.0,VIIRS observed,observed,0.0,False,33.0,,0.0
+Sardinia,2022,3,2022-03-01,MAM,5.0,28.0,28.0,28.0,28.0,28.0,28.0,VIIRS observed,observed,0.0,False,28.0,,0.0
+Sardinia,2022,4,2022-04-01,MAM,2.0,18.0,18.0,18.0,18.0,18.0,18.0,VIIRS observed,observed,0.0,False,18.0,,0.0
+Sardinia,2022,5,2022-05-01,MAM,0.0,8.0,8.0,8.0,8.0,8.0,8.0,VIIRS observed,observed,0.0,False,8.0,,0.0
+Sardinia,2022,6,2022-06-01,JJA,10.0,28.0,28.0,28.0,28.0,28.0,28.0,VIIRS observed,observed,0.0,False,28.0,,0.0
+Sardinia,2022,7,2022-07-01,JJA,33.0,42.67,42.67,42.67,42.67,42.67,42.67,VIIRS observed,observed,3.0,False,42.67,,3.01
+Sardinia,2022,8,2022-08-01,JJA,4.0,33.39,33.39,33.39,33.39,33.39,33.39,VIIRS observed,observed,8.0,False,33.39,,2.15
+Sardinia,2022,9,2022-09-01,SON,9.0,30.0,30.0,30.0,30.0,30.0,30.0,VIIRS observed,observed,0.0,False,30.0,,1.93
+Sardinia,2022,10,2022-10-01,SON,17.0,43.0,43.0,43.0,43.0,43.0,43.0,VIIRS observed,observed,0.0,False,43.0,,0.0
+Sardinia,2022,11,2022-11-01,SON,2.0,22.0,22.0,22.0,22.0,22.0,22.0,VIIRS observed,observed,0.0,False,22.0,,0.0
+Sardinia,2022,12,2022-12-01,DJF,2.0,2.0,2.0,2.0,2.0,2.0,2.0,VIIRS observed,observed,0.0,False,2.0,,0.0
+Sardinia,2023,1,2023-01-01,DJF,0.0,8.0,8.0,8.0,8.0,8.0,8.0,VIIRS observed,observed,0.0,False,8.0,,0.0
+Sardinia,2023,2,2023-02-01,DJF,5.0,4.0,4.0,4.0,4.0,4.0,4.0,VIIRS observed,observed,0.0,False,4.0,,0.0
+Sardinia,2023,3,2023-03-01,MAM,6.0,31.0,31.0,31.0,31.0,31.0,31.0,VIIRS observed,observed,0.0,False,31.0,,0.0
+Sardinia,2023,4,2023-04-01,MAM,3.0,15.0,15.0,15.0,15.0,15.0,15.0,VIIRS observed,observed,0.0,False,15.0,,0.0
+Sardinia,2023,5,2023-05-01,MAM,0.0,13.0,13.0,13.0,13.0,13.0,13.0,VIIRS observed,observed,0.0,False,13.0,,0.0
+Sardinia,2023,6,2023-06-01,JJA,5.0,17.0,17.0,17.0,17.0,17.0,17.0,VIIRS observed,observed,0.0,False,17.0,,0.0
+Sardinia,2023,7,2023-07-01,JJA,20.0,33.0,33.0,33.0,33.0,33.0,33.0,VIIRS observed,observed,0.0,False,33.0,,1.07
+Sardinia,2023,8,2023-08-01,JJA,20.0,46.0,46.0,46.0,46.0,46.0,46.0,VIIRS observed,observed,0.0,False,46.0,,9.45
+Sardinia,2023,9,2023-09-01,SON,6.0,31.0,31.0,31.0,31.0,31.0,31.0,VIIRS observed,observed,0.0,False,31.0,,3.01
+Sardinia,2023,10,2023-10-01,SON,22.0,54.0,54.0,54.0,54.0,54.0,54.0,VIIRS observed,observed,0.0,False,54.0,,0.22
+Sardinia,2023,11,2023-11-01,SON,6.0,16.0,16.0,16.0,16.0,16.0,16.0,VIIRS observed,observed,0.0,False,16.0,,0.0
+Sardinia,2023,12,2023-12-01,DJF,1.0,8.0,8.0,8.0,8.0,8.0,8.0,VIIRS observed,observed,0.0,False,8.0,,0.0
+Sardinia,2024,1,2024-01-01,DJF,2.0,7.0,7.0,7.0,7.0,7.0,7.0,VIIRS observed,observed,0.0,False,7.0,,0.0
+Sardinia,2024,2,2024-02-01,DJF,1.0,11.0,11.0,11.0,11.0,11.0,11.0,VIIRS observed,observed,0.0,False,11.0,,0.0
+Sardinia,2024,3,2024-03-01,MAM,1.0,5.0,5.0,5.0,5.0,5.0,5.0,VIIRS observed,observed,0.0,False,5.0,,0.0
+Sardinia,2024,4,2024-04-01,MAM,5.0,26.0,26.0,26.0,26.0,26.0,26.0,VIIRS observed,observed,0.0,False,26.0,,0.0
+Sardinia,2024,5,2024-05-01,MAM,0.0,14.0,14.0,14.0,14.0,14.0,14.0,VIIRS observed,observed,0.0,False,14.0,,0.0
+Sardinia,2024,6,2024-06-01,JJA,14.0,29.0,29.0,29.0,29.0,29.0,29.0,VIIRS observed,observed,0.0,False,29.0,,0.0
+Sardinia,2024,7,2024-07-01,JJA,29.0,48.44,48.44,48.44,48.44,48.44,48.44,VIIRS observed,observed,7.0,False,48.44,,15.89
+Sardinia,2024,8,2024-08-01,JJA,19.0,29.0,29.0,29.0,29.0,29.0,29.0,VIIRS observed,observed,0.0,False,29.0,,27.48
+Sardinia,2024,9,2024-09-01,SON,15.0,37.91,37.91,37.91,37.91,37.91,37.91,VIIRS observed,observed,2.0,False,37.91,,0.43
+Sardinia,2024,10,2024-10-01,SON,7.0,26.0,26.0,26.0,26.0,26.0,26.0,VIIRS observed,observed,0.0,False,26.0,,0.0
+Sardinia,2024,11,2024-11-01,SON,3.0,12.0,12.0,12.0,12.0,12.0,12.0,VIIRS observed,observed,0.0,False,12.0,,0.0
+Sardinia,2024,12,2024-12-01,DJF,2.0,7.0,7.0,7.0,7.0,7.0,7.0,VIIRS observed,observed,0.0,False,7.0,,0.0
+Sardinia,2025,1,2025-01-01,DJF,4.0,8.0,8.0,8.0,8.0,8.0,8.0,VIIRS observed,observed,0.0,False,8.0,,0.0
+Sardinia,2025,2,2025-02-01,DJF,1.0,5.0,5.0,5.0,5.0,5.0,5.0,VIIRS observed,observed,0.0,False,5.0,,0.0
+Sardinia,2025,3,2025-03-01,MAM,1.0,5.0,5.0,5.0,5.0,5.0,5.0,VIIRS observed,observed,0.0,False,5.0,,0.0
+Sardinia,2025,4,2025-04-01,MAM,1.0,9.0,9.0,9.0,9.0,9.0,9.0,VIIRS observed,observed,0.0,False,9.0,,0.0
+Sardinia,2025,5,2025-05-01,MAM,2.0,7.0,7.0,7.0,7.0,7.0,7.0,VIIRS observed,observed,0.0,False,7.0,,0.22
+Sardinia,2025,6,2025-06-01,JJA,12.0,43.0,43.0,43.0,43.0,43.0,43.0,VIIRS observed,observed,0.0,False,43.0,,3.0
+Sardinia,2025,7,2025-07-01,JJA,21.0,66.91,66.91,66.91,66.91,66.91,66.91,VIIRS observed,observed,1.0,False,66.91,,4.51
+Sardinia,2025,8,2025-08-01,JJA,8.0,45.0,45.0,45.0,45.0,45.0,45.0,VIIRS observed,observed,0.0,False,45.0,,5.37
+Sardinia,2025,9,2025-09-01,SON,22.0,62.0,62.0,62.0,62.0,62.0,62.0,VIIRS observed,observed,0.0,False,62.0,,0.0
+Sardinia,2025,10,2025-10-01,SON,25.0,69.0,69.0,69.0,69.0,69.0,69.0,VIIRS observed,observed,0.0,False,69.0,,0.22
+Sardinia,2025,11,2025-11-01,SON,5.0,9.0,9.0,9.0,9.0,9.0,9.0,VIIRS observed,observed,0.0,False,9.0,,0.0
+Sardinia,2025,12,2025-12-01,DJF,0.0,2.0,2.0,2.0,2.0,2.0,2.0,VIIRS observed,observed,0.0,False,2.0,,0.0
+Sardinia,2026,1,2026-01-01,DJF,0.0,2.0,2.0,2.0,2.0,2.0,2.0,VIIRS observed,observed,0.0,False,2.0,,
+Sardinia,2026,2,2026-02-01,DJF,0.0,2.0,2.0,2.0,2.0,2.0,2.0,VIIRS observed,observed,0.0,False,2.0,,
+Sardinia,2026,3,2026-03-01,MAM,0.0,3.0,3.0,3.0,3.0,3.0,3.0,VIIRS observed,observed,0.0,False,3.0,,
+Sardinia,2026,4,2026-04-01,MAM,2.0,30.91,30.91,30.91,30.91,30.91,30.91,VIIRS observed,observed,1.0,False,30.91,,
+Sardinia,2026,5,2026-05-01,MAM,4.0,21.93,21.93,21.93,21.93,21.93,21.93,VIIRS observed,observed,10.0,False,21.93,,
+Sardinia,2026,6,2026-06-01,JJA,13.0,41.91,41.91,41.91,41.91,41.91,41.91,VIIRS observed,observed,2.0,False,41.91,,
+Sardinia,2026,7,2026-07-01,JJA,37.0,76.3,76.3,76.3,76.3,76.3,76.3,VIIRS observed,observed,5.0,False,76.3,,
+Sardinia,2026,8,2026-08-01,JJA,9.0,59.95,59.95,59.95,59.95,59.95,59.95,VIIRS observed,observed,1.0,False,59.95,,
+Sardinia,2026,9,2026-09-01,SON,20.0,51.0,51.0,51.0,51.0,51.0,51.0,VIIRS observed,observed,0.0,False,51.0,,
+Sardinia,2026,10,2026-10-01,SON,11.0,59.99,59.99,59.99,59.99,59.99,59.99,VIIRS observed,observed,15.0,False,59.99,,
+Sardinia,2026,11,2026-11-01,SON,0.0,18.11,18.11,18.11,18.11,18.11,18.11,VIIRS observed,observed,11.0,True,18.11,,
+Sicily,2003,1,2003-01-01,DJF,0.0,,7.92,3.0,13.0,6.8,9.05,converted from MODIS,low,,False,5.23,0.5,0.0
+Sicily,2003,2,2003-02-01,DJF,0.0,,10.14,5.0,16.0,8.58,11.11,converted from MODIS,low,,False,5.23,0.5,0.0
+Sicily,2003,3,2003-03-01,MAM,2.0,,23.64,13.0,35.0,19.76,26.45,converted from MODIS,medium,,False,19.78,0.5,0.0
+Sicily,2003,4,2003-04-01,MAM,3.0,,27.59,15.0,41.0,23.54,29.64,converted from MODIS,medium,,False,24.98,0.5,0.0
+Sicily,2003,5,2003-05-01,MAM,1.0,,26.1,15.0,39.0,22.45,29.58,converted from MODIS,medium,,False,14.24,0.5,0.0
+Sicily,2003,6,2003-06-01,JJA,121.0,,369.83,228.0,527.0,360.83,381.67,converted from MODIS,high,,False,393.14,0.5,20.61
+Sicily,2003,7,2003-07-01,JJA,335.0,,882.89,547.0,1256.0,842.1,925.02,converted from MODIS,high,,False,893.65,0.28,55.81
+Sicily,2003,8,2003-08-01,JJA,319.0,,829.37,514.0,1180.0,800.85,877.08,converted from MODIS,high,,False,859.0,0.31,321.13
+Sicily,2003,9,2003-09-01,SON,129.0,,397.55,245.0,567.0,378.5,420.4,converted from MODIS,medium,,False,363.32,0.5,256.73
+Sicily,2003,10,2003-10-01,SON,16.0,,67.5,40.0,98.0,60.12,73.8,converted from MODIS,medium,,False,69.85,0.5,1.29
+Sicily,2003,11,2003-11-01,SON,0.0,,9.05,4.0,15.0,7.68,10.87,converted from MODIS,medium,,False,7.03,0.5,0.0
+Sicily,2003,12,2003-12-01,DJF,0.0,,7.7,3.0,13.0,6.78,9.03,converted from MODIS,low,,False,5.23,0.5,0.0
+Sicily,2004,1,2004-01-01,DJF,1.0,,9.81,5.0,16.0,8.83,11.26,converted from MODIS,low,,False,9.18,0.5,0.0
+Sicily,2004,2,2004-02-01,DJF,4.0,,16.83,9.0,26.0,15.41,19.1,converted from MODIS,low,,False,19.3,0.5,0.0
+Sicily,2004,3,2004-03-01,MAM,3.0,,21.18,11.0,32.0,18.76,22.7,converted from MODIS,medium,,False,24.98,0.5,0.0
+Sicily,2004,4,2004-04-01,MAM,5.0,,32.58,19.0,48.0,29.41,34.67,converted from MODIS,medium,,False,34.7,0.5,0.0
+Sicily,2004,5,2004-05-01,MAM,9.0,,52.34,31.0,76.0,46.88,58.51,converted from MODIS,medium,,False,52.49,0.5,0.0
+Sicily,2004,6,2004-06-01,JJA,69.0,,249.33,153.0,356.0,234.04,254.76,converted from MODIS,high,,False,250.61,0.5,7.94
+Sicily,2004,7,2004-07-01,JJA,307.0,,828.1,513.0,1178.0,793.72,858.68,converted from MODIS,high,,False,832.8,0.34,83.29
+Sicily,2004,8,2004-08-01,JJA,374.0,,962.2,597.0,1369.0,920.42,1017.48,converted from MODIS,high,,False,976.84,0.2,159.28
+Sicily,2004,9,2004-09-01,SON,346.0,,818.75,507.0,1165.0,778.36,854.53,converted from MODIS,medium,,False,805.18,0.26,521.19
+Sicily,2004,10,2004-10-01,SON,151.0,,386.84,239.0,552.0,375.79,407.01,converted from MODIS,medium,,False,412.41,0.5,7.73
+Sicily,2004,11,2004-11-01,SON,2.0,,16.0,8.0,25.0,13.56,17.99,converted from MODIS,medium,,False,17.12,0.5,0.0
+Sicily,2004,12,2004-12-01,DJF,0.0,,7.74,3.0,13.0,6.39,8.82,converted from MODIS,low,,False,5.23,0.5,0.0
+Sicily,2005,1,2005-01-01,DJF,0.0,,7.59,3.0,12.0,6.69,8.93,converted from MODIS,low,,False,5.23,0.5,0.0
+Sicily,2005,2,2005-02-01,DJF,0.0,,7.49,3.0,12.0,6.59,8.75,converted from MODIS,low,,False,5.23,0.5,0.0
+Sicily,2005,3,2005-03-01,MAM,24.0,,91.37,55.0,132.0,87.02,96.77,converted from MODIS,medium,,False,110.32,0.5,0.0
+Sicily,2005,4,2005-04-01,MAM,1.0,,17.01,9.0,26.0,15.17,18.7,converted from MODIS,medium,,False,14.24,0.5,0.0
+Sicily,2005,5,2005-05-01,MAM,11.0,,64.11,38.0,93.0,59.75,69.88,converted from MODIS,medium,,False,60.86,0.5,0.0
+Sicily,2005,6,2005-06-01,JJA,30.0,,127.35,77.0,183.0,115.98,133.09,converted from MODIS,high,,False,129.5,0.5,18.25
+Sicily,2005,7,2005-07-01,JJA,156.0,,492.34,304.0,702.0,475.07,502.62,converted from MODIS,high,,False,482.32,0.5,7.3
+Sicily,2005,8,2005-08-01,JJA,159.0,,511.01,316.0,728.0,501.09,533.24,converted from MODIS,high,,False,489.77,0.5,19.96
+Sicily,2005,9,2005-09-01,SON,97.0,,331.19,204.0,473.0,310.15,341.15,converted from MODIS,medium,,False,288.95,0.5,28.77
+Sicily,2005,10,2005-10-01,SON,23.0,,80.5,48.0,116.0,74.34,88.24,converted from MODIS,medium,,False,92.38,0.5,0.0
+Sicily,2005,11,2005-11-01,SON,6.0,,31.9,18.0,47.0,27.66,35.68,converted from MODIS,medium,,False,34.03,0.5,0.0
+Sicily,2005,12,2005-12-01,DJF,0.0,,7.77,3.0,13.0,6.79,8.85,converted from MODIS,low,,False,5.23,0.5,0.0
+Sicily,2006,1,2006-01-01,DJF,0.0,,7.59,3.0,12.0,6.23,8.72,converted from MODIS,low,,False,5.23,0.5,0.0
+Sicily,2006,2,2006-02-01,DJF,1.0,,9.6,4.0,15.0,9.14,11.52,converted from MODIS,low,,False,9.18,0.5,0.0
+Sicily,2006,3,2006-03-01,MAM,8.0,,41.31,24.0,61.0,37.04,43.82,converted from MODIS,medium,,False,48.2,0.5,0.0
+Sicily,2006,4,2006-04-01,MAM,7.0,,46.89,27.0,69.0,42.08,51.13,converted from MODIS,medium,,False,43.81,0.5,0.0
+Sicily,2006,5,2006-05-01,MAM,9.0,,61.57,36.0,89.0,56.22,65.54,converted from MODIS,medium,,False,52.49,0.5,0.0
+Sicily,2006,6,2006-06-01,JJA,101.0,,318.36,196.0,454.0,306.12,330.75,converted from MODIS,high,,False,340.03,0.5,14.38
+Sicily,2006,7,2006-07-01,JJA,106.0,,371.16,229.0,529.0,358.78,382.28,converted from MODIS,high,,False,353.48,0.5,15.24
+Sicily,2006,8,2006-08-01,JJA,187.0,,555.03,343.0,791.0,541.05,579.45,converted from MODIS,high,,False,558.17,0.5,46.8
+Sicily,2006,9,2006-09-01,SON,103.0,,332.37,205.0,474.0,320.09,345.7,converted from MODIS,medium,,False,303.21,0.5,7.09
+Sicily,2006,10,2006-10-01,SON,29.0,,116.41,71.0,167.0,106.89,124.2,converted from MODIS,medium,,False,110.69,0.5,0.0
+Sicily,2006,11,2006-11-01,SON,6.0,,33.73,19.0,50.0,29.84,39.48,converted from MODIS,medium,,False,34.03,0.5,0.0
+Sicily,2006,12,2006-12-01,DJF,1.0,,9.97,5.0,16.0,9.12,11.54,converted from MODIS,low,,False,9.18,0.5,0.0
+Sicily,2007,1,2007-01-01,DJF,2.0,,13.96,7.0,22.0,12.07,15.23,converted from MODIS,low,,False,12.75,0.5,0.0
+Sicily,2007,2,2007-02-01,DJF,0.0,,10.42,5.0,17.0,8.61,11.55,converted from MODIS,low,,False,5.23,0.5,0.0
+Sicily,2007,3,2007-03-01,MAM,3.0,,24.0,13.0,36.0,21.34,25.56,converted from MODIS,medium,,False,24.98,0.5,0.0
+Sicily,2007,4,2007-04-01,MAM,3.0,,30.28,17.0,45.0,27.2,34.02,converted from MODIS,medium,,False,24.98,0.5,0.0
+Sicily,2007,5,2007-05-01,MAM,8.0,,52.83,31.0,77.0,48.37,58.61,converted from MODIS,medium,,False,48.2,0.5,0.0
+Sicily,2007,6,2007-06-01,JJA,208.0,,569.95,353.0,812.0,512.6,572.7,converted from MODIS,high,,False,608.19,0.5,81.36
+Sicily,2007,7,2007-07-01,JJA,348.0,,917.9,569.0,1306.0,859.08,947.08,converted from MODIS,high,,False,921.57,0.25,168.29
+Sicily,2007,8,2007-08-01,JJA,370.0,,943.54,585.0,1342.0,896.79,990.74,converted from MODIS,high,,False,968.39,0.21,325.64
+Sicily,2007,9,2007-09-01,SON,214.0,,603.93,374.0,860.0,576.72,617.78,converted from MODIS,medium,,False,546.25,0.5,379.95
+Sicily,2007,10,2007-10-01,SON,115.0,,280.17,172.0,400.0,266.55,293.72,converted from MODIS,medium,,False,331.27,0.5,22.32
+Sicily,2007,11,2007-11-01,SON,2.0,,16.0,8.0,25.0,13.29,17.75,converted from MODIS,medium,,False,17.12,0.5,0.0
+Sicily,2007,12,2007-12-01,DJF,0.0,,7.68,3.0,13.0,6.77,8.82,converted from MODIS,low,,False,5.23,0.5,0.0
+Sicily,2008,1,2008-01-01,DJF,0.0,,8.12,4.0,13.0,6.65,9.65,converted from MODIS,low,,False,5.23,0.5,0.0
+Sicily,2008,2,2008-02-01,DJF,3.0,,17.31,9.0,26.0,15.57,19.68,converted from MODIS,low,,False,16.1,0.5,0.0
+Sicily,2008,3,2008-03-01,MAM,7.0,,37.77,22.0,56.0,33.55,40.24,converted from MODIS,medium,,False,43.81,0.5,0.0
+Sicily,2008,4,2008-04-01,MAM,5.0,,34.95,20.0,52.0,31.61,39.42,converted from MODIS,medium,,False,34.7,0.5,0.43
+Sicily,2008,5,2008-05-01,MAM,62.0,,213.57,131.0,305.0,198.58,227.17,converted from MODIS,medium,,False,233.36,0.5,24.9
+Sicily,2008,6,2008-06-01,JJA,106.0,,367.58,227.0,524.0,350.95,379.66,converted from MODIS,high,,False,353.48,0.5,10.3
+Sicily,2008,7,2008-07-01,JJA,226.0,,660.16,409.0,940.0,642.17,677.58,converted from MODIS,high,,False,650.31,0.5,119.57
+Sicily,2008,8,2008-08-01,JJA,290.0,,780.33,484.0,1111.0,759.68,815.12,converted from MODIS,high,,False,795.34,0.37,217.66
+Sicily,2008,9,2008-09-01,SON,237.0,,640.43,397.0,912.0,619.83,660.22,converted from MODIS,medium,,False,593.15,0.48,39.71
+Sicily,2008,10,2008-10-01,SON,87.0,,237.55,146.0,340.0,231.92,252.56,converted from MODIS,medium,,False,264.81,0.5,31.98
+Sicily,2008,11,2008-11-01,SON,8.0,,35.88,21.0,53.0,31.52,40.03,converted from MODIS,medium,,False,41.72,0.5,0.0
+Sicily,2008,12,2008-12-01,DJF,0.0,,7.68,3.0,13.0,6.78,8.81,converted from MODIS,low,,False,5.23,0.5,0.0
+Sicily,2009,1,2009-01-01,DJF,1.0,,9.79,5.0,16.0,7.8,10.92,converted from MODIS,low,,False,9.18,0.5,0.0
+Sicily,2009,2,2009-02-01,DJF,1.0,,9.64,4.0,15.0,8.97,11.45,converted from MODIS,low,,False,9.18,0.5,0.0
+Sicily,2009,3,2009-03-01,MAM,5.0,,25.99,14.0,39.0,24.54,28.84,converted from MODIS,medium,,False,34.7,0.5,0.0
+Sicily,2009,4,2009-04-01,MAM,1.0,,16.88,9.0,26.0,15.39,19.95,converted from MODIS,medium,,False,14.24,0.5,0.0
+Sicily,2009,5,2009-05-01,MAM,6.0,,48.94,29.0,72.0,44.33,52.5,converted from MODIS,medium,,False,39.32,0.5,0.0
+Sicily,2009,6,2009-06-01,JJA,39.0,,173.22,106.0,248.0,159.22,178.61,converted from MODIS,high,,False,159.22,0.5,0.22
+Sicily,2009,7,2009-07-01,JJA,137.0,,447.71,277.0,638.0,434.18,455.35,converted from MODIS,high,,False,434.43,0.5,18.03
+Sicily,2009,8,2009-08-01,JJA,124.0,,441.46,273.0,629.0,430.38,453.29,converted from MODIS,high,,False,400.96,0.5,52.59
+Sicily,2009,9,2009-09-01,SON,89.0,,299.64,185.0,428.0,277.67,311.25,converted from MODIS,medium,,False,269.68,0.5,5.58
+Sicily,2009,10,2009-10-01,SON,12.0,,52.84,31.0,77.0,45.3,57.81,converted from MODIS,medium,,False,56.2,0.5,0.0
+Sicily,2009,11,2009-11-01,SON,1.0,,14.81,8.0,23.0,12.73,16.52,converted from MODIS,medium,,False,12.33,0.5,0.0
+Sicily,2009,12,2009-12-01,DJF,2.0,,12.27,6.0,19.0,11.02,14.22,converted from MODIS,low,,False,12.75,0.5,0.0
+Sicily,2010,1,2010-01-01,DJF,0.0,,7.69,3.0,13.0,6.43,8.98,converted from MODIS,low,,False,5.23,0.5,0.0
+Sicily,2010,2,2010-02-01,DJF,0.0,,8.99,4.0,14.0,7.33,10.04,converted from MODIS,low,,False,5.23,0.5,0.0
+Sicily,2010,3,2010-03-01,MAM,2.0,,20.06,11.0,30.0,17.45,22.56,converted from MODIS,medium,,False,19.78,0.5,0.0
+Sicily,2010,4,2010-04-01,MAM,8.0,,41.9,24.0,62.0,38.75,45.8,converted from MODIS,medium,,False,48.2,0.5,0.0
+Sicily,2010,5,2010-05-01,MAM,13.0,,72.13,43.0,105.0,67.1,77.53,converted from MODIS,medium,,False,68.95,0.5,0.0
+Sicily,2010,6,2010-06-01,JJA,95.0,,320.14,197.0,457.0,301.11,330.53,converted from MODIS,high,,False,323.72,0.5,11.17
+Sicily,2010,7,2010-07-01,JJA,243.0,,695.31,431.0,990.0,672.28,712.77,converted from MODIS,high,,False,689.51,0.46,54.74
+Sicily,2010,8,2010-08-01,JJA,354.0,,921.03,571.0,1311.0,885.17,967.98,converted from MODIS,high,,False,934.4,0.24,79.21
+Sicily,2010,9,2010-09-01,SON,204.0,,531.63,329.0,757.0,517.1,571.5,converted from MODIS,medium,,False,525.56,0.5,301.38
+Sicily,2010,10,2010-10-01,SON,37.0,,110.79,67.0,159.0,100.02,117.71,converted from MODIS,medium,,False,134.07,0.5,0.0
+Sicily,2010,11,2010-11-01,SON,3.0,,17.15,9.0,26.0,14.73,19.83,converted from MODIS,medium,,False,21.62,0.5,0.0
+Sicily,2010,12,2010-12-01,DJF,3.0,,16.2,8.0,25.0,14.33,17.59,converted from MODIS,low,,False,16.1,0.5,0.0
+Sicily,2011,1,2011-01-01,DJF,6.0,,20.94,11.0,32.0,18.98,23.57,converted from MODIS,low,,False,25.34,0.5,0.0
+Sicily,2011,2,2011-02-01,DJF,2.0,,13.81,7.0,21.0,12.28,15.84,converted from MODIS,low,,False,12.75,0.5,0.0
+Sicily,2011,3,2011-03-01,MAM,2.0,,20.79,11.0,31.0,18.31,23.43,converted from MODIS,medium,,False,19.78,0.5,0.0
+Sicily,2011,4,2011-04-01,MAM,9.0,,53.49,31.0,78.0,48.93,58.42,converted from MODIS,medium,,False,52.49,0.5,0.0
+Sicily,2011,5,2011-05-01,MAM,7.0,,45.49,27.0,67.0,40.85,51.07,converted from MODIS,medium,,False,43.81,0.5,0.0
+Sicily,2011,6,2011-06-01,JJA,69.0,,243.79,150.0,348.0,227.32,252.67,converted from MODIS,high,,False,250.61,0.5,3.22
+Sicily,2011,7,2011-07-01,JJA,156.0,,511.03,316.0,728.0,490.62,519.36,converted from MODIS,high,,False,482.32,0.5,9.45
+Sicily,2011,8,2011-08-01,JJA,328.0,,857.31,531.0,1220.0,831.95,900.32,converted from MODIS,high,,False,878.53,0.29,93.81
+Sicily,2011,9,2011-09-01,SON,285.0,,722.01,447.0,1028.0,696.74,747.93,converted from MODIS,medium,,False,688.39,0.38,213.59
+Sicily,2011,10,2011-10-01,SON,79.0,,222.19,136.0,318.0,209.91,232.4,converted from MODIS,medium,,False,245.12,0.5,10.73
+Sicily,2011,11,2011-11-01,SON,1.0,,11.66,6.0,18.0,10.01,13.81,converted from MODIS,medium,,False,12.33,0.5,0.0
+Sicily,2011,12,2011-12-01,DJF,4.0,,16.13,8.0,25.0,14.83,18.39,converted from MODIS,low,,False,19.3,0.5,0.0
+Sicily,2012,1,2012-01-01,DJF,5.0,,20.77,11.0,31.0,18.08,23.23,converted from MODIS,low,,False,22.37,0.5,0.0
+Sicily,2012,2,2012-02-01,DJF,2.0,11.0,11.0,11.0,11.0,11.0,11.0,VIIRS observed,observed,0.0,False,11.0,,0.0
+Sicily,2012,3,2012-03-01,MAM,35.0,96.0,96.0,96.0,96.0,96.0,96.0,VIIRS observed,observed,0.0,False,96.0,,0.0
+Sicily,2012,4,2012-04-01,MAM,10.0,50.0,50.0,50.0,50.0,50.0,50.0,VIIRS observed,observed,0.0,False,50.0,,0.0
+Sicily,2012,5,2012-05-01,MAM,12.0,102.0,102.0,102.0,102.0,102.0,102.0,VIIRS observed,observed,0.0,False,102.0,,1.07
+Sicily,2012,6,2012-06-01,JJA,142.0,483.0,483.0,483.0,483.0,483.0,483.0,VIIRS observed,observed,0.0,False,483.0,,16.1
+Sicily,2012,7,2012-07-01,JJA,306.0,718.0,718.0,718.0,718.0,718.0,718.0,VIIRS observed,observed,0.0,False,718.0,,405.71
+Sicily,2012,8,2012-08-01,JJA,476.0,1075.0,1075.0,1075.0,1075.0,1075.0,1075.0,VIIRS observed,observed,0.0,False,1075.0,,213.59
+Sicily,2012,9,2012-09-01,SON,365.0,912.0,912.0,912.0,912.0,912.0,912.0,VIIRS observed,observed,0.0,False,912.0,,462.16
+Sicily,2012,10,2012-10-01,SON,101.0,247.0,247.0,247.0,247.0,247.0,247.0,VIIRS observed,observed,0.0,False,247.0,,13.52
+Sicily,2012,11,2012-11-01,SON,4.0,21.0,21.0,21.0,21.0,21.0,21.0,VIIRS observed,observed,0.0,False,21.0,,0.0
+Sicily,2012,12,2012-12-01,DJF,6.0,16.0,16.0,16.0,16.0,16.0,16.0,VIIRS observed,observed,0.0,False,16.0,,0.0
+Sicily,2013,1,2013-01-01,DJF,7.0,8.0,8.0,8.0,8.0,8.0,8.0,VIIRS observed,observed,0.0,False,8.0,,0.0
+Sicily,2013,2,2013-02-01,DJF,2.0,6.0,6.0,6.0,6.0,6.0,6.0,VIIRS observed,observed,0.0,False,6.0,,0.0
+Sicily,2013,3,2013-03-01,MAM,5.0,25.0,25.0,25.0,25.0,25.0,25.0,VIIRS observed,observed,0.0,False,25.0,,0.0
+Sicily,2013,4,2013-04-01,MAM,9.0,60.0,60.0,60.0,60.0,60.0,60.0,VIIRS observed,observed,0.0,False,60.0,,0.0
+Sicily,2013,5,2013-05-01,MAM,17.0,105.0,105.0,105.0,105.0,105.0,105.0,VIIRS observed,observed,0.0,False,105.0,,0.0
+Sicily,2013,6,2013-06-01,JJA,103.0,369.0,369.0,369.0,369.0,369.0,369.0,VIIRS observed,observed,0.0,False,369.0,,6.87
+Sicily,2013,7,2013-07-01,JJA,126.0,426.0,426.0,426.0,426.0,426.0,426.0,VIIRS observed,observed,0.0,False,426.0,,33.92
+Sicily,2013,8,2013-08-01,JJA,119.0,438.0,438.0,438.0,438.0,438.0,438.0,VIIRS observed,observed,0.0,False,438.0,,64.83
+Sicily,2013,9,2013-09-01,SON,82.0,396.0,396.0,396.0,396.0,396.0,396.0,VIIRS observed,observed,0.0,False,396.0,,62.9
+Sicily,2013,10,2013-10-01,SON,20.0,81.0,81.0,81.0,81.0,81.0,81.0,VIIRS observed,observed,0.0,False,81.0,,0.0
+Sicily,2013,11,2013-11-01,SON,13.0,30.0,30.0,30.0,30.0,30.0,30.0,VIIRS observed,observed,0.0,False,30.0,,0.0
+Sicily,2013,12,2013-12-01,DJF,2.0,11.0,11.0,11.0,11.0,11.0,11.0,VIIRS observed,observed,0.0,False,11.0,,0.0
+Sicily,2014,1,2014-01-01,DJF,4.0,6.0,6.0,6.0,6.0,6.0,6.0,VIIRS observed,observed,0.0,False,6.0,,0.0
+Sicily,2014,2,2014-02-01,DJF,6.0,14.0,14.0,14.0,14.0,14.0,14.0,VIIRS observed,observed,0.0,False,14.0,,0.0
+Sicily,2014,3,2014-03-01,MAM,8.0,22.0,22.0,22.0,22.0,22.0,22.0,VIIRS observed,observed,0.0,False,22.0,,0.0
+Sicily,2014,4,2014-04-01,MAM,5.0,16.0,16.0,16.0,16.0,16.0,16.0,VIIRS observed,observed,0.0,False,16.0,,0.0
+Sicily,2014,5,2014-05-01,MAM,11.0,63.0,63.0,63.0,63.0,63.0,63.0,VIIRS observed,observed,0.0,False,63.0,,0.0
+Sicily,2014,6,2014-06-01,JJA,104.0,389.0,389.0,389.0,389.0,389.0,389.0,VIIRS observed,observed,0.0,False,389.0,,16.74
+Sicily,2014,7,2014-07-01,JJA,139.0,491.0,491.0,491.0,491.0,491.0,491.0,VIIRS observed,observed,0.0,False,491.0,,17.6
+Sicily,2014,8,2014-08-01,JJA,347.0,940.0,940.0,940.0,940.0,940.0,940.0,VIIRS observed,observed,0.0,False,940.0,,103.68
+Sicily,2014,9,2014-09-01,SON,294.0,859.0,859.0,859.0,859.0,859.0,859.0,VIIRS observed,observed,0.0,False,859.0,,116.99
+Sicily,2014,10,2014-10-01,SON,208.0,484.0,484.0,484.0,484.0,484.0,484.0,VIIRS observed,observed,0.0,False,484.0,,628.31
+Sicily,2014,11,2014-11-01,SON,22.0,69.0,69.0,69.0,69.0,69.0,69.0,VIIRS observed,observed,0.0,False,69.0,,0.0
+Sicily,2014,12,2014-12-01,DJF,5.0,9.0,9.0,9.0,9.0,9.0,9.0,VIIRS observed,observed,0.0,False,9.0,,0.0
+Sicily,2015,1,2015-01-01,DJF,1.0,26.0,26.0,26.0,26.0,26.0,26.0,VIIRS observed,observed,0.0,False,26.0,,0.0
+Sicily,2015,2,2015-02-01,DJF,0.0,8.0,8.0,8.0,8.0,8.0,8.0,VIIRS observed,observed,0.0,False,8.0,,0.0
+Sicily,2015,3,2015-03-01,MAM,4.0,12.0,12.0,12.0,12.0,12.0,12.0,VIIRS observed,observed,0.0,False,12.0,,0.0
+Sicily,2015,4,2015-04-01,MAM,11.0,46.0,46.0,46.0,46.0,46.0,46.0,VIIRS observed,observed,0.0,False,46.0,,0.0
+Sicily,2015,5,2015-05-01,MAM,6.0,86.0,86.0,86.0,86.0,86.0,86.0,VIIRS observed,observed,0.0,False,86.0,,0.0
+Sicily,2015,6,2015-06-01,JJA,42.0,181.0,181.0,181.0,181.0,181.0,181.0,VIIRS observed,observed,0.0,False,181.0,,9.23
+Sicily,2015,7,2015-07-01,JJA,92.0,393.0,393.0,393.0,393.0,393.0,393.0,VIIRS observed,observed,0.0,False,393.0,,1.72
+Sicily,2015,8,2015-08-01,JJA,96.0,442.0,442.0,442.0,442.0,442.0,442.0,VIIRS observed,observed,0.0,False,442.0,,26.4
+Sicily,2015,9,2015-09-01,SON,92.0,374.0,374.0,374.0,374.0,374.0,374.0,VIIRS observed,observed,0.0,False,374.0,,4.51
+Sicily,2015,10,2015-10-01,SON,11.0,32.0,32.0,32.0,32.0,32.0,32.0,VIIRS observed,observed,0.0,False,32.0,,0.0
+Sicily,2015,11,2015-11-01,SON,6.0,15.0,15.0,15.0,15.0,15.0,15.0,VIIRS observed,observed,0.0,False,15.0,,0.0
+Sicily,2015,12,2015-12-01,DJF,5.0,12.0,12.0,12.0,12.0,12.0,12.0,VIIRS observed,observed,0.0,False,12.0,,0.0
+Sicily,2016,1,2016-01-01,DJF,8.0,8.0,8.0,8.0,8.0,8.0,8.0,VIIRS observed,observed,0.0,False,8.0,,0.0
+Sicily,2016,2,2016-02-01,DJF,1.0,10.0,10.0,10.0,10.0,10.0,10.0,VIIRS observed,observed,0.0,False,10.0,,0.0
+Sicily,2016,3,2016-03-01,MAM,5.0,18.0,18.0,18.0,18.0,18.0,18.0,VIIRS observed,observed,0.0,False,18.0,,0.0
+Sicily,2016,4,2016-04-01,MAM,10.0,53.0,53.0,53.0,53.0,53.0,53.0,VIIRS observed,observed,0.0,False,53.0,,0.64
+Sicily,2016,5,2016-05-01,MAM,26.0,103.0,103.0,103.0,103.0,103.0,103.0,VIIRS observed,observed,0.0,False,103.0,,0.22
+Sicily,2016,6,2016-06-01,JJA,99.0,270.0,270.0,270.0,270.0,270.0,270.0,VIIRS observed,observed,0.0,False,270.0,,71.91
+Sicily,2016,7,2016-07-01,JJA,221.0,666.0,666.0,666.0,666.0,666.0,666.0,VIIRS observed,observed,0.0,False,666.0,,46.58
+Sicily,2016,8,2016-08-01,JJA,233.0,732.0,732.0,732.0,732.0,732.0,732.0,VIIRS observed,observed,0.0,False,732.0,,102.18
+Sicily,2016,9,2016-09-01,SON,149.0,454.0,454.0,454.0,454.0,454.0,454.0,VIIRS observed,observed,0.0,False,454.0,,101.1
+Sicily,2016,10,2016-10-01,SON,86.0,237.0,237.0,237.0,237.0,237.0,237.0,VIIRS observed,observed,0.0,False,237.0,,9.88
+Sicily,2016,11,2016-11-01,SON,3.0,12.0,12.0,12.0,12.0,12.0,12.0,VIIRS observed,observed,0.0,False,12.0,,0.0
+Sicily,2016,12,2016-12-01,DJF,1.0,12.0,12.0,12.0,12.0,12.0,12.0,VIIRS observed,observed,0.0,False,12.0,,0.0
+Sicily,2017,1,2017-01-01,DJF,2.0,13.0,13.0,13.0,13.0,13.0,13.0,VIIRS observed,observed,0.0,False,13.0,,0.0
+Sicily,2017,2,2017-02-01,DJF,3.0,15.0,15.0,15.0,15.0,15.0,15.0,VIIRS observed,observed,0.0,False,15.0,,0.0
+Sicily,2017,3,2017-03-01,MAM,17.0,116.0,116.0,116.0,116.0,116.0,116.0,VIIRS observed,observed,0.0,False,116.0,,0.0
+Sicily,2017,4,2017-04-01,MAM,9.0,51.0,51.0,51.0,51.0,51.0,51.0,VIIRS observed,observed,0.0,False,51.0,,0.0
+Sicily,2017,5,2017-05-01,MAM,10.0,96.0,96.0,96.0,96.0,96.0,96.0,VIIRS observed,observed,0.0,False,96.0,,0.0
+Sicily,2017,6,2017-06-01,JJA,128.0,398.0,398.0,398.0,398.0,398.0,398.0,VIIRS observed,observed,0.0,False,398.0,,15.89
+Sicily,2017,7,2017-07-01,JJA,250.0,662.0,662.0,662.0,662.0,662.0,662.0,VIIRS observed,observed,0.0,False,662.0,,142.96
+Sicily,2017,8,2017-08-01,JJA,308.0,702.0,702.0,702.0,702.0,702.0,702.0,VIIRS observed,observed,0.0,False,702.0,,151.76
+Sicily,2017,9,2017-09-01,SON,197.0,598.0,598.0,598.0,598.0,598.0,598.0,VIIRS observed,observed,0.0,False,598.0,,106.47
+Sicily,2017,10,2017-10-01,SON,82.0,247.0,247.0,247.0,247.0,247.0,247.0,VIIRS observed,observed,0.0,False,247.0,,3.44
+Sicily,2017,11,2017-11-01,SON,4.0,25.0,25.0,25.0,25.0,25.0,25.0,VIIRS observed,observed,0.0,False,25.0,,0.0
+Sicily,2017,12,2017-12-01,DJF,4.0,27.0,27.0,27.0,27.0,27.0,27.0,VIIRS observed,observed,0.0,False,27.0,,0.0
+Sicily,2018,1,2018-01-01,DJF,7.0,32.0,32.0,32.0,32.0,32.0,32.0,VIIRS observed,observed,0.0,False,32.0,,0.0
+Sicily,2018,2,2018-02-01,DJF,1.0,3.0,3.0,3.0,3.0,3.0,3.0,VIIRS observed,observed,0.0,False,3.0,,0.0
+Sicily,2018,3,2018-03-01,MAM,4.0,24.0,24.0,24.0,24.0,24.0,24.0,VIIRS observed,observed,0.0,False,24.0,,0.0
+Sicily,2018,4,2018-04-01,MAM,6.0,52.0,52.0,52.0,52.0,52.0,52.0,VIIRS observed,observed,0.0,False,52.0,,0.0
+Sicily,2018,5,2018-05-01,MAM,24.0,86.0,86.0,86.0,86.0,86.0,86.0,VIIRS observed,observed,0.0,False,86.0,,0.0
+Sicily,2018,6,2018-06-01,JJA,62.0,203.0,203.0,203.0,203.0,203.0,203.0,VIIRS observed,observed,0.0,False,203.0,,4.29
+Sicily,2018,7,2018-07-01,JJA,186.0,525.0,525.0,525.0,525.0,525.0,525.0,VIIRS observed,observed,0.0,False,525.0,,29.84
+Sicily,2018,8,2018-08-01,JJA,94.0,319.0,319.0,319.0,319.0,319.0,319.0,VIIRS observed,observed,0.0,False,319.0,,86.94
+Sicily,2018,9,2018-09-01,SON,95.0,376.0,376.0,376.0,376.0,376.0,376.0,VIIRS observed,observed,0.0,False,376.0,,4.08
+Sicily,2018,10,2018-10-01,SON,10.0,43.0,43.0,43.0,43.0,43.0,43.0,VIIRS observed,observed,0.0,False,43.0,,0.0
+Sicily,2018,11,2018-11-01,SON,2.0,5.0,5.0,5.0,5.0,5.0,5.0,VIIRS observed,observed,0.0,False,5.0,,0.0
+Sicily,2018,12,2018-12-01,DJF,4.0,10.0,10.0,10.0,10.0,10.0,10.0,VIIRS observed,observed,0.0,False,10.0,,0.0
+Sicily,2019,1,2019-01-01,DJF,0.0,5.0,5.0,5.0,5.0,5.0,5.0,VIIRS observed,observed,0.0,False,5.0,,0.0
+Sicily,2019,2,2019-02-01,DJF,5.0,14.0,14.0,14.0,14.0,14.0,14.0,VIIRS observed,observed,0.0,False,14.0,,0.0
+Sicily,2019,3,2019-03-01,MAM,17.0,68.0,68.0,68.0,68.0,68.0,68.0,VIIRS observed,observed,0.0,False,68.0,,0.0
+Sicily,2019,4,2019-04-01,MAM,4.0,19.0,19.0,19.0,19.0,19.0,19.0,VIIRS observed,observed,0.0,False,19.0,,0.0
+Sicily,2019,5,2019-05-01,MAM,5.0,49.0,49.0,49.0,49.0,49.0,49.0,VIIRS observed,observed,0.0,False,49.0,,0.0
+Sicily,2019,6,2019-06-01,JJA,102.0,351.0,351.0,351.0,351.0,351.0,351.0,VIIRS observed,observed,0.0,False,351.0,,1.5
+Sicily,2019,7,2019-07-01,JJA,164.0,526.0,526.0,526.0,526.0,526.0,526.0,VIIRS observed,observed,0.0,False,526.0,,51.52
+Sicily,2019,8,2019-08-01,JJA,276.0,773.0,773.0,773.0,773.0,773.0,773.0,VIIRS observed,observed,0.0,False,773.0,,91.23
+Sicily,2019,9,2019-09-01,SON,196.0,671.0,671.0,671.0,671.0,671.0,671.0,VIIRS observed,observed,0.0,False,671.0,,444.13
+Sicily,2019,10,2019-10-01,SON,67.0,235.0,235.0,235.0,235.0,235.0,235.0,VIIRS observed,observed,0.0,False,235.0,,3.01
+Sicily,2019,11,2019-11-01,SON,5.0,3.0,3.0,3.0,3.0,3.0,3.0,VIIRS observed,observed,0.0,False,3.0,,0.0
+Sicily,2019,12,2019-12-01,DJF,5.0,12.0,12.0,12.0,12.0,12.0,12.0,VIIRS observed,observed,0.0,False,12.0,,0.0
+Sicily,2020,1,2020-01-01,DJF,8.0,22.0,22.0,22.0,22.0,22.0,22.0,VIIRS observed,observed,0.0,False,22.0,,0.0
+Sicily,2020,2,2020-02-01,DJF,17.0,70.0,70.0,70.0,70.0,70.0,70.0,VIIRS observed,observed,0.0,False,70.0,,0.0
+Sicily,2020,3,2020-03-01,MAM,17.0,32.0,32.0,32.0,32.0,32.0,32.0,VIIRS observed,observed,0.0,False,32.0,,0.0
+Sicily,2020,4,2020-04-01,MAM,13.0,25.0,25.0,25.0,25.0,25.0,25.0,VIIRS observed,observed,0.0,False,25.0,,0.0
+Sicily,2020,5,2020-05-01,MAM,17.0,114.0,114.0,114.0,114.0,114.0,114.0,VIIRS observed,observed,0.0,False,114.0,,4.72
+Sicily,2020,6,2020-06-01,JJA,59.0,271.0,271.0,271.0,271.0,271.0,271.0,VIIRS observed,observed,0.0,False,271.0,,2.79
+Sicily,2020,7,2020-07-01,JJA,157.0,485.0,485.0,485.0,485.0,485.0,485.0,VIIRS observed,observed,0.0,False,485.0,,17.39
+Sicily,2020,8,2020-08-01,JJA,248.0,777.0,777.0,777.0,777.0,777.0,777.0,VIIRS observed,observed,0.0,False,777.0,,75.56
+Sicily,2020,9,2020-09-01,SON,152.0,499.0,499.0,499.0,499.0,499.0,499.0,VIIRS observed,observed,0.0,False,499.0,,171.08
+Sicily,2020,10,2020-10-01,SON,80.0,241.0,241.0,241.0,241.0,241.0,241.0,VIIRS observed,observed,0.0,False,241.0,,2.79
+Sicily,2020,11,2020-11-01,SON,29.0,76.0,76.0,76.0,76.0,76.0,76.0,VIIRS observed,observed,0.0,False,76.0,,0.0
+Sicily,2020,12,2020-12-01,DJF,0.0,5.0,5.0,5.0,5.0,5.0,5.0,VIIRS observed,observed,0.0,False,5.0,,0.0
+Sicily,2021,1,2021-01-01,DJF,3.0,4.0,4.0,4.0,4.0,4.0,4.0,VIIRS observed,observed,0.0,False,4.0,,0.0
+Sicily,2021,2,2021-02-01,DJF,9.0,52.0,52.0,52.0,52.0,52.0,52.0,VIIRS observed,observed,0.0,False,52.0,,0.0
+Sicily,2021,3,2021-03-01,MAM,9.0,42.0,42.0,42.0,42.0,42.0,42.0,VIIRS observed,observed,0.0,False,42.0,,0.0
+Sicily,2021,4,2021-04-01,MAM,3.0,41.0,41.0,41.0,41.0,41.0,41.0,VIIRS observed,observed,0.0,False,41.0,,0.0
+Sicily,2021,5,2021-05-01,MAM,27.0,126.0,126.0,126.0,126.0,126.0,126.0,VIIRS observed,observed,0.0,False,126.0,,2.58
+Sicily,2021,6,2021-06-01,JJA,68.0,271.0,271.0,271.0,271.0,271.0,271.0,VIIRS observed,observed,0.0,False,271.0,,37.99
+Sicily,2021,7,2021-07-01,JJA,387.0,742.0,742.0,742.0,742.0,742.0,742.0,VIIRS observed,observed,0.0,False,742.0,,308.47
+Sicily,2021,8,2021-08-01,JJA,409.0,800.09,800.09,800.09,800.09,800.09,800.09,VIIRS observed,observed,1.0,False,800.09,,267.47
+Sicily,2021,9,2021-09-01,SON,254.0,688.0,688.0,688.0,688.0,688.0,688.0,VIIRS observed,observed,0.0,False,688.0,,795.31
+Sicily,2021,10,2021-10-01,SON,39.0,122.0,122.0,122.0,122.0,122.0,122.0,VIIRS observed,observed,0.0,False,122.0,,0.22
+Sicily,2021,11,2021-11-01,SON,2.0,7.0,7.0,7.0,7.0,7.0,7.0,VIIRS observed,observed,0.0,False,7.0,,0.0
+Sicily,2021,12,2021-12-01,DJF,4.0,11.0,11.0,11.0,11.0,11.0,11.0,VIIRS observed,observed,0.0,False,11.0,,0.0
+Sicily,2022,1,2022-01-01,DJF,3.0,18.0,18.0,18.0,18.0,18.0,18.0,VIIRS observed,observed,0.0,False,18.0,,0.0
+Sicily,2022,2,2022-02-01,DJF,11.0,32.0,32.0,32.0,32.0,32.0,32.0,VIIRS observed,observed,0.0,False,32.0,,0.0
+Sicily,2022,3,2022-03-01,MAM,11.0,23.0,23.0,23.0,23.0,23.0,23.0,VIIRS observed,observed,0.0,False,23.0,,0.0
+Sicily,2022,4,2022-04-01,MAM,4.0,54.0,54.0,54.0,54.0,54.0,54.0,VIIRS observed,observed,0.0,False,54.0,,0.0
+Sicily,2022,5,2022-05-01,MAM,14.0,100.0,100.0,100.0,100.0,100.0,100.0,VIIRS observed,observed,0.0,False,100.0,,0.0
+Sicily,2022,6,2022-06-01,JJA,113.0,348.0,348.0,348.0,348.0,348.0,348.0,VIIRS observed,observed,0.0,False,348.0,,5.58
+Sicily,2022,7,2022-07-01,JJA,176.0,473.89,473.89,473.89,473.89,473.89,473.89,VIIRS observed,observed,5.0,False,473.89,,37.78
+Sicily,2022,8,2022-08-01,JJA,170.0,518.09,518.09,518.09,518.09,518.09,518.09,VIIRS observed,observed,10.0,False,518.09,,140.82
+Sicily,2022,9,2022-09-01,SON,230.0,655.0,655.0,655.0,655.0,655.0,655.0,VIIRS observed,observed,0.0,False,655.0,,37.14
+Sicily,2022,10,2022-10-01,SON,81.0,259.0,259.0,259.0,259.0,259.0,259.0,VIIRS observed,observed,0.0,False,259.0,,20.18
+Sicily,2022,11,2022-11-01,SON,8.0,54.0,54.0,54.0,54.0,54.0,54.0,VIIRS observed,observed,0.0,False,54.0,,0.0
+Sicily,2022,12,2022-12-01,DJF,3.0,15.0,15.0,15.0,15.0,15.0,15.0,VIIRS observed,observed,0.0,False,15.0,,0.0
+Sicily,2023,1,2023-01-01,DJF,0.0,14.0,14.0,14.0,14.0,14.0,14.0,VIIRS observed,observed,0.0,False,14.0,,0.0
+Sicily,2023,2,2023-02-01,DJF,13.0,24.0,24.0,24.0,24.0,24.0,24.0,VIIRS observed,observed,0.0,False,24.0,,0.0
+Sicily,2023,3,2023-03-01,MAM,15.0,71.0,71.0,71.0,71.0,71.0,71.0,VIIRS observed,observed,0.0,False,71.0,,0.0
+Sicily,2023,4,2023-04-01,MAM,6.0,34.0,34.0,34.0,34.0,34.0,34.0,VIIRS observed,observed,0.0,False,34.0,,0.0
+Sicily,2023,5,2023-05-01,MAM,5.0,39.0,39.0,39.0,39.0,39.0,39.0,VIIRS observed,observed,0.0,False,39.0,,0.0
+Sicily,2023,6,2023-06-01,JJA,27.0,117.0,117.0,117.0,117.0,117.0,117.0,VIIRS observed,observed,0.0,False,117.0,,3.65
+Sicily,2023,7,2023-07-01,JJA,346.0,703.0,703.0,703.0,703.0,703.0,703.0,VIIRS observed,observed,0.0,False,703.0,,295.16
+Sicily,2023,8,2023-08-01,JJA,208.0,607.0,607.0,607.0,607.0,607.0,607.0,VIIRS observed,observed,0.0,False,607.0,,77.92
+Sicily,2023,9,2023-09-01,SON,302.0,816.0,816.0,816.0,816.0,816.0,816.0,VIIRS observed,observed,0.0,False,816.0,,299.02
+Sicily,2023,10,2023-10-01,SON,275.0,685.0,685.0,685.0,685.0,685.0,685.0,VIIRS observed,observed,0.0,False,685.0,,45.94
+Sicily,2023,11,2023-11-01,SON,30.0,125.72,125.72,125.72,125.72,125.72,125.72,VIIRS observed,observed,1.0,False,125.72,,0.86
+Sicily,2023,12,2023-12-01,DJF,5.0,30.0,30.0,30.0,30.0,30.0,30.0,VIIRS observed,observed,0.0,False,30.0,,0.0
+Sicily,2024,1,2024-01-01,DJF,6.0,49.86,49.86,49.86,49.86,49.86,49.86,VIIRS observed,observed,1.0,False,49.86,,0.0
+Sicily,2024,2,2024-02-01,DJF,13.0,73.0,73.0,73.0,73.0,73.0,73.0,VIIRS observed,observed,0.0,False,73.0,,0.0
+Sicily,2024,3,2024-03-01,MAM,15.0,48.0,48.0,48.0,48.0,48.0,48.0,VIIRS observed,observed,0.0,False,48.0,,0.0
+Sicily,2024,4,2024-04-01,MAM,17.0,104.0,104.0,104.0,104.0,104.0,104.0,VIIRS observed,observed,0.0,False,104.0,,0.0
+Sicily,2024,5,2024-05-01,MAM,8.0,95.72,95.72,95.72,95.72,95.72,95.72,VIIRS observed,observed,1.0,False,95.72,,0.0
+Sicily,2024,6,2024-06-01,JJA,41.0,159.44,159.44,159.44,159.44,159.44,159.44,VIIRS observed,observed,2.0,False,159.44,,1.72
+Sicily,2024,7,2024-07-01,JJA,102.0,304.79,304.79,304.79,304.79,304.79,304.79,VIIRS observed,observed,11.0,False,304.79,,28.12
+Sicily,2024,8,2024-08-01,JJA,68.0,290.0,290.0,290.0,290.0,290.0,290.0,VIIRS observed,observed,0.0,False,290.0,,14.17
+Sicily,2024,9,2024-09-01,SON,25.0,195.21,195.21,195.21,195.21,195.21,195.21,VIIRS observed,observed,2.0,False,195.21,,0.0
+Sicily,2024,10,2024-10-01,SON,19.0,105.0,105.0,105.0,105.0,105.0,105.0,VIIRS observed,observed,0.0,False,105.0,,0.0
+Sicily,2024,11,2024-11-01,SON,1.0,27.81,27.81,27.81,27.81,27.81,27.81,VIIRS observed,observed,1.0,False,27.81,,0.0
+Sicily,2024,12,2024-12-01,DJF,2.0,12.0,12.0,12.0,12.0,12.0,12.0,VIIRS observed,observed,0.0,False,12.0,,0.0
+Sicily,2025,1,2025-01-01,DJF,3.0,16.0,16.0,16.0,16.0,16.0,16.0,VIIRS observed,observed,0.0,False,16.0,,0.0
+Sicily,2025,2,2025-02-01,DJF,3.0,23.0,23.0,23.0,23.0,23.0,23.0,VIIRS observed,observed,0.0,False,23.0,,0.0
+Sicily,2025,3,2025-03-01,MAM,3.0,12.0,12.0,12.0,12.0,12.0,12.0,VIIRS observed,observed,0.0,False,12.0,,0.0
+Sicily,2025,4,2025-04-01,MAM,4.0,31.0,31.0,31.0,31.0,31.0,31.0,VIIRS observed,observed,0.0,False,31.0,,0.0
+Sicily,2025,5,2025-05-01,MAM,17.0,84.0,84.0,84.0,84.0,84.0,84.0,VIIRS observed,observed,0.0,False,84.0,,5.15
+Sicily,2025,6,2025-06-01,JJA,110.0,362.0,362.0,362.0,362.0,362.0,362.0,VIIRS observed,observed,0.0,False,362.0,,23.18
+Sicily,2025,7,2025-07-01,JJA,213.0,548.49,548.49,548.49,548.49,548.49,548.49,VIIRS observed,observed,1.0,False,548.49,,133.52
+Sicily,2025,8,2025-08-01,JJA,196.0,566.0,566.0,566.0,566.0,566.0,566.0,VIIRS observed,observed,0.0,False,566.0,,140.18
+Sicily,2025,9,2025-09-01,SON,197.0,595.0,595.0,595.0,595.0,595.0,595.0,VIIRS observed,observed,0.0,False,595.0,,13.95
+Sicily,2025,10,2025-10-01,SON,96.0,276.0,276.0,276.0,276.0,276.0,276.0,VIIRS observed,observed,0.0,False,276.0,,29.41
+Sicily,2025,11,2025-11-01,SON,10.0,23.81,23.81,23.81,23.81,23.81,23.81,VIIRS observed,observed,1.0,False,23.81,,0.0
+Sicily,2025,12,2025-12-01,DJF,0.0,15.0,15.0,15.0,15.0,15.0,15.0,VIIRS observed,observed,0.0,False,15.0,,0.0
+Sicily,2026,1,2026-01-01,DJF,1.0,7.0,7.0,7.0,7.0,7.0,7.0,VIIRS observed,observed,0.0,False,7.0,,
+Sicily,2026,2,2026-02-01,DJF,1.0,11.0,11.0,11.0,11.0,11.0,11.0,VIIRS observed,observed,0.0,False,11.0,,
+Sicily,2026,3,2026-03-01,MAM,0.0,10.0,10.0,10.0,10.0,10.0,10.0,VIIRS observed,observed,0.0,False,10.0,,
+Sicily,2026,4,2026-04-01,MAM,10.0,55.44,55.44,55.44,55.44,55.44,55.44,VIIRS observed,observed,3.0,False,55.44,,
+Sicily,2026,5,2026-05-01,MAM,11.0,93.43,93.43,93.43,93.43,93.43,93.43,VIIRS observed,observed,16.0,False,93.43,,
+Sicily,2026,6,2026-06-01,JJA,88.0,292.58,292.58,292.58,292.58,292.58,292.58,VIIRS observed,observed,2.0,False,292.58,,
+Sicily,2026,7,2026-07-01,JJA,305.0,658.43,658.43,658.43,658.43,658.43,658.43,VIIRS observed,observed,6.0,False,658.43,,
+Sicily,2026,8,2026-08-01,JJA,140.0,558.35,558.35,558.35,558.35,558.35,558.35,VIIRS observed,observed,1.0,False,558.35,,
+Sicily,2026,9,2026-09-01,SON,178.0,581.0,581.0,581.0,581.0,581.0,581.0,VIIRS observed,observed,0.0,False,581.0,,
+Sicily,2026,10,2026-10-01,SON,44.0,399.0,399.0,399.0,399.0,399.0,399.0,VIIRS observed,observed,24.0,False,399.0,,
+Sicily,2026,11,2026-11-01,SON,0.0,34.32,34.32,34.32,34.32,34.32,34.32,VIIRS observed,observed,10.0,True,34.32,,
+South,2003,1,2003-01-01,DJF,0.0,,9.05,4.0,15.0,7.09,9.85,converted from MODIS,low,,False,4.88,0.5,0.0
+South,2003,2,2003-02-01,DJF,1.0,,13.22,7.0,21.0,11.66,14.92,converted from MODIS,low,,False,8.53,0.5,0.0
+South,2003,3,2003-03-01,MAM,34.0,,147.32,90.0,211.0,142.52,157.56,converted from MODIS,medium,,False,194.06,0.5,0.0
+South,2003,4,2003-04-01,MAM,7.0,,63.29,38.0,92.0,58.28,67.94,converted from MODIS,medium,,False,59.05,0.5,0.0
+South,2003,5,2003-05-01,MAM,9.0,,80.85,48.0,117.0,76.6,86.19,converted from MODIS,medium,,False,70.69,0.5,9.02
+South,2003,6,2003-06-01,JJA,98.0,,418.45,258.0,597.0,413.76,431.64,converted from MODIS,high,,False,426.99,0.5,66.11
+South,2003,7,2003-07-01,JJA,536.0,,1660.41,1031.0,2361.0,1561.62,1673.61,converted from MODIS,high,,False,1668.78,0.31,69.34
+South,2003,8,2003-08-01,JJA,356.0,,1198.43,744.0,1705.0,1179.19,1230.89,converted from MODIS,high,,False,1200.79,0.43,60.1
+South,2003,9,2003-09-01,SON,51.0,,218.85,134.0,313.0,202.73,224.42,converted from MODIS,medium,,False,181.92,0.5,0.0
+South,2003,10,2003-10-01,SON,14.0,,62.73,37.0,91.0,58.33,67.91,converted from MODIS,medium,,False,66.78,0.5,0.0
+South,2003,11,2003-11-01,SON,2.0,,17.4,9.0,27.0,15.88,18.98,converted from MODIS,medium,,False,18.25,0.5,0.0
+South,2003,12,2003-12-01,DJF,0.0,,8.77,4.0,14.0,6.81,9.34,converted from MODIS,low,,False,4.88,0.5,0.0
+South,2004,1,2004-01-01,DJF,1.0,,12.94,6.0,20.0,10.93,13.81,converted from MODIS,low,,False,8.53,0.5,0.0
+South,2004,2,2004-02-01,DJF,2.0,,15.87,8.0,24.0,14.27,17.59,converted from MODIS,low,,False,11.83,0.5,0.0
+South,2004,3,2004-03-01,MAM,13.0,,65.58,39.0,95.0,63.29,71.64,converted from MODIS,medium,,False,92.71,0.5,0.0
+South,2004,4,2004-04-01,MAM,1.0,,19.69,11.0,30.0,18.74,22.02,converted from MODIS,medium,,False,19.31,0.5,0.0
+South,2004,5,2004-05-01,MAM,7.0,,63.15,37.0,92.0,57.53,67.37,converted from MODIS,medium,,False,59.05,0.5,0.0
+South,2004,6,2004-06-01,JJA,18.0,,110.75,67.0,159.0,108.49,116.46,converted from MODIS,high,,False,112.85,0.5,113.56
+South,2004,7,2004-07-01,JJA,366.0,,1221.54,758.0,1737.0,1193.22,1251.49,converted from MODIS,high,,False,1227.83,0.43,218.52
+South,2004,8,2004-08-01,JJA,611.0,,1822.23,1132.0,2591.0,1750.58,1872.07,converted from MODIS,high,,False,1854.26,0.26,163.79
+South,2004,9,2004-09-01,SON,193.0,,579.88,359.0,826.0,565.5,609.19,converted from MODIS,medium,,False,525.8,0.5,9.88
+South,2004,10,2004-10-01,SON,36.0,,142.13,87.0,204.0,134.73,152.04,converted from MODIS,medium,,False,138.27,0.5,0.0
+South,2004,11,2004-11-01,SON,6.0,,29.66,17.0,44.0,27.53,32.04,converted from MODIS,medium,,False,36.12,0.5,0.0
+South,2004,12,2004-12-01,DJF,1.0,,12.22,6.0,19.0,9.06,12.22,converted from MODIS,low,,False,8.53,0.5,0.0
+South,2005,1,2005-01-01,DJF,2.0,,15.0,8.0,23.0,13.4,15.96,converted from MODIS,low,,False,11.83,0.5,0.0
+South,2005,2,2005-02-01,DJF,2.0,,15.09,8.0,23.0,12.83,16.41,converted from MODIS,low,,False,11.83,0.5,0.0
+South,2005,3,2005-03-01,MAM,23.0,,111.85,68.0,161.0,107.46,120.32,converted from MODIS,medium,,False,143.16,0.5,6.66
+South,2005,4,2005-04-01,MAM,19.0,,108.97,66.0,157.0,104.86,115.77,converted from MODIS,medium,,False,123.6,0.5,0.0
+South,2005,5,2005-05-01,MAM,7.0,,68.19,41.0,99.0,63.34,71.71,converted from MODIS,medium,,False,59.05,0.5,0.0
+South,2005,6,2005-06-01,JJA,49.0,,244.74,150.0,350.0,235.58,252.42,converted from MODIS,high,,False,246.19,0.5,46.15
+South,2005,7,2005-07-01,JJA,309.0,,1070.99,664.0,1524.0,1038.43,1085.3,converted from MODIS,high,,False,1071.63,0.46,145.32
+South,2005,8,2005-08-01,JJA,305.0,,1067.38,662.0,1518.0,1033.74,1077.72,converted from MODIS,high,,False,1060.47,0.47,133.3
+South,2005,9,2005-09-01,SON,38.0,,165.42,101.0,237.0,156.71,173.3,converted from MODIS,medium,,False,144.26,0.5,1.72
+South,2005,10,2005-10-01,SON,7.0,,38.53,22.0,57.0,35.47,40.7,converted from MODIS,medium,,False,40.23,0.5,0.0
+South,2005,11,2005-11-01,SON,0.0,,11.19,5.0,18.0,10.28,12.78,converted from MODIS,medium,,False,7.53,0.5,0.0
+South,2005,12,2005-12-01,DJF,0.0,,9.51,4.0,15.0,8.27,11.05,converted from MODIS,low,,False,4.88,0.5,0.0
+South,2006,1,2006-01-01,DJF,0.0,,7.68,3.0,13.0,6.92,9.4,converted from MODIS,low,,False,4.88,0.5,0.0
+South,2006,2,2006-02-01,DJF,10.0,,32.68,19.0,48.0,30.4,37.99,converted from MODIS,low,,False,33.73,0.5,0.0
+South,2006,3,2006-03-01,MAM,6.0,,41.65,24.0,61.0,40.18,45.86,converted from MODIS,medium,,False,53.02,0.5,0.0
+South,2006,4,2006-04-01,MAM,26.0,,133.32,81.0,191.0,129.56,142.01,converted from MODIS,medium,,False,157.42,0.5,0.0
+South,2006,5,2006-05-01,MAM,10.0,,84.48,51.0,122.0,81.03,89.96,converted from MODIS,medium,,False,76.33,0.5,2.36
+South,2006,6,2006-06-01,JJA,70.0,,305.82,188.0,437.0,299.7,316.63,converted from MODIS,high,,False,326.61,0.5,12.02
+South,2006,7,2006-07-01,JJA,174.0,,674.84,418.0,961.0,662.82,689.13,converted from MODIS,high,,False,675.87,0.5,26.84
+South,2006,8,2006-08-01,JJA,257.0,,935.39,580.0,1331.0,901.36,948.57,converted from MODIS,high,,False,924.19,0.5,34.13
+South,2006,9,2006-09-01,SON,108.0,,383.68,237.0,547.0,365.96,397.97,converted from MODIS,medium,,False,330.36,0.5,0.22
+South,2006,10,2006-10-01,SON,26.0,,120.95,73.0,174.0,112.92,125.88,converted from MODIS,medium,,False,107.25,0.5,0.0
+South,2006,11,2006-11-01,SON,14.0,,62.53,37.0,91.0,55.7,65.82,converted from MODIS,medium,,False,66.78,0.5,0.0
+South,2006,12,2006-12-01,DJF,2.0,,12.33,6.0,19.0,10.77,14.11,converted from MODIS,low,,False,11.83,0.5,0.0
+South,2007,1,2007-01-01,DJF,7.0,,24.5,14.0,37.0,22.28,27.48,converted from MODIS,low,,False,26.09,0.5,0.0
+South,2007,2,2007-02-01,DJF,5.0,,21.64,12.0,33.0,19.96,25.38,converted from MODIS,low,,False,20.69,0.5,0.0
+South,2007,3,2007-03-01,MAM,15.0,,78.21,47.0,113.0,74.1,83.84,converted from MODIS,medium,,False,103.25,0.5,0.0
+South,2007,4,2007-04-01,MAM,9.0,,73.0,44.0,106.0,68.58,80.08,converted from MODIS,medium,,False,70.69,0.5,0.0
+South,2007,5,2007-05-01,MAM,8.0,,67.93,40.0,99.0,62.76,72.28,converted from MODIS,medium,,False,64.93,0.5,0.22
+South,2007,6,2007-06-01,JJA,103.0,,399.18,246.0,569.0,386.73,414.17,converted from MODIS,high,,False,444.29,0.5,57.74
+South,2007,7,2007-07-01,JJA,820.0,,2273.0,1412.0,3231.0,2178.67,2366.77,converted from MODIS,high,,False,2349.78,0.12,267.04
+South,2007,8,2007-08-01,JJA,961.0,,2650.05,1647.0,3767.0,2532.01,2796.6,converted from MODIS,high,,False,2670.02,0.02,230.54
+South,2007,9,2007-09-01,SON,245.0,,737.46,457.0,1050.0,704.79,762.39,converted from MODIS,medium,,False,636.74,0.5,36.92
+South,2007,10,2007-10-01,SON,46.0,,168.3,103.0,241.0,162.61,178.42,converted from MODIS,medium,,False,167.68,0.5,1.72
+South,2007,11,2007-11-01,SON,4.0,,27.72,16.0,41.0,24.31,28.59,converted from MODIS,medium,,False,27.54,0.5,0.0
+South,2007,12,2007-12-01,DJF,0.0,,7.65,3.0,13.0,6.74,9.37,converted from MODIS,low,,False,4.88,0.5,0.0
+South,2008,1,2008-01-01,DJF,5.0,,20.68,11.0,31.0,18.41,22.88,converted from MODIS,low,,False,20.69,0.5,0.0
+South,2008,2,2008-02-01,DJF,26.0,,73.1,44.0,106.0,65.86,77.1,converted from MODIS,low,,False,69.56,0.5,0.0
+South,2008,3,2008-03-01,MAM,20.0,,90.54,54.0,131.0,85.94,98.18,converted from MODIS,medium,,False,128.55,0.5,0.0
+South,2008,4,2008-04-01,MAM,5.0,,54.0,32.0,79.0,49.4,58.19,converted from MODIS,medium,,False,46.83,0.5,0.86
+South,2008,5,2008-05-01,MAM,24.0,,146.22,89.0,210.0,141.19,151.97,converted from MODIS,medium,,False,147.95,0.5,3.22
+South,2008,6,2008-06-01,JJA,94.0,,395.76,244.0,564.0,389.99,410.12,converted from MODIS,high,,False,413.03,0.5,15.46
+South,2008,7,2008-07-01,JJA,487.0,,1526.72,948.0,2171.0,1476.57,1571.96,converted from MODIS,high,,False,1544.9,0.34,141.46
+South,2008,8,2008-08-01,JJA,844.0,,2385.96,1482.0,3392.0,2268.38,2468.9,converted from MODIS,high,,False,2404.99,0.1,443.48
+South,2008,9,2008-09-01,SON,300.0,,803.03,498.0,1143.0,772.18,849.22,converted from MODIS,medium,,False,749.21,0.47,46.37
+South,2008,10,2008-10-01,SON,71.0,,222.18,136.0,318.0,213.93,237.08,converted from MODIS,medium,,False,236.49,0.5,0.0
+South,2008,11,2008-11-01,SON,2.0,,19.89,11.0,30.0,18.23,21.66,converted from MODIS,medium,,False,18.25,0.5,0.0
+South,2008,12,2008-12-01,DJF,1.0,,11.06,5.0,17.0,8.97,12.12,converted from MODIS,low,,False,8.53,0.5,0.0
+South,2009,1,2009-01-01,DJF,0.0,,8.8,4.0,14.0,7.15,9.74,converted from MODIS,low,,False,4.88,0.5,0.0
+South,2009,2,2009-02-01,DJF,5.0,,24.24,13.0,36.0,21.46,25.41,converted from MODIS,low,,False,20.69,0.5,0.0
+South,2009,3,2009-03-01,MAM,20.0,,98.34,59.0,142.0,92.4,107.73,converted from MODIS,medium,,False,128.55,0.5,0.0
+South,2009,4,2009-04-01,MAM,4.0,,35.87,21.0,53.0,34.37,39.71,converted from MODIS,medium,,False,40.43,0.5,0.0
+South,2009,5,2009-05-01,MAM,12.0,,97.46,59.0,141.0,93.07,106.9,converted from MODIS,medium,,False,87.33,0.5,1.29
+South,2009,6,2009-06-01,JJA,66.0,,290.75,179.0,415.0,284.69,300.24,converted from MODIS,high,,False,311.7,0.5,7.94
+South,2009,7,2009-07-01,JJA,153.0,,609.42,377.0,868.0,592.25,616.34,converted from MODIS,high,,False,609.69,0.5,46.37
+South,2009,8,2009-08-01,JJA,262.0,,947.68,588.0,1348.0,929.39,973.21,converted from MODIS,high,,False,938.6,0.5,9.23
+South,2009,9,2009-09-01,SON,125.0,,423.55,262.0,604.0,403.97,452.48,converted from MODIS,medium,,False,371.3,0.5,7.3
+South,2009,10,2009-10-01,SON,11.0,,64.91,39.0,94.0,59.81,68.03,converted from MODIS,medium,,False,55.78,0.5,0.0
+South,2009,11,2009-11-01,SON,14.0,,56.06,33.0,82.0,49.2,59.74,converted from MODIS,medium,,False,66.78,0.5,0.0
+South,2009,12,2009-12-01,DJF,3.0,,15.51,8.0,24.0,12.63,16.64,converted from MODIS,low,,False,14.92,0.5,0.0
+South,2010,1,2010-01-01,DJF,1.0,,11.05,5.0,17.0,9.33,12.56,converted from MODIS,low,,False,8.53,0.5,0.0
+South,2010,2,2010-02-01,DJF,1.0,,12.5,6.0,20.0,9.97,13.71,converted from MODIS,low,,False,8.53,0.5,0.0
+South,2010,3,2010-03-01,MAM,15.0,,85.82,52.0,124.0,82.38,92.0,converted from MODIS,medium,,False,103.25,0.5,0.0
+South,2010,4,2010-04-01,MAM,15.0,,91.31,55.0,132.0,86.73,96.91,converted from MODIS,medium,,False,103.25,0.5,0.0
+South,2010,5,2010-05-01,MAM,8.0,,67.39,40.0,98.0,62.82,72.57,converted from MODIS,medium,,False,64.93,0.5,0.0
+South,2010,6,2010-06-01,JJA,37.0,,187.12,115.0,268.0,184.43,196.19,converted from MODIS,high,,False,197.33,0.5,26.4
+South,2010,7,2010-07-01,JJA,277.0,,988.08,613.0,1406.0,961.79,1004.56,converted from MODIS,high,,False,981.52,0.49,68.69
+South,2010,8,2010-08-01,JJA,467.0,,1512.47,939.0,2151.0,1431.56,1529.61,converted from MODIS,high,,False,1493.65,0.36,44.22
+South,2010,9,2010-09-01,SON,111.0,,378.01,233.0,539.0,352.83,386.96,converted from MODIS,medium,,False,337.67,0.5,5.15
+South,2010,10,2010-10-01,SON,21.0,,82.22,49.0,119.0,76.25,90.56,converted from MODIS,medium,,False,90.93,0.5,0.0
+South,2010,11,2010-11-01,SON,5.0,,26.21,15.0,39.0,22.15,26.97,converted from MODIS,medium,,False,31.9,0.5,0.0
+South,2010,12,2010-12-01,DJF,2.0,,14.21,7.0,22.0,13.12,16.27,converted from MODIS,low,,False,11.83,0.5,0.0
+South,2011,1,2011-01-01,DJF,4.0,,18.21,10.0,28.0,16.89,20.74,converted from MODIS,low,,False,17.86,0.5,0.0
+South,2011,2,2011-02-01,DJF,31.0,,80.84,48.0,117.0,73.41,89.19,converted from MODIS,low,,False,79.77,0.5,0.0
+South,2011,3,2011-03-01,MAM,19.0,,91.04,55.0,131.0,86.45,99.49,converted from MODIS,medium,,False,123.6,0.5,0.0
+South,2011,4,2011-04-01,MAM,46.0,,203.24,125.0,291.0,195.73,215.9,converted from MODIS,medium,,False,246.11,0.5,0.0
+South,2011,5,2011-05-01,MAM,8.0,,72.88,44.0,106.0,65.87,78.5,converted from MODIS,medium,,False,64.93,0.5,7.94
+South,2011,6,2011-06-01,JJA,102.0,,419.7,259.0,598.0,407.43,427.61,converted from MODIS,high,,False,440.85,0.5,28.12
+South,2011,7,2011-07-01,JJA,268.0,,959.85,595.0,1366.0,929.95,977.71,converted from MODIS,high,,False,955.83,0.49,16.32
+South,2011,8,2011-08-01,JJA,629.0,,1901.0,1181.0,2703.0,1803.25,1942.07,converted from MODIS,high,,False,1898.1,0.25,103.9
+South,2011,9,2011-09-01,SON,320.0,,901.92,559.0,1283.0,865.82,926.26,converted from MODIS,medium,,False,789.09,0.46,26.4
+South,2011,10,2011-10-01,SON,126.0,,358.17,221.0,511.0,348.72,381.33,converted from MODIS,medium,,False,373.67,0.5,8.8
+South,2011,11,2011-11-01,SON,33.0,,111.02,67.0,160.0,97.88,117.27,converted from MODIS,medium,,False,129.16,0.5,0.0
+South,2011,12,2011-12-01,DJF,5.0,,22.25,12.0,34.0,19.79,23.71,converted from MODIS,low,,False,20.69,0.5,0.0
+South,2012,1,2012-01-01,DJF,31.0,,86.68,52.0,125.0,76.25,90.99,converted from MODIS,low,,False,79.77,0.5,0.0
+South,2012,2,2012-02-01,DJF,6.0,33.0,33.0,33.0,33.0,33.0,33.0,VIIRS observed,observed,0.0,False,33.0,,0.0
+South,2012,3,2012-03-01,MAM,147.0,495.0,495.0,495.0,495.0,495.0,495.0,VIIRS observed,observed,0.0,False,495.0,,0.0
+South,2012,4,2012-04-01,MAM,29.0,128.0,128.0,128.0,128.0,128.0,128.0,VIIRS observed,observed,0.0,False,128.0,,0.0
+South,2012,5,2012-05-01,MAM,14.0,116.0,116.0,116.0,116.0,116.0,116.0,VIIRS observed,observed,0.0,False,116.0,,2.58
+South,2012,6,2012-06-01,JJA,149.0,649.0,649.0,649.0,649.0,649.0,649.0,VIIRS observed,observed,0.0,False,649.0,,11.81
+South,2012,7,2012-07-01,JJA,499.0,1435.0,1435.0,1435.0,1435.0,1435.0,1435.0,VIIRS observed,observed,0.0,False,1435.0,,191.26
+South,2012,8,2012-08-01,JJA,728.0,1836.0,1836.0,1836.0,1836.0,1836.0,1836.0,VIIRS observed,observed,0.0,False,1836.0,,77.92
+South,2012,9,2012-09-01,SON,149.0,501.0,501.0,501.0,501.0,501.0,501.0,VIIRS observed,observed,0.0,False,501.0,,9.66
+South,2012,10,2012-10-01,SON,90.0,247.0,247.0,247.0,247.0,247.0,247.0,VIIRS observed,observed,0.0,False,247.0,,1.5
+South,2012,11,2012-11-01,SON,6.0,21.0,21.0,21.0,21.0,21.0,21.0,VIIRS observed,observed,0.0,False,21.0,,0.0
+South,2012,12,2012-12-01,DJF,8.0,23.0,23.0,23.0,23.0,23.0,23.0,VIIRS observed,observed,0.0,False,23.0,,0.0
+South,2013,1,2013-01-01,DJF,14.0,26.0,26.0,26.0,26.0,26.0,26.0,VIIRS observed,observed,0.0,False,26.0,,0.0
+South,2013,2,2013-02-01,DJF,2.0,10.0,10.0,10.0,10.0,10.0,10.0,VIIRS observed,observed,0.0,False,10.0,,0.0
+South,2013,3,2013-03-01,MAM,7.0,33.0,33.0,33.0,33.0,33.0,33.0,VIIRS observed,observed,0.0,False,33.0,,0.0
+South,2013,4,2013-04-01,MAM,33.0,162.0,162.0,162.0,162.0,162.0,162.0,VIIRS observed,observed,0.0,False,162.0,,0.0
+South,2013,5,2013-05-01,MAM,20.0,109.0,109.0,109.0,109.0,109.0,109.0,VIIRS observed,observed,0.0,False,109.0,,15.24
+South,2013,6,2013-06-01,JJA,95.0,457.0,457.0,457.0,457.0,457.0,457.0,VIIRS observed,observed,0.0,False,457.0,,13.31
+South,2013,7,2013-07-01,JJA,258.0,860.0,860.0,860.0,860.0,860.0,860.0,VIIRS observed,observed,0.0,False,860.0,,38.21
+South,2013,8,2013-08-01,JJA,286.0,957.0,957.0,957.0,957.0,957.0,957.0,VIIRS observed,observed,0.0,False,957.0,,16.75
+South,2013,9,2013-09-01,SON,126.0,516.0,516.0,516.0,516.0,516.0,516.0,VIIRS observed,observed,0.0,False,516.0,,6.66
+South,2013,10,2013-10-01,SON,44.0,159.0,159.0,159.0,159.0,159.0,159.0,VIIRS observed,observed,0.0,False,159.0,,1.72
+South,2013,11,2013-11-01,SON,19.0,32.0,32.0,32.0,32.0,32.0,32.0,VIIRS observed,observed,0.0,False,32.0,,0.0
+South,2013,12,2013-12-01,DJF,8.0,18.0,18.0,18.0,18.0,18.0,18.0,VIIRS observed,observed,0.0,False,18.0,,0.0
+South,2014,1,2014-01-01,DJF,6.0,7.0,7.0,7.0,7.0,7.0,7.0,VIIRS observed,observed,0.0,False,7.0,,0.0
+South,2014,2,2014-02-01,DJF,7.0,25.0,25.0,25.0,25.0,25.0,25.0,VIIRS observed,observed,0.0,False,25.0,,0.0
+South,2014,3,2014-03-01,MAM,21.0,106.0,106.0,106.0,106.0,106.0,106.0,VIIRS observed,observed,0.0,False,106.0,,0.0
+South,2014,4,2014-04-01,MAM,5.0,35.0,35.0,35.0,35.0,35.0,35.0,VIIRS observed,observed,0.0,False,35.0,,0.0
+South,2014,5,2014-05-01,MAM,5.0,47.0,47.0,47.0,47.0,47.0,47.0,VIIRS observed,observed,0.0,False,47.0,,0.0
+South,2014,6,2014-06-01,JJA,45.0,191.0,191.0,191.0,191.0,191.0,191.0,VIIRS observed,observed,0.0,False,191.0,,4.08
+South,2014,7,2014-07-01,JJA,111.0,474.0,474.0,474.0,474.0,474.0,474.0,VIIRS observed,observed,0.0,False,474.0,,0.86
+South,2014,8,2014-08-01,JJA,303.0,1116.0,1116.0,1116.0,1116.0,1116.0,1116.0,VIIRS observed,observed,0.0,False,1116.0,,15.24
+South,2014,9,2014-09-01,SON,48.0,289.0,289.0,289.0,289.0,289.0,289.0,VIIRS observed,observed,0.0,False,289.0,,0.0
+South,2014,10,2014-10-01,SON,57.0,252.0,252.0,252.0,252.0,252.0,252.0,VIIRS observed,observed,0.0,False,252.0,,0.0
+South,2014,11,2014-11-01,SON,7.0,59.0,59.0,59.0,59.0,59.0,59.0,VIIRS observed,observed,0.0,False,59.0,,0.0
+South,2014,12,2014-12-01,DJF,13.0,27.0,27.0,27.0,27.0,27.0,27.0,VIIRS observed,observed,0.0,False,27.0,,0.0
+South,2015,1,2015-01-01,DJF,38.0,52.0,52.0,52.0,52.0,52.0,52.0,VIIRS observed,observed,0.0,False,52.0,,0.0
+South,2015,2,2015-02-01,DJF,16.0,36.0,36.0,36.0,36.0,36.0,36.0,VIIRS observed,observed,0.0,False,36.0,,0.0
+South,2015,3,2015-03-01,MAM,13.0,52.0,52.0,52.0,52.0,52.0,52.0,VIIRS observed,observed,0.0,False,52.0,,0.0
+South,2015,4,2015-04-01,MAM,45.0,176.0,176.0,176.0,176.0,176.0,176.0,VIIRS observed,observed,0.0,False,176.0,,0.0
+South,2015,5,2015-05-01,MAM,10.0,108.0,108.0,108.0,108.0,108.0,108.0,VIIRS observed,observed,0.0,False,108.0,,0.0
+South,2015,6,2015-06-01,JJA,61.0,311.0,311.0,311.0,311.0,311.0,311.0,VIIRS observed,observed,0.0,False,311.0,,3.22
+South,2015,7,2015-07-01,JJA,361.0,1308.0,1308.0,1308.0,1308.0,1308.0,1308.0,VIIRS observed,observed,0.0,False,1308.0,,12.45
+South,2015,8,2015-08-01,JJA,221.0,736.0,736.0,736.0,736.0,736.0,736.0,VIIRS observed,observed,0.0,False,736.0,,24.26
+South,2015,9,2015-09-01,SON,159.0,640.0,640.0,640.0,640.0,640.0,640.0,VIIRS observed,observed,0.0,False,640.0,,5.8
+South,2015,10,2015-10-01,SON,28.0,49.0,49.0,49.0,49.0,49.0,49.0,VIIRS observed,observed,0.0,False,49.0,,0.0
+South,2015,11,2015-11-01,SON,27.0,45.0,45.0,45.0,45.0,45.0,45.0,VIIRS observed,observed,0.0,False,45.0,,0.0
+South,2015,12,2015-12-01,DJF,8.0,49.0,49.0,49.0,49.0,49.0,49.0,VIIRS observed,observed,0.0,False,49.0,,0.0
+South,2016,1,2016-01-01,DJF,9.0,13.0,13.0,13.0,13.0,13.0,13.0,VIIRS observed,observed,0.0,False,13.0,,0.0
+South,2016,2,2016-02-01,DJF,8.0,61.0,61.0,61.0,61.0,61.0,61.0,VIIRS observed,observed,0.0,False,61.0,,0.0
+South,2016,3,2016-03-01,MAM,8.0,47.0,47.0,47.0,47.0,47.0,47.0,VIIRS observed,observed,0.0,False,47.0,,0.0
+South,2016,4,2016-04-01,MAM,11.0,112.0,112.0,112.0,112.0,112.0,112.0,VIIRS observed,observed,0.0,False,112.0,,0.0
+South,2016,5,2016-05-01,MAM,7.0,73.0,73.0,73.0,73.0,73.0,73.0,VIIRS observed,observed,0.0,False,73.0,,0.0
+South,2016,6,2016-06-01,JJA,45.0,261.0,261.0,261.0,261.0,261.0,261.0,VIIRS observed,observed,0.0,False,261.0,,18.25
+South,2016,7,2016-07-01,JJA,314.0,1146.0,1146.0,1146.0,1146.0,1146.0,1146.0,VIIRS observed,observed,0.0,False,1146.0,,26.4
+South,2016,8,2016-08-01,JJA,379.0,1273.0,1273.0,1273.0,1273.0,1273.0,1273.0,VIIRS observed,observed,0.0,False,1273.0,,27.7
+South,2016,9,2016-09-01,SON,51.0,278.0,278.0,278.0,278.0,278.0,278.0,VIIRS observed,observed,0.0,False,278.0,,0.64
+South,2016,10,2016-10-01,SON,44.0,109.0,109.0,109.0,109.0,109.0,109.0,VIIRS observed,observed,0.0,False,109.0,,0.22
+South,2016,11,2016-11-01,SON,13.0,37.0,37.0,37.0,37.0,37.0,37.0,VIIRS observed,observed,0.0,False,37.0,,0.0
+South,2016,12,2016-12-01,DJF,22.0,80.0,80.0,80.0,80.0,80.0,80.0,VIIRS observed,observed,0.0,False,80.0,,0.0
+South,2017,1,2017-01-01,DJF,11.0,32.0,32.0,32.0,32.0,32.0,32.0,VIIRS observed,observed,0.0,False,32.0,,0.0
+South,2017,2,2017-02-01,DJF,32.0,87.0,87.0,87.0,87.0,87.0,87.0,VIIRS observed,observed,0.0,False,87.0,,0.0
+South,2017,3,2017-03-01,MAM,67.0,305.0,305.0,305.0,305.0,305.0,305.0,VIIRS observed,observed,0.0,False,305.0,,0.0
+South,2017,4,2017-04-01,MAM,13.0,104.0,104.0,104.0,104.0,104.0,104.0,VIIRS observed,observed,0.0,False,104.0,,0.0
+South,2017,5,2017-05-01,MAM,22.0,167.0,167.0,167.0,167.0,167.0,167.0,VIIRS observed,observed,0.0,False,167.0,,18.46
+South,2017,6,2017-06-01,JJA,143.0,641.0,641.0,641.0,641.0,641.0,641.0,VIIRS observed,observed,0.0,False,641.0,,20.18
+South,2017,7,2017-07-01,JJA,642.0,1964.0,1964.0,1964.0,1964.0,1964.0,1964.0,VIIRS observed,observed,0.0,False,1964.0,,181.39
+South,2017,8,2017-08-01,JJA,995.0,2269.0,2269.0,2269.0,2269.0,2269.0,2269.0,VIIRS observed,observed,0.0,False,2269.0,,210.58
+South,2017,9,2017-09-01,SON,144.0,537.0,537.0,537.0,537.0,537.0,537.0,VIIRS observed,observed,0.0,False,537.0,,13.31
+South,2017,10,2017-10-01,SON,83.0,303.0,303.0,303.0,303.0,303.0,303.0,VIIRS observed,observed,0.0,False,303.0,,0.0
+South,2017,11,2017-11-01,SON,18.0,51.0,51.0,51.0,51.0,51.0,51.0,VIIRS observed,observed,0.0,False,51.0,,0.0
+South,2017,12,2017-12-01,DJF,8.0,37.0,37.0,37.0,37.0,37.0,37.0,VIIRS observed,observed,0.0,False,37.0,,0.0
+South,2018,1,2018-01-01,DJF,22.0,23.0,23.0,23.0,23.0,23.0,23.0,VIIRS observed,observed,0.0,False,23.0,,0.0
+South,2018,2,2018-02-01,DJF,3.0,13.0,13.0,13.0,13.0,13.0,13.0,VIIRS observed,observed,0.0,False,13.0,,0.0
+South,2018,3,2018-03-01,MAM,8.0,31.0,31.0,31.0,31.0,31.0,31.0,VIIRS observed,observed,0.0,False,31.0,,0.0
+South,2018,4,2018-04-01,MAM,20.0,109.0,109.0,109.0,109.0,109.0,109.0,VIIRS observed,observed,0.0,False,109.0,,0.0
+South,2018,5,2018-05-01,MAM,6.0,86.0,86.0,86.0,86.0,86.0,86.0,VIIRS observed,observed,0.0,False,86.0,,2.36
+South,2018,6,2018-06-01,JJA,32.0,163.0,163.0,163.0,163.0,163.0,163.0,VIIRS observed,observed,0.0,False,163.0,,0.64
+South,2018,7,2018-07-01,JJA,150.0,537.0,537.0,537.0,537.0,537.0,537.0,VIIRS observed,observed,0.0,False,537.0,,2.79
+South,2018,8,2018-08-01,JJA,66.0,341.0,341.0,341.0,341.0,341.0,341.0,VIIRS observed,observed,0.0,False,341.0,,0.86
+South,2018,9,2018-09-01,SON,119.0,464.0,464.0,464.0,464.0,464.0,464.0,VIIRS observed,observed,0.0,False,464.0,,2.15
+South,2018,10,2018-10-01,SON,26.0,83.0,83.0,83.0,83.0,83.0,83.0,VIIRS observed,observed,0.0,False,83.0,,0.0
+South,2018,11,2018-11-01,SON,13.0,24.0,24.0,24.0,24.0,24.0,24.0,VIIRS observed,observed,0.0,False,24.0,,0.0
+South,2018,12,2018-12-01,DJF,2.0,15.0,15.0,15.0,15.0,15.0,15.0,VIIRS observed,observed,0.0,False,15.0,,0.0
+South,2019,1,2019-01-01,DJF,17.0,14.0,14.0,14.0,14.0,14.0,14.0,VIIRS observed,observed,0.0,False,14.0,,0.0
+South,2019,2,2019-02-01,DJF,34.0,80.0,80.0,80.0,80.0,80.0,80.0,VIIRS observed,observed,0.0,False,80.0,,0.0
+South,2019,3,2019-03-01,MAM,49.0,228.0,228.0,228.0,228.0,228.0,228.0,VIIRS observed,observed,0.0,False,228.0,,0.0
+South,2019,4,2019-04-01,MAM,8.0,47.0,47.0,47.0,47.0,47.0,47.0,VIIRS observed,observed,0.0,False,47.0,,0.0
+South,2019,5,2019-05-01,MAM,2.0,35.0,35.0,35.0,35.0,35.0,35.0,VIIRS observed,observed,0.0,False,35.0,,0.0
+South,2019,6,2019-06-01,JJA,48.0,245.0,245.0,245.0,245.0,245.0,245.0,VIIRS observed,observed,0.0,False,245.0,,1.72
+South,2019,7,2019-07-01,JJA,147.0,636.0,636.0,636.0,636.0,636.0,636.0,VIIRS observed,observed,0.0,False,636.0,,22.97
+South,2019,8,2019-08-01,JJA,383.0,1312.0,1312.0,1312.0,1312.0,1312.0,1312.0,VIIRS observed,observed,0.0,False,1312.0,,12.67
+South,2019,9,2019-09-01,SON,146.0,569.0,569.0,569.0,569.0,569.0,569.0,VIIRS observed,observed,0.0,False,569.0,,10.09
+South,2019,10,2019-10-01,SON,90.0,312.0,312.0,312.0,312.0,312.0,312.0,VIIRS observed,observed,0.0,False,312.0,,0.86
+South,2019,11,2019-11-01,SON,6.0,26.0,26.0,26.0,26.0,26.0,26.0,VIIRS observed,observed,0.0,False,26.0,,0.0
+South,2019,12,2019-12-01,DJF,8.0,20.0,20.0,20.0,20.0,20.0,20.0,VIIRS observed,observed,0.0,False,20.0,,0.0
+South,2020,1,2020-01-01,DJF,22.0,88.0,88.0,88.0,88.0,88.0,88.0,VIIRS observed,observed,0.0,False,88.0,,0.0
+South,2020,2,2020-02-01,DJF,48.0,148.0,148.0,148.0,148.0,148.0,148.0,VIIRS observed,observed,0.0,False,148.0,,0.0
+South,2020,3,2020-03-01,MAM,46.0,159.0,159.0,159.0,159.0,159.0,159.0,VIIRS observed,observed,0.0,False,159.0,,0.0
+South,2020,4,2020-04-01,MAM,49.0,185.0,185.0,185.0,185.0,185.0,185.0,VIIRS observed,observed,0.0,False,185.0,,0.64
+South,2020,5,2020-05-01,MAM,17.0,119.0,119.0,119.0,119.0,119.0,119.0,VIIRS observed,observed,0.0,False,119.0,,5.15
+South,2020,6,2020-06-01,JJA,38.0,245.0,245.0,245.0,245.0,245.0,245.0,VIIRS observed,observed,0.0,False,245.0,,1.07
+South,2020,7,2020-07-01,JJA,148.0,701.0,701.0,701.0,701.0,701.0,701.0,VIIRS observed,observed,0.0,False,701.0,,8.59
+South,2020,8,2020-08-01,JJA,263.0,940.0,940.0,940.0,940.0,940.0,940.0,VIIRS observed,observed,0.0,False,940.0,,14.6
+South,2020,9,2020-09-01,SON,210.0,732.0,732.0,732.0,732.0,732.0,732.0,VIIRS observed,observed,0.0,False,732.0,,30.48
+South,2020,10,2020-10-01,SON,74.0,175.0,175.0,175.0,175.0,175.0,175.0,VIIRS observed,observed,0.0,False,175.0,,0.0
+South,2020,11,2020-11-01,SON,21.0,53.0,53.0,53.0,53.0,53.0,53.0,VIIRS observed,observed,0.0,False,53.0,,0.0
+South,2020,12,2020-12-01,DJF,5.0,9.0,9.0,9.0,9.0,9.0,9.0,VIIRS observed,observed,0.0,False,9.0,,0.0
+South,2021,1,2021-01-01,DJF,9.0,18.0,18.0,18.0,18.0,18.0,18.0,VIIRS observed,observed,0.0,False,18.0,,0.0
+South,2021,2,2021-02-01,DJF,41.0,75.0,75.0,75.0,75.0,75.0,75.0,VIIRS observed,observed,0.0,False,75.0,,0.0
+South,2021,3,2021-03-01,MAM,30.0,121.0,121.0,121.0,121.0,121.0,121.0,VIIRS observed,observed,0.0,False,121.0,,0.0
+South,2021,4,2021-04-01,MAM,8.0,75.0,75.0,75.0,75.0,75.0,75.0,VIIRS observed,observed,0.0,False,75.0,,0.0
+South,2021,5,2021-05-01,MAM,10.0,159.0,159.0,159.0,159.0,159.0,159.0,VIIRS observed,observed,0.0,False,159.0,,4.08
+South,2021,6,2021-06-01,JJA,100.0,452.0,452.0,452.0,452.0,452.0,452.0,VIIRS observed,observed,0.0,False,452.0,,9.66
+South,2021,7,2021-07-01,JJA,402.0,1333.0,1333.0,1333.0,1333.0,1333.0,1333.0,VIIRS observed,observed,0.0,False,1333.0,,125.36
+South,2021,8,2021-08-01,JJA,726.0,1722.87,1722.87,1722.87,1722.87,1722.87,1722.87,VIIRS observed,observed,1.0,False,1722.87,,275.84
+South,2021,9,2021-09-01,SON,140.0,616.0,616.0,616.0,616.0,616.0,616.0,VIIRS observed,observed,0.0,False,616.0,,15.03
+South,2021,10,2021-10-01,SON,41.0,172.0,172.0,172.0,172.0,172.0,172.0,VIIRS observed,observed,0.0,False,172.0,,0.0
+South,2021,11,2021-11-01,SON,7.0,12.0,12.0,12.0,12.0,12.0,12.0,VIIRS observed,observed,0.0,False,12.0,,0.0
+South,2021,12,2021-12-01,DJF,2.0,21.0,21.0,21.0,21.0,21.0,21.0,VIIRS observed,observed,0.0,False,21.0,,0.0
+South,2022,1,2022-01-01,DJF,17.0,38.0,38.0,38.0,38.0,38.0,38.0,VIIRS observed,observed,0.0,False,38.0,,0.0
+South,2022,2,2022-02-01,DJF,35.0,54.0,54.0,54.0,54.0,54.0,54.0,VIIRS observed,observed,0.0,False,54.0,,0.0
+South,2022,3,2022-03-01,MAM,36.0,167.0,167.0,167.0,167.0,167.0,167.0,VIIRS observed,observed,0.0,False,167.0,,0.0
+South,2022,4,2022-04-01,MAM,12.0,108.0,108.0,108.0,108.0,108.0,108.0,VIIRS observed,observed,0.0,False,108.0,,0.0
+South,2022,5,2022-05-01,MAM,20.0,175.0,175.0,175.0,175.0,175.0,175.0,VIIRS observed,observed,0.0,False,175.0,,3.22
+South,2022,6,2022-06-01,JJA,148.0,556.0,556.0,556.0,556.0,556.0,556.0,VIIRS observed,observed,0.0,False,556.0,,25.54
+South,2022,7,2022-07-01,JJA,340.0,1127.79,1127.79,1127.79,1127.79,1127.79,1127.79,VIIRS observed,observed,5.0,False,1127.79,,13.31
+South,2022,8,2022-08-01,JJA,181.0,637.24,637.24,637.24,637.24,637.24,637.24,VIIRS observed,observed,10.0,False,637.24,,21.9
+South,2022,9,2022-09-01,SON,85.0,328.0,328.0,328.0,328.0,328.0,328.0,VIIRS observed,observed,0.0,False,328.0,,0.86
+South,2022,10,2022-10-01,SON,60.0,222.0,222.0,222.0,222.0,222.0,222.0,VIIRS observed,observed,0.0,False,222.0,,1.08
+South,2022,11,2022-11-01,SON,12.0,53.0,53.0,53.0,53.0,53.0,53.0,VIIRS observed,observed,0.0,False,53.0,,0.0
+South,2022,12,2022-12-01,DJF,7.0,38.0,38.0,38.0,38.0,38.0,38.0,VIIRS observed,observed,0.0,False,38.0,,0.0
+South,2023,1,2023-01-01,DJF,8.0,31.0,31.0,31.0,31.0,31.0,31.0,VIIRS observed,observed,0.0,False,31.0,,0.0
+South,2023,2,2023-02-01,DJF,11.0,70.0,70.0,70.0,70.0,70.0,70.0,VIIRS observed,observed,0.0,False,70.0,,0.0
+South,2023,3,2023-03-01,MAM,16.0,89.0,89.0,89.0,89.0,89.0,89.0,VIIRS observed,observed,0.0,False,89.0,,0.0
+South,2023,4,2023-04-01,MAM,2.0,57.0,57.0,57.0,57.0,57.0,57.0,VIIRS observed,observed,0.0,False,57.0,,0.0
+South,2023,5,2023-05-01,MAM,3.0,35.0,35.0,35.0,35.0,35.0,35.0,VIIRS observed,observed,0.0,False,35.0,,0.0
+South,2023,6,2023-06-01,JJA,19.0,128.0,128.0,128.0,128.0,128.0,128.0,VIIRS observed,observed,0.0,False,128.0,,18.46
+South,2023,7,2023-07-01,JJA,256.0,811.0,811.0,811.0,811.0,811.0,811.0,VIIRS observed,observed,0.0,False,811.0,,69.55
+South,2023,8,2023-08-01,JJA,294.0,1037.0,1037.0,1037.0,1037.0,1037.0,1037.0,VIIRS observed,observed,0.0,False,1037.0,,13.1
+South,2023,9,2023-09-01,SON,255.0,907.0,907.0,907.0,907.0,907.0,907.0,VIIRS observed,observed,0.0,False,907.0,,59.68
+South,2023,10,2023-10-01,SON,237.0,700.0,700.0,700.0,700.0,700.0,700.0,VIIRS observed,observed,0.0,False,700.0,,4.72
+South,2023,11,2023-11-01,SON,26.0,97.72,97.72,97.72,97.72,97.72,97.72,VIIRS observed,observed,1.0,False,97.72,,0.0
+South,2023,12,2023-12-01,DJF,18.0,45.0,45.0,45.0,45.0,45.0,45.0,VIIRS observed,observed,0.0,False,45.0,,0.0
+South,2024,1,2024-01-01,DJF,17.0,58.25,58.25,58.25,58.25,58.25,58.25,VIIRS observed,observed,1.0,False,58.25,,0.0
+South,2024,2,2024-02-01,DJF,24.0,87.0,87.0,87.0,87.0,87.0,87.0,VIIRS observed,observed,0.0,False,87.0,,0.0
+South,2024,3,2024-03-01,MAM,15.0,56.0,56.0,56.0,56.0,56.0,56.0,VIIRS observed,observed,0.0,False,56.0,,0.0
+South,2024,4,2024-04-01,MAM,29.0,147.0,147.0,147.0,147.0,147.0,147.0,VIIRS observed,observed,0.0,False,147.0,,0.0
+South,2024,5,2024-05-01,MAM,12.0,94.81,94.81,94.81,94.81,94.81,94.81,VIIRS observed,observed,1.0,False,94.81,,3.22
+South,2024,6,2024-06-01,JJA,111.0,500.67,500.67,500.67,500.67,500.67,500.67,VIIRS observed,observed,2.0,False,500.67,,11.38
+South,2024,7,2024-07-01,JJA,198.0,751.58,751.58,751.58,751.58,751.58,751.58,VIIRS observed,observed,11.0,False,751.58,,3.01
+South,2024,8,2024-08-01,JJA,247.0,839.0,839.0,839.0,839.0,839.0,839.0,VIIRS observed,observed,0.0,False,839.0,,20.4
+South,2024,9,2024-09-01,SON,65.0,258.41,258.41,258.41,258.41,258.41,258.41,VIIRS observed,observed,2.0,False,258.41,,0.22
+South,2024,10,2024-10-01,SON,29.0,163.0,163.0,163.0,163.0,163.0,163.0,VIIRS observed,observed,0.0,False,163.0,,0.0
+South,2024,11,2024-11-01,SON,26.0,51.77,51.77,51.77,51.77,51.77,51.77,VIIRS observed,observed,1.0,False,51.77,,0.0
+South,2024,12,2024-12-01,DJF,6.0,19.0,19.0,19.0,19.0,19.0,19.0,VIIRS observed,observed,0.0,False,19.0,,0.0
+South,2025,1,2025-01-01,DJF,2.0,21.0,21.0,21.0,21.0,21.0,21.0,VIIRS observed,observed,0.0,False,21.0,,0.0
+South,2025,2,2025-02-01,DJF,14.0,16.0,16.0,16.0,16.0,16.0,16.0,VIIRS observed,observed,0.0,False,16.0,,0.0
+South,2025,3,2025-03-01,MAM,17.0,112.0,112.0,112.0,112.0,112.0,112.0,VIIRS observed,observed,0.0,False,112.0,,0.0
+South,2025,4,2025-04-01,MAM,11.0,68.0,68.0,68.0,68.0,68.0,68.0,VIIRS observed,observed,0.0,False,68.0,,0.0
+South,2025,5,2025-05-01,MAM,12.0,121.0,121.0,121.0,121.0,121.0,121.0,VIIRS observed,observed,0.0,False,121.0,,6.87
+South,2025,6,2025-06-01,JJA,176.0,715.0,715.0,715.0,715.0,715.0,715.0,VIIRS observed,observed,0.0,False,715.0,,3.22
+South,2025,7,2025-07-01,JJA,328.0,1087.74,1087.74,1087.74,1087.74,1087.74,1087.74,VIIRS observed,observed,1.0,False,1087.74,,64.83
+South,2025,8,2025-08-01,JJA,232.0,839.0,839.0,839.0,839.0,839.0,839.0,VIIRS observed,observed,0.0,False,839.0,,39.71
+South,2025,9,2025-09-01,SON,163.0,678.0,678.0,678.0,678.0,678.0,678.0,VIIRS observed,observed,0.0,False,678.0,,3.43
+South,2025,10,2025-10-01,SON,69.0,264.0,264.0,264.0,264.0,264.0,264.0,VIIRS observed,observed,0.0,False,264.0,,1.07
+South,2025,11,2025-11-01,SON,12.0,35.77,35.77,35.77,35.77,35.77,35.77,VIIRS observed,observed,1.0,False,35.77,,0.0
+South,2025,12,2025-12-01,DJF,3.0,31.0,31.0,31.0,31.0,31.0,31.0,VIIRS observed,observed,0.0,False,31.0,,0.0
+South,2026,1,2026-01-01,DJF,0.0,23.0,23.0,23.0,23.0,23.0,23.0,VIIRS observed,observed,0.0,False,23.0,,
+South,2026,2,2026-02-01,DJF,3.0,19.0,19.0,19.0,19.0,19.0,19.0,VIIRS observed,observed,0.0,False,19.0,,
+South,2026,3,2026-03-01,MAM,7.0,28.0,28.0,28.0,28.0,28.0,28.0,VIIRS observed,observed,0.0,False,28.0,,
+South,2026,4,2026-04-01,MAM,15.0,136.83,136.83,136.83,136.83,136.83,136.83,VIIRS observed,observed,3.0,False,136.83,,
+South,2026,5,2026-05-01,MAM,64.0,296.49,296.49,296.49,296.49,296.49,296.49,VIIRS observed,observed,20.0,False,296.49,,
+South,2026,6,2026-06-01,JJA,129.0,711.9,711.9,711.9,711.9,711.9,711.9,VIIRS observed,observed,2.0,False,711.9,,
+South,2026,7,2026-07-01,JJA,272.0,947.62,947.62,947.62,947.62,947.62,947.62,VIIRS observed,observed,6.0,False,947.62,,
+South,2026,8,2026-08-01,JJA,268.0,973.88,973.88,973.88,973.88,973.88,973.88,VIIRS observed,observed,1.0,False,973.88,,
+South,2026,9,2026-09-01,SON,259.0,782.0,782.0,782.0,782.0,782.0,782.0,VIIRS observed,observed,0.0,False,782.0,,
+South,2026,10,2026-10-01,SON,71.0,507.54,507.54,507.54,507.54,507.54,507.54,VIIRS observed,observed,25.0,False,507.54,,
+South,2026,11,2026-11-01,SON,0.0,24.79,24.79,24.79,24.79,24.79,24.79,VIIRS observed,observed,11.0,True,24.79,,

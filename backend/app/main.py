@@ -18,6 +18,7 @@ from .data import GRID_DEG, MODIS, VIIRS, FireStore
 from .geo import Area
 from .analytics import comparison, side_analytics
 from .wind import MAX_DAYS as MAX_WIND_DAYS, WindError, wind_grid
+from . import harmonised
 
 logging.basicConfig(level=logging.INFO)
 
@@ -28,6 +29,7 @@ store: FireStore | None = None
 async def lifespan(_: FastAPI):
     global store
     store = FireStore.load()
+    harmonised.set_snpp_days(store.detections)
     yield
 
 
@@ -218,6 +220,14 @@ class Side(BaseModel):
 class AnalyticsQuery(BaseModel):
     a: Side
     b: Side | None = None
+    # "harmonized": MODIS + VIIRS on the shared 5 km grid (2001-2026).
+    # "viirs": VIIRS detections only, from the sensor's start in 2012.
+    dataset: Literal["harmonized", "viirs"] = "harmonized"
+
+
+def _viirs_start() -> date:
+    det = store.detections
+    return det.loc[det["sensor"] == VIIRS, "date"].min().date()
 
 
 @app.post("/api/analytics")
@@ -225,14 +235,47 @@ def analytics(q: AnalyticsQuery, _: str = Depends(current_role)):
     """Dashboard modules for one side, or two sides plus a fair comparison."""
     cd = store.cell_days
     data_start, data_end = cd["date"].min().date(), cd["date"].max().date()
+    viirs_only = q.dataset == "viirs"
+    trimmed = []
+    if viirs_only:
+        data_start = _viirs_start()
+        for name, side in (("A", q.a), ("B", q.b)):
+            if side and side.start:
+                if side.end < data_start:
+                    raise HTTPException(400, f"VIIRS data starts on {data_start.isoformat()}; side {name}'s dates are earlier. Pick later dates or use harmonized data.")
+                if side.start < data_start:
+                    side.start = data_start
+                    trimmed.append(name)
 
     def one(side: Side):
         inside = side.area.contains if side.area else (lambda lon, lat: np.ones(len(lon), dtype=bool))
         all_det = store.detections_in(inside, data_start.isoformat(), data_end.isoformat())
-        return side_analytics(all_det, side.area, side.start, side.end, data_start, data_end)
+        harm = harm_summary = None
+        if viirs_only:
+            all_det = all_det[all_det["sensor"] == VIIRS]
+        else:
+            # Model v3: VIIRS from Feb 2012, MODIS converted to the VIIRS scale before.
+            harm = harmonised.monthly(all_det, side.area is None, pd.Timestamp(data_end))
+            harm_summary = harmonised.summary(all_det, harm, side.area is None)
+            all_det = harmonised.join_rule(all_det)
+        out = side_analytics(all_det, side.area, side.start, side.end, data_start, data_end, harm, harm_summary)
+        if viirs_only:
+            out["sensors"]["sensor_era"] = "VIIRS only"
+        return out
 
     a = one(q.a)
-    out = {"data_start": data_start.isoformat(), "data_end": data_end.isoformat(), "a": a}
+    out = {
+        "data_start": data_start.isoformat(),
+        "data_end": data_end.isoformat(),
+        "dataset": {
+            "id": q.dataset,
+            "label": "VIIRS only (2012 onwards)" if viirs_only else "Harmonised MODIS + VIIRS (model v3.1)",
+            "start": data_start.isoformat(),
+            "end": data_end.isoformat(),
+            "trimmed": trimmed,
+        },
+        "a": a,
+    }
     if q.b:
         b = one(q.b)
         out["b"] = b
