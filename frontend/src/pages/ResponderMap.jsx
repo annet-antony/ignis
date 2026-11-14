@@ -75,6 +75,12 @@ function Legend({ layersOn, sim, hasRisk }) {
               ))}
             </div>
           )}
+          {layersOn.live && (
+            <div className="lg-row">
+              <span className="lg-title">Planned farm burns</span>
+              <span className="lg-inline"><i className="lg-dot" style={{ background: 'rgb(132,204,22)' }} />Booked <i className="lg-dot" style={{ background: 'rgb(250,204,21)' }} />Burning <i className="lg-dot" style={{ background: 'rgb(220,38,38)' }} />Escape?</span>
+            </div>
+          )}
           {layersOn.risk && hasRisk && (
             <div className="lg-row">
               <span className="lg-title">Risk level (selected day)</span>
@@ -439,12 +445,23 @@ export default function ResponderMap() {
                 : liveError || 'Checking NASA FIRMS…'}
             </div>
             {live?.unavailable?.length > 0 && <p className="hint warn">Unavailable now: {live.unavailable.join(', ')}</p>}
+            {live?.planned_burns?.length > 0 && (
+              <p className="hint">
+                {live.planned_burns.length} planned agricultural burn{live.planned_burns.length > 1 ? 's' : ''} booked by farmers
+                {live.planned_burns.some((b) => b.status === 'escape') && <b className="warn-text"> · {live.planned_burns.filter((b) => b.status === 'escape').length} possible escape</b>}
+              </p>
+            )}
             {live?.incidents?.length ? (
               <ul className="incident-list">
                 {live.incidents.slice(0, 8).map((i) => (
                   <li key={i.id}>
                     <button className={incident?.id === i.id ? 'on' : ''} onClick={() => pickIncident(i)}>
                       <strong>#{i.id} · {i.detections} detection{i.detections > 1 ? 's' : ''}</strong>
+                      {i.planned_burn && (
+                        <span className={`burn-tag ${i.planned_burn.status === 'escape' ? 'escape' : ''}`}>
+                          {i.planned_burn.status === 'escape' ? 'Planned burn: possible escape' : 'Authorised agricultural burn'}
+                        </span>
+                      )}
                       <small>{i.near ? `${i.near} · ` : ''}{i.age_h} h ago · {i.max_frp} MW</small>
                     </button>
                   </li>

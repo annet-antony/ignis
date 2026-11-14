@@ -70,6 +70,18 @@ fire responders and farmers.
 - **Backend:** `risk.py`, `live.py`; `/api/risk`, `/api/risk/simulate`, `/api/land`, `/api/live/fires`,
   `/api/live/spread`.
 
+## Part 7 of 10: farmer view
+
+- **Field setup:** draw or pin the field, choose the crop.
+- **Safe-burn window:** every hour of the next two weeks rated from wind, gusts, humidity,
+  temperature, mixing height, rain, the AI fire risk and regional burn bans.
+- **Smoke plume, escape model and field safety** (what lies downwind and around the field).
+- **Neighbour alerts and valley slots** so burns in one valley don't stack up.
+- **Burn registry linked to responders:** booked burns appear on the responder map, and a satellite
+  detection at a booked field is tagged as an authorised burn or a possible escape.
+- **Live close-up farm map:** satellite or 3D terrain, live wind, NASA image of today.
+- **Backend:** `farm.py`, `burns.py`; `/api/farm/*`, `/api/burns`.
+
 ## Run it
 
 ```

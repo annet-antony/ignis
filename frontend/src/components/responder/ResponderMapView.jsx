@@ -174,6 +174,35 @@ export default function ResponderMapView({
         }),
       )
     }
+    if (layersOn.live && live?.planned_burns?.length) {
+      out.push(
+        new ScatterplotLayer({
+          id: 'planned-burns',
+          data: live.planned_burns,
+          getPosition: (d) => [d.field.lon, d.field.lat],
+          getRadius: 350,
+          radiusMinPixels: 7,
+          getFillColor: (d) => (d.status === 'escape' ? [220, 38, 38, 240] : d.status === 'burning' ? [250, 204, 21, 240] : [132, 204, 22, 230]),
+          getLineColor: [255, 255, 255, 255],
+          stroked: true,
+          lineWidthMinPixels: 2,
+          pickable: true,
+        }),
+        new TextLayer({
+          id: 'planned-burn-labels',
+          data: live.planned_burns,
+          getPosition: (d) => [d.field.lon, d.field.lat],
+          getText: (d) => (d.status === 'escape' ? 'ESCAPE?' : 'Planned burn'),
+          getSize: 11,
+          getColor: [255, 255, 255, 255],
+          getPixelOffset: [0, -16],
+          outlineWidth: 3,
+          outlineColor: [20, 40, 20, 255],
+          fontSettings: { sdf: true },
+          characterSet: 'auto',
+        }),
+      )
+    }
     if (sim?.ignitions?.length) {
       out.push(
         new ScatterplotLayer({
@@ -234,6 +263,8 @@ export default function ResponderMapView({
         return { text: `${object.name} · ${object.people.toLocaleString()} people\n${object.action}${object.arrival_h != null ? `\nFire could arrive in ~${fmtH(object.arrival_h)}` : `\n${object.distance_km} km from the fire`}` }
       case 'roads':
         return { text: `${object.ref ? `${object.ref} · ` : ''}${object.name}\n${object.cut_h != null ? `May be cut after ~${fmtH(object.cut_h)}` : 'Not reached in the modelled time'}` }
+      case 'planned-burns':
+        return { text: `Planned agricultural burn · ${object.name}\n${object.date} ${String(object.start).padStart(2, '0')}:00 for ${object.hours} h · ${object.crop}\n${object.status_note}` }
       case 'resources':
         return { text: `${object.label}\n${object.why}${object.on_road ? '\nOn a road the fire does not reach first' : ''}` }
       default:

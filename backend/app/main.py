@@ -19,7 +19,7 @@ from .data import GRID_DEG, MODIS, VIIRS, FireStore
 from .geo import Area
 from .analytics import comparison, side_analytics
 from .wind import MAX_DAYS as MAX_WIND_DAYS, WindError, wind_grid
-from . import firetype, harmonised, landcover, live, risk
+from . import burns, farm, firetype, harmonised, landcover, live, risk
 
 logging.basicConfig(level=logging.INFO)
 
@@ -365,6 +365,12 @@ def live_fires(q: LiveQuery, _: str = Depends(current_role)):
     """NASA FIRMS near-real-time detections (last 48 h) in the area, grouped into incidents."""
     in_italy = lambda lon, lat: (math.floor(lat / 0.1), math.floor(lon / 0.1)) in land_cells  # noqa: E731
     out = live.live_fires(q.area, in_italy)
+    # Planned agricultural burns: shown on the responder map, and live fires at a
+    # booked field in its slot are labelled as authorised (or as escapes).
+    planned = burns.with_status(burns._load(), live._firms_all()["rows"])
+    for inc in out["incidents"]:
+        inc["planned_burn"] = burns.match_incident(inc["points"], inc["latest"], inc["first"], planned)
+    out["planned_burns"] = [burns.public(b) for b in planned]
     return out
 
 
@@ -396,3 +402,137 @@ def live_spread(q: SpreadQuery, _: str = Depends(current_role)):
     out["now_h"] = round((now - start).total_seconds() / 3600, 2)
     out["stale"] = stale
     return out
+
+
+
+# --- Farmers: safe burn window, smoke, escape, burn registry ----------------------
+
+
+class FarmField(BaseModel):
+    lon: float = Field(ge=-180, le=180)
+    lat: float = Field(ge=-90, le=90)
+    polygon: list[tuple[float, float]] | None = Field(None, min_length=3, max_length=200)
+    name: str | None = Field(None, max_length=80)
+
+
+class FarmQuery(BaseModel):
+    field: FarmField
+    farm_id: str | None = Field(None, max_length=64)
+
+
+def _my_burns(farm_id: str | None):
+    if not farm_id:
+        return []
+    mine = [b for b in burns._load() if b.get("farm_id") == farm_id]
+    return [burns.public(b) for b in burns.with_status(mine, live._firms_all()["rows"])]
+
+
+@app.post("/api/farm/plan")
+def farm_plan(q: FarmQuery, _: str = Depends(current_role)):
+    """Safe-burn window (14 days, hourly), legal layer, alerts and the area's burning calendar."""
+    field = q.field.model_dump()
+    try:
+        window = farm.burn_window(field, store, q.farm_id)
+    except live.LiveError as exc:
+        raise HTTPException(502, str(exc)) from exc
+    mine = _my_burns(q.farm_id)
+    return {
+        **window,
+        "alerts": farm.alerts(field, store, window, q.farm_id, mine),
+        "calendar": farm.burn_calendar(field, store),
+        "my_burns": mine,
+    }
+
+
+@app.post("/api/farm/now")
+def farm_now(q: FarmQuery, _: str = Depends(current_role)):
+    """Weather at the field right now, for the live card on the farm map."""
+    try:
+        return farm.weather_now(q.field.lon, q.field.lat)
+    except live.LiveError as exc:
+        raise HTTPException(502, str(exc)) from exc
+
+
+@app.post("/api/farm/safety")
+def farm_safety(q: FarmQuery, _: str = Depends(current_role)):
+    """Woodland and buildings around the field (ESA WorldCover, 10 m), with firebreak advice."""
+    try:
+        return farm.field_safety(q.field.model_dump())
+    except Exception as exc:
+        raise HTTPException(502, "Land cover is unavailable right now") from exc
+
+
+class SmokeQuery(FarmQuery):
+    date: date
+
+
+@app.post("/api/farm/smoke")
+def farm_smoke(q: SmokeQuery, _: str = Depends(current_role)):
+    """Smoke drift cone for every hour of a day, with the people and places it reaches."""
+    try:
+        return farm.smoke_day(q.field.model_dump(), q.date.isoformat())
+    except live.LiveError as exc:
+        raise HTTPException(502, str(exc)) from exc
+
+
+class EscapeQuery(SmokeQuery):
+    hour: int = Field(ge=0, le=23)
+    hours: int = Field(2, ge=1, le=4)
+
+
+@app.post("/api/farm/escape")
+def farm_escape(q: EscapeQuery, _: str = Depends(current_role)):
+    """If the burn got away at this hour: where it could reach, from the spread model."""
+    f = q.field
+    ign = [tuple(p) for p in f.polygon] if f.polygon else [(f.lon, f.lat)]
+    start = datetime.fromisoformat(f"{q.date.isoformat()}T{q.hour:02d}:00").replace(tzinfo=burns.ROME).astimezone(timezone.utc)
+    try:
+        out = live.simulate_spread(ign, start, q.hours)
+        # The "industrial heat source" note is for satellite incidents, not a planned burn.
+        out["brief"]["spread"] = out["brief"]["spread"].split(" Note:")[0]
+        return out
+    except live.LiveError as exc:
+        raise HTTPException(502, str(exc)) from exc
+
+
+class BurnBooking(FarmQuery):
+    date: date
+    start: int = Field(ge=0, le=23)
+    hours: int = Field(ge=1, le=6)
+    crop: str = Field(max_length=40)
+    volume_m3: float = Field(ge=0, le=500)
+    area_ha: float | None = Field(None, ge=0, le=10000)
+
+
+@app.get("/api/burns")
+def list_burns(farm_id: str | None = None, _: str = Depends(current_role)):
+    """Recent and upcoming planned burns with their live status (for the responder map)."""
+    items = burns.with_status(burns._load(), live._firms_all()["rows"])
+    return {"burns": [{**burns.public(b), "mine": bool(farm_id) and b.get("farm_id") == farm_id} for b in items]}
+
+
+@app.post("/api/burns")
+def book_burn(q: BurnBooking, _: str = Depends(current_role)):
+    if not q.farm_id:
+        raise HTTPException(400, "farm_id is required")
+    field = q.field.model_dump()
+    region = farm.region_of(q.field.lon, q.field.lat)
+    legal = farm.legal_for(region, q.date, None)
+    if legal["banned"]:
+        raise HTTPException(400, legal["warning"])
+    if q.date < datetime.now(burns.ROME).date():
+        raise HTTPException(400, "Pick a date from today on.")
+    if q.area_ha and q.volume_m3 > farm.MAX_M3_PER_HA * q.area_ha:
+        raise HTTPException(400, f"At most {farm.MAX_M3_PER_HA} m³ per hectare per day may be burnt ({farm.MAX_M3_PER_HA * q.area_ha:.1f} m³ for this field).")
+    try:
+        b = burns.book(q.farm_id, field, q.date, q.start, q.hours, q.crop, q.volume_m3, q.area_ha)
+    except ValueError as exc:
+        raise HTTPException(409, str(exc)) from exc
+    return burns.public(b)
+
+
+@app.delete("/api/burns/{burn_id}")
+def cancel_burn(burn_id: str, farm_id: str, _: str = Depends(current_role)):
+    if not burns.cancel(burn_id, farm_id):
+        raise HTTPException(404, "Booking not found")
+    return {"ok": True}

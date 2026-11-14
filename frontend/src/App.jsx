@@ -2,11 +2,11 @@ import { lazy, Suspense } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { ROLE_PATHS, useAuth } from './auth.jsx'
 import Login from './pages/Login.jsx'
-import ComingSoon from './pages/ComingSoon.jsx'
 
 // The 3D map pulls in deck.gl + MapLibre (~1.5 MB), so load it only when needed.
 const ScientistMap = lazy(() => import('./pages/ScientistMap.jsx'))
 const ResponderMap = lazy(() => import('./pages/ResponderMap.jsx'))
+const FarmerMap = lazy(() => import('./pages/FarmerMap.jsx'))
 
 const responder = (
   <Suspense fallback={<div className="page-loading">Loading map…</div>}>
@@ -41,7 +41,9 @@ export default function App() {
         path="/farmer"
         element={
           <RequireRole role="farmer">
-            <ComingSoon />
+            <Suspense fallback={<div className="page-loading">Loading map…</div>}>
+              <FarmerMap />
+            </Suspense>
           </RequireRole>
         }
       />
