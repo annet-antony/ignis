@@ -7,10 +7,11 @@ import FireMap, { BASEMAPS } from '../components/fire3d/FireMap.jsx'
 import MapControls from '../components/fire3d/MapControls.jsx'
 import MapLegend from '../components/fire3d/MapLegend.jsx'
 import Timeline from '../components/fire3d/Timeline.jsx'
+import HexCompareDialog, { HexPickBar } from '../components/fire3d/HexCompare.jsx'
 import AreaPicker, { useAreaPicker } from '../components/AreaPicker.jsx'
 import DateField from '../components/DateField.jsx'
 import AnalyticsDashboard from '../components/analytics/AnalyticsDashboard.jsx'
-import { HEAT_WINDOW, POINT_WINDOW, hexDomains } from '../components/fire3d/layers.js'
+import { HEAT_WINDOW, POINT_WINDOW, hexDomains, hexLatRef, hexRing } from '../components/fire3d/layers.js'
 import { areaRing, boundsWidthKm, lowerBound, ringBounds, upperBound } from '../geo.js'
 
 const DAY = 1440
@@ -413,6 +414,85 @@ export default function ScientistMap() {
   const hexB = useMemo(() => ({ ...hex, domains: hexDomains(pointsB, radiusM) }), [hex, pointsB, radiusM])
   const showB = Boolean(dataB && caseId >= 5)
 
+  // --- Hexagon comparison: click up to two hexagons --------------------------
+
+  const [hexPicks, setHexPicks] = useState([])
+  const [hexResult, setHexResult] = useState(null)
+  const [hexLoading, setHexLoading] = useState(false)
+  const [hexError, setHexError] = useState(null)
+  const [hexOpen, setHexOpen] = useState(false) // the comparison dialog
+  const [hexRetry, setHexRetry] = useState(0)
+  const latRef = useMemo(() => hexLatRef(cumulative), [cumulative])
+
+  // First click picks hexagon 1 (a bar on the map says so); the second click
+  // opens the comparison dialog. Clicking a picked hexagon again drops it, and
+  // a third pick replaces hexagon 2.
+  function pickHex({ center }) {
+    const same = hexPicks.findIndex((p) => Math.hypot(p.center[0] - center[0], p.center[1] - center[1]) < 1e-6)
+    let next
+    if (same >= 0) next = hexPicks.filter((_, i) => i !== same)
+    else {
+      const pick = { center: [+center[0].toFixed(5), +center[1].toFixed(5)], ring: hexRing(center, radiusM, latRef) }
+      next = hexPicks.length < 2 ? [...hexPicks, pick] : [hexPicks[0], pick]
+    }
+    setHexPicks(next)
+    setHexOpen(next.length === 2)
+  }
+
+  const removeHex = useCallback((k) => setHexPicks((cur) => cur.filter((_, i) => i !== k)), [])
+  const clearHexes = useCallback(() => {
+    setHexPicks([])
+    setHexOpen(false)
+  }, [])
+  const closeHexDialog = useCallback(() => setHexOpen(false), [])
+  useEffect(() => {
+    if (!hexPicks.length) setHexOpen(false)
+  }, [hexPicks.length])
+
+  // New fires (area or period) mean a new hex grid: start over.
+  useEffect(() => setHexPicks([]), [data])
+
+  const hexBody = useMemo(
+    () => (hexPicks.length && mapFrom ? JSON.stringify({ cells: hexPicks.map((p) => p.ring), start: mapFrom, end: mapTo, retry: hexRetry }) : null),
+    [hexPicks, mapFrom, mapTo, hexRetry],
+  )
+  const hexReady = hexResult?.hexagons?.length === hexPicks.length && !hexLoading
+  useEffect(() => {
+    if (!hexBody) {
+      setHexResult(null)
+      return
+    }
+    const ctrl = new AbortController()
+    setHexLoading(true)
+    setHexError(null)
+    const { retry: _, ...body } = JSON.parse(hexBody)
+    // Two steps: the fire and burnt-area data is local and instant, so show it
+    // first; terrain and land cover (remote reads, a few seconds) fill in after.
+    let full = false
+    api('/hexcompare', { token, method: 'POST', body: { ...body, quick: true }, signal: ctrl.signal })
+      .then((r) => {
+        if (!full) {
+          setHexResult(r)
+          setHexLoading(false)
+        }
+      })
+      .catch(() => {}) // the full request below reports errors
+    api('/hexcompare', { token, method: 'POST', body, signal: ctrl.signal })
+      .then((r) => {
+        full = true
+        setHexResult(r)
+      })
+      .catch((e) => {
+        if (e.name === 'AbortError') return
+        if (e instanceof UnauthorizedError) return handleError(e)
+        let msg = e.message.replace(/^\d+ /, '')
+        try { msg = JSON.parse(msg).detail || msg } catch { /* plain text */ }
+        setHexError(typeof msg === 'string' ? msg : 'Comparison unavailable')
+      })
+      .finally(() => !ctrl.signal.aborted && setHexLoading(false))
+    return () => ctrl.abort()
+  }, [hexBody, token, handleError])
+
   // --- Drawing on the map (for A or B) ----------------------------------------
 
   const target = drawing?.slot === 'B' ? pickB : pickA
@@ -714,6 +794,8 @@ export default function ScientistMap() {
                   pins: [pickA.marker, cmpArea && pickB.marker].filter(Boolean),
                 }}
                 drawing={drawing?.kind ?? null}
+                hexPicks={hexPicks}
+                onHexPick={layersOn.hexagons ? pickHex : null}
                 onMapClick={onMapClick}
                 onRectStart={beginRect}
                 onRectEnd={finishRect}
@@ -739,6 +821,29 @@ export default function ScientistMap() {
                   <button onClick={stopDraw}>Cancel</button>
                   {drawing.kind === 'polygon' && vertices.length >= 3 && <button onClick={() => finishPolygon()}>Finish</button>}
                 </div>
+              )}
+              {hexPicks.length > 0 && !hexOpen && (
+                <HexPickBar
+                  picks={hexPicks}
+                  places={hexReady ? hexResult.hexagons.map((h) => h.place) : []}
+                  onOpen={() => setHexOpen(true)}
+                  onClear={clearHexes}
+                />
+              )}
+              {hexPicks.length > 0 && hexOpen && (
+                <HexCompareDialog
+                  picks={hexPicks}
+                  result={hexResult}
+                  loading={hexLoading}
+                  error={hexError}
+                  onRemove={removeHex}
+                  onClear={clearHexes}
+                  onClose={closeHexDialog}
+                  onRetry={() => setHexRetry((n) => n + 1)}
+                />
+              )}
+              {data && !hexPicks.length && layersOn.hexagons && !drawing && (
+                <div className="hx-tip">Tip: click a hexagon to profile it, then a second one to compare</div>
               )}
               {loading && <div className="map-status">Loading fires…</div>}
               {error && <div className="map-status error" onClick={() => setError(null)}>{error}</div>}

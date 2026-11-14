@@ -1,4 +1,4 @@
-import { HeatmapLayer, HexagonLayer, IconLayer, LineLayer, PathLayer, PolygonLayer, ScatterplotLayer } from 'deck.gl'
+import { HeatmapLayer, HexagonLayer, IconLayer, LineLayer, PathLayer, PolygonLayer, ScatterplotLayer, TextLayer } from 'deck.gl'
 
 // Classic location pin (tip at the bottom centre), used for dropped pins and cities.
 const PIN_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="64" viewBox="0 0 48 64">
@@ -157,6 +157,8 @@ export function hexagonLayer({ points, radiusM, domains, elevationScale, extrude
     updateTriggers: { getColorValue: byType, getElevationWeight: byType },
     opacity: byType ? 0.7 : 0.55,
     pickable: true,
+    autoHighlight: true,
+    highlightColor: [255, 255, 255, 90],
     material: { ambient: 0.6, diffuse: 0.6, shininess: 20 },
     transitions: { elevationScale: 400 },
   })
@@ -318,3 +320,78 @@ export function draftLayers({ vertices, cursor, pins = [], rectStart }) {
   return out
 }
 
+
+// --- Hexagon comparison ------------------------------------------------------
+
+export const HEX_PICK_COLORS = [[34, 211, 238], [232, 121, 249]] // hexagon 1 cyan, hexagon 2 magenta
+
+// Lat/lon centre of the points' bounding box: deck.gl sizes the hex grid there.
+export function hexLatRef(points) {
+  if (!points.length) return 42
+  let lo = Infinity, hi = -Infinity
+  for (const p of points) {
+    const y = p.position[1]
+    if (y < lo) lo = y
+    if (y > hi) hi = y
+  }
+  return (lo + hi) / 2
+}
+
+// The six corners of a deck.gl hexagon (pointy top, binned in Web Mercator).
+export function hexRing([lon, lat], radiusM, latRef) {
+  const rLon = radiusM / (111319.5 * Math.cos((latRef * Math.PI) / 180))
+  const rLat = rLon * Math.cos((lat * Math.PI) / 180)
+  return [0, 1, 2, 3, 4, 5].map((k) => {
+    const a = (k * Math.PI) / 3
+    return [+(lon + rLon * Math.sin(a)).toFixed(5), +(lat + rLat * Math.cos(a)).toFixed(5)]
+  })
+}
+
+export function hexPickLayers(picks, extruded) {
+  if (!picks.length) return []
+  const data = picks.map((p, i) => ({ ...p, n: i + 1, color: HEX_PICK_COLORS[i] }))
+  const layers = [
+    new PolygonLayer({
+      id: 'hex-picks',
+      data,
+      getPolygon: (d) => d.ring,
+      stroked: true,
+      filled: true,
+      getFillColor: (d) => [...d.color, 45],
+      getLineColor: (d) => [...d.color, 255],
+      getLineWidth: 3,
+      lineWidthUnits: 'pixels',
+      pickable: false,
+      parameters: { depthTest: !extruded ? true : false },
+    }),
+    new TextLayer({
+      id: 'hex-pick-labels',
+      data,
+      getPosition: (d) => d.ring[0], // the top corner
+      getText: (d) => String(d.n),
+      getSize: 15,
+      getColor: [10, 20, 20, 255],
+      fontWeight: 800,
+      background: true,
+      getBackgroundColor: (d) => [...d.color, 255],
+      backgroundPadding: [6, 2],
+      getPixelOffset: [0, -12],
+      parameters: { depthTest: false },
+    }),
+  ]
+  if (picks.length === 2) {
+    layers.unshift(
+      new LineLayer({
+        id: 'hex-pick-link',
+        data: [{ from: picks[0].center, to: picks[1].center }],
+        getSourcePosition: (d) => d.from,
+        getTargetPosition: (d) => d.to,
+        getColor: [255, 255, 255, 200],
+        getWidth: 2,
+        widthUnits: 'pixels',
+        parameters: { depthTest: false },
+      }),
+    )
+  }
+  return layers
+}

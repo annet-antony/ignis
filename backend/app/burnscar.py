@@ -61,11 +61,16 @@ def _tile_name(lat_floor: int, lon_floor: int) -> str:
     return f"Copernicus_DSM_COG_10_{ns}{abs(lat_floor):02d}_00_{ew}{abs(lon_floor):03d}_00_DEM"
 
 
-def dem(bounds) -> tuple[np.ndarray, float, float]:
-    """Elevation (m) on a 1-arcsecond grid over bounds (row 0 = north); NaN over sea."""
+def dem(bounds, max_px: int | None = None) -> tuple[np.ndarray, float, float]:
+    """Elevation (m) on a 1-arcsecond grid over bounds (row 0 = north); NaN over sea.
+
+    max_px caps the longer side (a coarser grid for large areas)."""
     w, s, e, n = bounds
     nx = max(3, int(round((e - w) / ARCSEC)))
     ny = max(3, int(round((n - s) / ARCSEC)))
+    if max_px and max(nx, ny) > max_px:
+        f = max_px / max(nx, ny)
+        nx, ny = max(3, int(nx * f)), max(3, int(ny * f))
     out = np.full((ny, nx), np.nan, dtype="float32")
     dx, dy = (e - w) / nx, (n - s) / ny
     for tlat in range(math.floor(s), math.ceil(n)):

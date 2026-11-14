@@ -4,7 +4,7 @@ import { TileLayer } from '@deck.gl/geo-layers'
 import { BitmapLayer } from '@deck.gl/layers'
 import { Map } from 'react-map-gl/maplibre'
 import { compass } from '../../geo.js'
-import { AREA_B_COLOR, HEX_COLORS_B, areaLayer, draftLayers, glowLayer, heatLayer, hexagonLayer, windLayer } from './layers.js'
+import { AREA_B_COLOR, HEX_COLORS_B, areaLayer, draftLayers, glowLayer, heatLayer, hexPickLayers, hexagonLayer, windLayer } from './layers.js'
 
 // While dropping a pin the cursor is the pin itself; the tip (bottom centre) is the hot spot.
 const PIN_CURSOR = `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(
@@ -55,6 +55,8 @@ const fmtTime = (t0, minutes) => {
   return d.toISOString().slice(0, 16).replace('T', ' ') + ' UTC'
 }
 
+const PICK_HINT = '\nClick to profile · pick a second hexagon to compare'
+
 function tooltip({ object, layer }, t0, now, fireTypes) {
   if (!object || !layer) return null
   const b = layer.id.endsWith('-b')
@@ -67,10 +69,10 @@ function tooltip({ object, layer }, t0, now, fireTypes) {
       const n = pts.length || object.count || 0
       const counts = fireTypes.map((t) => pts.filter((p) => (p.source ?? p).ftype === t.id).length)
       const mix = fireTypes.map((t, i) => (counts[i] ? `${t.label} ${Math.round((100 * counts[i]) / Math.max(1, n))}%` : null)).filter(Boolean).join(' · ')
-      return { text: `Main type: ${fireTypes[object.colorValue]?.label ?? '–'}\n${n} detections · total FRP ${Math.round(object.elevationValue).toLocaleString()} MW${mix ? `\n${mix}` : ''}` }
+      return { text: `Main type: ${fireTypes[object.colorValue]?.label ?? '–'}\n${n} detections · total FRP ${Math.round(object.elevationValue).toLocaleString()} MW${mix ? `\n${mix}` : ''}${PICK_HINT}` }
     }
     // elevation = detection count, color = summed FRP (see hexagonLayer)
-    return { text: `${tag}${object.elevationValue} detections\nTotal FRP ${Math.round(object.colorValue).toLocaleString()} MW` }
+    return { text: `${tag}${object.elevationValue} detections\nTotal FRP ${Math.round(object.colorValue).toLocaleString()} MW${PICK_HINT}` }
   }
   if (layer.id.startsWith('glow-points')) {
     const ageH = Math.round((now - object.t) / 60)
@@ -124,6 +126,8 @@ export default function FireMap({
   fireTypes,
   draft,
   drawing,
+  hexPicks = [],
+  onHexPick,
   onMapClick,
   onMapHover,
   onRectStart,
@@ -143,9 +147,10 @@ export default function FireMap({
         layersOn.wind && windLayer({ wind, dayIndex: windDay, lengthM: windLengthM }),
         areaLayer(areaRingCoords),
         compareRingCoords && areaLayer(compareRingCoords, { id: 'area-b', color: AREA_B_COLOR }),
+        ...hexPickLayers(hexPicks, viewState.pitch > 5),
         ...draftLayers({ ...draft, cursor: drawing === 'polygon' || drawing === 'rect' ? hoverCursor : null }),
       ].filter(Boolean),
-    [layersOn, nasaDate, cumulative, recent, heatPoints, now, hex, wind, typeColors, windDay, windLengthM, areaRingCoords, compareRingCoords, sideB, draft, drawing, hoverCursor, viewState.pitch > 5],
+    [layersOn, nasaDate, cumulative, recent, heatPoints, now, hex, wind, typeColors, windDay, windLengthM, areaRingCoords, compareRingCoords, sideB, draft, drawing, hoverCursor, hexPicks, viewState.pitch > 5],
   )
 
   return (
@@ -156,8 +161,15 @@ export default function FireMap({
       controller={{ doubleClickZoom: !drawing, dragPan: drawing !== 'rect', dragRotate: drawing !== 'rect', touchRotate: true }}
       layers={layers}
       getTooltip={(info) => tooltip(info, t0, now, fireTypes)}
-      getCursor={({ isDragging }) => (drawing === 'pin' ? PIN_CURSOR : drawing ? 'crosshair' : isDragging ? 'grabbing' : 'grab')}
-      onClick={(info) => info.coordinate && onMapClick?.(info.coordinate)}
+      getCursor={({ isDragging, isHovering }) => (drawing === 'pin' ? PIN_CURSOR : drawing ? 'crosshair' : isDragging ? 'grabbing' : isHovering && onHexPick ? 'pointer' : 'grab')}
+      onClick={(info) => {
+        // Outside drawing, a click on a hexagon picks it for the comparison panel.
+        if (!drawing && info.object && info.layer?.id.startsWith('hexagons') && onHexPick) {
+          onHexPick({ center: info.object.position, side: info.layer.id.endsWith('-b') ? 'B' : 'A' })
+          return
+        }
+        info.coordinate && onMapClick?.(info.coordinate)
+      }}
       onHover={(info) => {
         if (drawing === 'polygon' || drawing === 'rect') setHoverCursor(info.coordinate || null)
         onMapHover?.(info)

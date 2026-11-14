@@ -36,6 +36,17 @@ log = logging.getLogger(__name__)
 os.environ.setdefault("CURL_CA_BUNDLE", certifi.where())
 os.environ.setdefault("GDAL_DISABLE_READDIR_ON_OPEN", "EMPTY_DIR")
 os.environ.setdefault("GDAL_HTTP_TIMEOUT", "30")
+# Fewer, merged HTTP range requests and a block cache: remote COG reads (DEM,
+# WorldCover) are dominated by round trips, not by the number of pixels.
+for _k, _v in {
+    "VSI_CACHE": "TRUE",
+    "GDAL_HTTP_MULTIRANGE": "YES",
+    "GDAL_HTTP_MERGE_CONSECUTIVE_RANGES": "YES",
+    "CPL_VSIL_CURL_ALLOWED_EXTENSIONS": ".tif",
+    "GDAL_HTTP_VERSION": "2",
+    "GDAL_INGESTED_BYTES_AT_OPEN": "32768",
+}.items():
+    os.environ.setdefault(_k, _v)
 
 import rasterio  # noqa: E402  (after the GDAL environment is set)
 from rasterio.enums import Resampling  # noqa: E402

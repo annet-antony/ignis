@@ -20,7 +20,7 @@ from .data import GRID_DEG, MODIS, VIIRS, FireStore
 from .geo import Area
 from .analytics import comparison, side_analytics
 from .wind import MAX_DAYS as MAX_WIND_DAYS, WindError, wind_grid
-from . import burns, burnscar, climate, farm, firetype, harmonised, landcover, live, risk
+from . import burns, burnscar, climate, farm, firetype, harmonised, hexcompare, landcover, live, risk
 
 logging.basicConfig(level=logging.INFO)
 
@@ -420,6 +420,30 @@ def burn_scar(q: RiskQuery, _: str = Depends(current_role)):
     except Exception as exc:  # remote DEM / forecast trouble
         log.exception("burn-scar analysis failed")
         raise HTTPException(502, f"Burn-scar analysis unavailable: {exc}") from exc
+
+
+class HexCompareQuery(BaseModel):
+    # One or two hexagons, each a ring of [lon, lat] vertices.
+    cells: list[list[tuple[float, float]]] = Field(min_length=1, max_length=2)
+    start: date
+    end: date
+    quick: bool = False  # local fire data only (instant); the full request adds terrain and land cover
+
+
+@app.post("/api/hexcompare")
+def hex_compare(q: HexCompareQuery, _: str = Depends(current_role)):
+    """Profile of one or two map hexagons: fire activity, burnt-area estimate, history, terrain, land cover, weather."""
+    for c in q.cells:
+        if not 3 <= len(c) <= 24:
+            raise HTTPException(422, "Each hexagon needs 3 to 24 vertices")
+        xs, ys = zip(*c)
+        if max(xs) - min(xs) > 0.6 or max(ys) - min(ys) > 0.6:
+            raise HTTPException(422, "Hexagon too large")
+    try:
+        return hexcompare.compare(store, [[list(v) for v in c] for c in q.cells], q.start, q.end, q.quick)
+    except Exception as exc:
+        log.exception("hexagon comparison failed")
+        raise HTTPException(502, f"Hexagon comparison unavailable: {exc}") from exc
 
 
 @app.post("/api/land")
