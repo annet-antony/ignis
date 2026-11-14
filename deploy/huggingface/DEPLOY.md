@@ -2,7 +2,7 @@
 
 The Space is public, so anyone can open the app. It only holds `Dockerfile` and
 `README.md` from this folder. At build time it clones the private GitHub repo
-`annet-antony/astroBoo` with a read-only token you store as a Space secret.
+`annet-antony/ignis` with a read-only token you store as a Space secret.
 Visitors see the app and those two files, never your source code or data files.
 
 ## 1. Code and data on GitHub
@@ -12,7 +12,7 @@ merge them into `main`, or set the `BRANCH` variable in step 4.
 
 ## 2. GitHub token (read-only)
 1. GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → *Generate new token*.
-2. Repository access: **Only select repositories** → `annet-antony/astroBoo`.
+2. Repository access: **Only select repositories** → `annet-antony/ignis`.
    (If the repo belongs to someone else, they create the token, or add you with access.)
 3. Permissions → Repository permissions → **Contents: Read-only**. Nothing else.
 4. Expiry: a date after the hackathon. Copy the token.

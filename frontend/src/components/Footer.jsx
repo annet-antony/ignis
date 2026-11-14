@@ -21,7 +21,7 @@ const COLUMNS = [
   {
     title: 'Project',
     items: [
-      { label: 'Source code', href: 'https://github.com/annet-antony/astroBoo' },
+      { label: 'Source code', href: 'https://github.com/annet-antony/ignis' },
       { label: 'About Ignis' },
       { label: 'Contact' },
     ],

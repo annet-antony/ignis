@@ -7,14 +7,14 @@
 # Space settings:
 #   Secret   GITHUB_TOKEN  a fine-grained GitHub token with read-only "Contents"
 #                          access to the repository below
-#   Variable REPO          (optional) owner/name, default annet-antony/astroBoo
+#   Variable REPO          (optional) owner/name, default annet-antony/ignis
 #   Variable BRANCH        (optional) branch to deploy, default main
 #
 # After pushing new code or data to GitHub, use Settings -> "Factory rebuild"
 # so the clone is not taken from the build cache.
 
 FROM alpine/git:latest AS src
-ARG REPO=annet-antony/astroBoo
+ARG REPO=annet-antony/ignis
 ARG BRANCH=main
 RUN --mount=type=secret,id=GITHUB_TOKEN,mode=0444,required=true \
     git clone --depth 1 --branch "$BRANCH" \
