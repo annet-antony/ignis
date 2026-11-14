@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { ROLE_PATHS, useAuth } from './auth.jsx'
 import Login from './pages/Login.jsx'
+import HowItWorks from './pages/HowItWorks.jsx'
 
 // The 3D map pulls in deck.gl + MapLibre (~1.5 MB), so load it only when needed.
 const ScientistMap = lazy(() => import('./pages/ScientistMap.jsx'))
@@ -41,6 +42,7 @@ export default function App() {
     <ScrollToTop />
     <Routes>
       <Route path="/login" element={session ? <Navigate to={home} replace /> : <Login />} />
+      <Route path="/how-it-works" element={<HowItWorks />} />
       <Route
         path="/scientist"
         element={

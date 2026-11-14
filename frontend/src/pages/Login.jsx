@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { api } from '../api.js'
 import { ROLE_PATHS, useAuth } from '../auth.jsx'
 import { ROLES } from '../roles.js'
@@ -35,7 +35,15 @@ function CheckList({ items }) {
 export default function Login() {
   const { login } = useAuth()
   const navigate = useNavigate()
+  const { hash } = useLocation()
   const [busy, setBusy] = useState(null)
+
+  // Links such as /login#roles (from the How it works page) land on that section.
+  useEffect(() => {
+    if (!hash) return
+    const id = hash.slice(1)
+    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+  }, [hash])
   const [error, setError] = useState(null)
   const [summary, setSummary] = useState(null)
 
@@ -67,6 +75,7 @@ export default function Login() {
       <Slideshow slides={SLIDES} title="Ignis" eyebrow="Fire intelligence for Italy">
         <div className="hero-actions">
           <a href="#roles" className="btn-cta lg">Choose your role</a>
+          <Link to="/how-it-works" className="btn-cta lg btn-light">See how it works</Link>
         </div>
       </Slideshow>
 
@@ -93,7 +102,7 @@ export default function Login() {
               'A view made for your role',
             ]}
           />
-          <a href="#roles" className="btn-cta">Get started</a>
+          <Link to="/how-it-works" className="btn-cta">Get started</Link>
         </div>
       </section>
 
