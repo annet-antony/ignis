@@ -9,6 +9,7 @@ import MapLegend from '../components/fire3d/MapLegend.jsx'
 import Timeline from '../components/fire3d/Timeline.jsx'
 import AreaPicker, { useAreaPicker } from '../components/AreaPicker.jsx'
 import DateField from '../components/DateField.jsx'
+import AnalyticsDashboard from '../components/analytics/AnalyticsDashboard.jsx'
 import { HEAT_WINDOW, POINT_WINDOW, hexDomains } from '../components/fire3d/layers.js'
 import { areaRing, boundsWidthKm, lowerBound, ringBounds, upperBound } from '../geo.js'
 
@@ -131,6 +132,20 @@ export default function ScientistMap() {
     if (aIsAll) return hasDates ? 2 : null
     return !hasDates ? 1 : oneDay ? 3 : 4
   })()
+  const analyticsNote0 = periodError
+    ? `Comparison paused: ${periodError}`
+    : cmpPeriod && !hasDates
+      ? "Choose A's dates first; then pick B's dates to compare periods."
+      : cmpPeriod && !(bFrom && bTo)
+        ? "Choose B's dates to compare periods."
+        : null
+
+  // Analytics shown below the timeline
+  const analyticsNote = analyticsNote0
+  const [analytics, setAnalytics] = useState(null)
+  const [analyticsLoading, setAnalyticsLoading] = useState(false)
+  const [analyticsError, setAnalyticsError] = useState(null)
+
   // Data + playback
   const [data, setData] = useState(null)
   const [dataB, setDataB] = useState(null) // side B's fires while comparing
@@ -215,6 +230,36 @@ export default function ScientistMap() {
       ctrl.abort()
     }
   }, [area, mapFrom, mapTo, token, handleError])
+
+  // One analytics request per selection: side A, plus side B when comparing
+  // (B swaps in its own area and/or dates).
+  const analyticsBody = useMemo(() => {
+    if (!caseId || !area) return null
+    const side = (ar, s0, s1) => ({ area: ar, ...(s0 && s1 ? { start: s0, end: s1 } : {}) })
+    const body = { a: side(caseId === 2 ? null : area, hasDates ? from : null, to) }
+    if (caseId >= 5) body.b = side(cmpArea ? pickB.area : area, hasDates ? bFrom : null, bTo)
+    return JSON.stringify(body)
+  }, [caseId, area, hasDates, from, to, cmpArea, pickB.area, bFrom, bTo])
+
+  useEffect(() => {
+    if (!analyticsBody) {
+      setAnalytics(null)
+      return
+    }
+    const ctrl = new AbortController()
+    const t = setTimeout(() => {
+      setAnalyticsLoading(true)
+      setAnalyticsError(null)
+      api('/analytics', { token, method: 'POST', body: JSON.parse(analyticsBody), signal: ctrl.signal })
+        .then(setAnalytics)
+        .catch((e) => e.name !== 'AbortError' && setAnalyticsError('Could not load analytics.'))
+        .finally(() => !ctrl.signal.aborted && setAnalyticsLoading(false))
+    }, 350)
+    return () => {
+      clearTimeout(t)
+      ctrl.abort()
+    }
+  }, [analyticsBody, token])
 
   // Side B's fires for the map while comparing. B plays on the same timeline,
   // aligned by day number (day 1 of A with day 1 of B).
@@ -364,6 +409,20 @@ export default function ScientistMap() {
     onCancel: stopDraw,
   }
 
+  // Plain-language names for the statistics header.
+  const aArea = caseId === 2 ? 'All areas (Italy)' : pickA.label
+  const bArea = cmpArea ? pickB.label : pickA.label
+  const aPeriod = hasDates ? periodLabel(from, to) : 'all history'
+  const bPeriod = hasDates && bFrom && bTo ? periodLabel(bFrom, bTo) : 'all history'
+  const labels = {
+    a: `${aArea} · ${aPeriod}`,
+    b: comparing ? `${bArea} · ${bPeriod}` : null,
+    aArea,
+    // Short names for sentences: whatever differs between A and B.
+    aShort: cmpArea && cmpPeriod ? `${aArea} (${aPeriod})` : cmpPeriod ? aPeriod : aArea,
+    bShort: cmpArea && cmpPeriod ? `${bArea} (${bPeriod})` : cmpPeriod ? bPeriod : bArea,
+  }
+
   function clearDates() {
     setDay(null)
     setStart(null)
@@ -424,8 +483,8 @@ export default function ScientistMap() {
             {!hasDates && (
               <p className="hint">
                 {aIsAll && !cmpArea
-                  ? `Choose ${dateMode === 'day' ? 'a date' : 'dates'}, or pick an area, to load fires.`
-                  : 'No dates chosen: the map shows all available history.'}
+                  ? `Choose ${dateMode === 'day' ? 'a date' : 'dates'}, or pick an area, to load fires and analytics.`
+                  : 'No dates chosen: the map and analytics use all available history.'}
               </p>
             )}
             <div className="compare-block">
@@ -579,6 +638,14 @@ export default function ScientistMap() {
             )}
           </div>
 
+          <AnalyticsDashboard
+            caseId={caseId}
+            data={caseId && analytics && (caseId < 5 || analytics.b) ? analytics : null}
+            labels={labels}
+            loading={analyticsLoading}
+            error={analyticsError}
+            note={analyticsNote}
+          />
           <p className="page-credits">
             Basemap: imagery © Esri, Maxar · tiles © Esri, HERE, Garmin, © OpenStreetMap contributors · Fire data: NASA FIRMS (MODIS, VIIRS) · Wind: Open-Meteo
           </p>

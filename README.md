@@ -24,6 +24,18 @@ fire responders and farmers.
   dark basemap; resizable sidebar.
 - **Backend:** `/api/detections` (fires in an area and period, for the animation) and `/api/wind`.
 
+## Part 3 of 10: analytics dashboard
+
+- **Analytics below the map** for every selection (11 cases: one area, all of Italy, a day, a period,
+  and comparisons of areas, days and periods): overview cards, fire activity by year with trend,
+  seasonal pattern, a year x month calendar heatmap, daily activity, fire intensity (FRP), top regions
+  and locations, day/night and overpass times.
+- **Compared with past years:** the selected period against the same dates in every other year
+  (median, usual range, percentile, rank), with baselines kept within one sensor era.
+- **Fair comparisons:** per 1,000 km² and per day, with warnings when two selections differ.
+- **Export:** each chart as PNG, SVG or CSV; the whole selection as CSV.
+- **Backend:** `/api/analytics`.
+
 ## Run it
 
 ```

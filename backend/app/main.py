@@ -16,6 +16,7 @@ from pydantic import BaseModel, model_validator
 from .areas import AREAS, DEFAULT_AREA
 from .data import GRID_DEG, MODIS, VIIRS, FireStore
 from .geo import Area
+from .analytics import comparison, side_analytics
 from .wind import MAX_DAYS as MAX_WIND_DAYS, WindError, wind_grid
 
 logging.basicConfig(level=logging.INFO)
@@ -195,6 +196,48 @@ def detections(q: AreaQuery, _: str = Depends(current_role)):
             "sensor": sel["sensor"].tolist(),
         },
     }
+
+
+class Side(BaseModel):
+    """One side of an analytics selection: an area (None = whole dataset) and
+    an optional period (None = all available history)."""
+
+    area: Area | None = None
+    start: date | None = None
+    end: date | None = None
+
+    @model_validator(mode="after")
+    def _check(self):
+        if (self.start is None) != (self.end is None):
+            raise ValueError("give both start and end, or neither")
+        if self.start and self.start > self.end:
+            raise ValueError("start must be on or before end")
+        return self
+
+
+class AnalyticsQuery(BaseModel):
+    a: Side
+    b: Side | None = None
+
+
+@app.post("/api/analytics")
+def analytics(q: AnalyticsQuery, _: str = Depends(current_role)):
+    """Dashboard modules for one side, or two sides plus a fair comparison."""
+    cd = store.cell_days
+    data_start, data_end = cd["date"].min().date(), cd["date"].max().date()
+
+    def one(side: Side):
+        inside = side.area.contains if side.area else (lambda lon, lat: np.ones(len(lon), dtype=bool))
+        all_det = store.detections_in(inside, data_start.isoformat(), data_end.isoformat())
+        return side_analytics(all_det, side.area, side.start, side.end, data_start, data_end)
+
+    a = one(q.a)
+    out = {"data_start": data_start.isoformat(), "data_end": data_end.isoformat(), "a": a}
+    if q.b:
+        b = one(q.b)
+        out["b"] = b
+        out["comparison"] = comparison(a, b)
+    return out
 
 
 @app.post("/api/wind")
