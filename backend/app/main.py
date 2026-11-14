@@ -246,6 +246,10 @@ def hotspots_csv(q: HotspotCsvQuery, _: str = Depends(current_role)):
     sel = store.detections_in(q.area.contains, q.start.isoformat(), q.end.isoformat())
     if q.dataset == "viirs":
         sel = sel[sel["sensor"] == VIIRS]
+    else:
+        # Same record as the map and analytics: MODIS before Feb 2012, VIIRS after,
+        # so the file matches the hotspot count shown next to the download button.
+        sel = harmonised.join_rule(sel)
     sel = sel.sort_values("time")
     types = {t["id"]: t["label"] for t in firetype.TYPES}
     out = pd.DataFrame({
