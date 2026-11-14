@@ -11,6 +11,41 @@ const VALIDATION = [
   ['NOAA-20 vs S-NPP', 'NOAA-20 counts 1.05× S-NPP; corrected with ×0.953'],
 ]
 
+// Does fire intensity jump at the 2012 switch? Same test as for fire counts, on
+// total FRP and on high-intensity fire cell-days (this selection, else all Italy).
+function IntensityStep({ h }) {
+  const st = h.intensity_step ?? h.intensity.italy_step
+  const groups = [
+    ['High-intensity fire cell-days', st.high_cell_days],
+    ['Total fire radiative power', st.total_frp],
+  ]
+  const max = Math.max(1.2, ...groups.flatMap(([, g]) => [g.splice || 0, g.harmonised || 0, g.modis_only || 0]))
+  return (
+    <div className="stats-card">
+      <h3>Does fire intensity jump in 2012?</h3>
+      <p className="hint" style={{ marginTop: 0 }}>2013–2017 vs 2008–2012{h.intensity_step ? '' : ', all Italy'}. 1× = no change across the sensor switch.</p>
+      {groups.map(([title, g]) => (
+        <div key={title}>
+          <p className="hint" style={{ margin: '6px 0 2px', fontWeight: 700 }}>{title}</p>
+          <ul className="drv-bars harm-bars">
+            {[
+              ['Straight splice (raw)', g.splice, '#94a3b8'],
+              ['Harmonised (this app)', g.harmonised, '#ea580c'],
+              ['MODIS only (one sensor)', g.modis_only, '#0d9488'],
+            ].map(([label, v, c]) => (
+              <li key={label}>
+                <span>{label}</span>
+                <b><i style={{ width: `${v ? (100 * v) / max : 0}%`, background: c }} /><em style={{ left: `${100 / max}%` }} /></b>
+                <small>{v != null ? `×${fmt(v, 2)}` : '—'}</small>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 // How the MODIS and VIIRS records were joined for this selection, and how far to trust it.
 export default function Harmonisation({ sides }) {
   const withH = sides.filter(([, s]) => s.harmonisation)
@@ -54,6 +89,7 @@ export default function Harmonisation({ sides }) {
             </div>
           )
         })}
+        {withH[0][1].harmonisation.intensity && <IntensityStep h={withH[0][1].harmonisation} />}
         <div className="stats-card">
           <h3>Model and validation</h3>
           <dl className="harm-dl">
@@ -61,6 +97,16 @@ export default function Harmonisation({ sides }) {
             <div><dt>Unit</dt><dd>{withH[0][1].harmonisation.unit}; series from {withH[0][1].harmonisation.first_year}</dd></div>
             <div><dt>Model</dt><dd>{withH[0][1].harmonisation.model}: per-region negative binomial blended with a boosted model (NASA POWER weather), calibrated Feb 2012 – Dec 2025</dd></div>
             {VALIDATION.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}
+            {withH[0][1].harmonisation.intensity && (() => {
+              const it = withH[0][1].harmonisation.intensity
+              return (
+                <>
+                  <div><dt>Intensity (FRP)</dt><dd>VIIRS from Feb 2012; MODIS × regional ratio before (Italy {fmt(it.ratio_italy, 2)}), calibrated {it.train_years}</dd></div>
+                  <div><dt>High-intensity cell-day</dt><dd>≥ {fmt(it.high_mw_viirs)} MW on VIIRS = ≥ {fmt(it.high_mw_modis, 1)} MW on MODIS (matched counts)</dd></div>
+                  <div><dt>Intensity, held out {it.test_years}</dt><dd>total FRP {fmt(it.error_total_frp * 100, 1)}% error · high-intensity cell-days {fmt(it.error_high_cell_days * 100, 1)}% error</dd></div>
+                </>
+              )
+            })()}
           </dl>
           <p className="hint">
             Use it for yearly and seasonal trends, ranks and anomalies. Not for weekly or daily values before 2012, or for where a

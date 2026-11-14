@@ -22,10 +22,11 @@ import pandas as pd
 
 from .areas import AREAS
 from .data import MODIS, VIIRS
+from . import intensity
 
 VIIRS_START_YEAR = 2012
 ITALY_KM2 = 302_068  # land area; used when no area is selected (whole dataset)
-HIGH_FRP_MW = 50  # "high-intensity" detection threshold
+HIGH_FRP_MW = 50  # "high-intensity" detection threshold (per pixel, so one sensor at a time)
 FRP_BINS = [0, 5, 10, 25, 50, 100, 250, float("inf")]
 FRP_BIN_LABELS = ["<5", "5–10", "10–25", "25–50", "50–100", "100–250", "250+"]
 MAX_DAILY_POINTS = 1100  # longer periods get monthly/yearly series only
@@ -213,9 +214,18 @@ def past_comparison(all_det: pd.DataFrame, start: date, end: date, data_start: d
     full_idx = pd.date_range(pd.Timestamp(data_start), pd.Timestamp(data_end), freq="D")
     g = all_det.groupby("date")
     det = g.size().reindex(full_idx, fill_value=0).to_numpy()
-    frp_sum = g["frp"].sum().reindex(full_idx, fill_value=0).to_numpy()
-    frp_max = g["frp"].max().reindex(full_idx, fill_value=0).to_numpy()
-    high = all_det[all_det["frp"] >= HIGH_FRP_MW].groupby("date").size().reindex(full_idx, fill_value=0).to_numpy()
+    # Intensity per pixel differs between MODIS and VIIRS, so each year's window
+    # uses one sensor: VIIRS from Feb 2012, MODIS before (baselines share the era).
+    per_sensor = {}
+    for s in (MODIS, VIIRS):
+        part = all_det[all_det["sensor"] == s]
+        gs = part.groupby("date")
+        per_sensor[s] = (
+            gs.size().reindex(full_idx, fill_value=0).to_numpy(),
+            gs["frp"].sum().reindex(full_idx, fill_value=0).to_numpy(),
+            gs["frp"].max().reindex(full_idx, fill_value=0).to_numpy(),
+            part[part["frp"] >= HIGH_FRP_MW].groupby("date").size().reindex(full_idx, fill_value=0).to_numpy(),
+        )
     night = all_det[~all_det["day"]].groupby("date").size().reindex(full_idx, fill_value=0).to_numpy()
     cdays = all_det.drop_duplicates(["ci", "cj", "date"]).groupby("date").size().reindex(full_idx, fill_value=0).to_numpy()
 
@@ -231,6 +241,8 @@ def past_comparison(all_det: pd.DataFrame, start: date, end: date, data_start: d
             continue
         i0, i1 = offset(s_y), offset(e_y) + 1
         d = det[i0:i1].sum()
+        s_det, s_frp, s_max, s_high = per_sensor[intensity.sensor_for(s_y)]
+        di = s_det[i0:i1].sum()
         years.append({
             "year": y,
             "start": s_y.isoformat(),
@@ -240,10 +252,11 @@ def past_comparison(all_det: pd.DataFrame, start: date, end: date, data_start: d
             "per_day": _r(d / n, 2),
             "cell_days": int(cdays[i0:i1].sum()),
             "active_days": int((det[i0:i1] > 0).sum()),
-            "total_frp": _r(frp_sum[i0:i1].sum(), 0),
-            "mean_frp": _r(frp_sum[i0:i1].sum() / d, 1) if d else 0,
-            "max_frp": _r(frp_max[i0:i1].max(), 1),
-            "high_intensity_share": _r(100 * high[i0:i1].sum() / d, 1) if d else 0,
+            "intensity_sensor": intensity.sensor_name(intensity.sensor_for(s_y)),
+            "total_frp": _r(s_frp[i0:i1].sum(), 0),
+            "mean_frp": _r(s_frp[i0:i1].sum() / di, 1) if di else 0,
+            "max_frp": _r(s_max[i0:i1].max(), 1),
+            "high_intensity_share": _r(100 * s_high[i0:i1].sum() / di, 1) if di else 0,
             "night_share": _r(100 * night[i0:i1].sum() / d, 1) if d else 0,
         })
         profiles[y] = det[i0 - pad:i1 + pad].astype(float)
@@ -352,8 +365,9 @@ def era_comparison(all_det: pd.DataFrame, data_start: date, data_end: date, span
         out[name] = {
             "years": f"{y0}–{y1}", "monthly": [_r(v, 1) for v in moy],
             "per_year": _r(len(part) / span, 0), "cell_days_per_year": _r(cd, 0),
-            "mean_frp": _r(part["frp"].mean(), 1) if len(part) else 0,
-            "high_intensity_share": _r(100 * (part["frp"] >= HIGH_FRP_MW).mean(), 1) if len(part) else 0,
+            # per-pixel intensity from VIIRS only (both windows are after 2012)
+            "mean_frp": _r(part.loc[part["sensor"] == VIIRS, "frp"].mean(), 1) if (part["sensor"] == VIIRS).any() else 0,
+            "high_intensity_share": _r(100 * (part.loc[part["sensor"] == VIIRS, "frp"] >= HIGH_FRP_MW).mean(), 1) if (part["sensor"] == VIIRS).any() else 0,
             "peak_month": int(np.argmax(moy)) + 1 if len(part) else None,
         }
     e, r = out["earlier"], out["recent"]
@@ -401,14 +415,19 @@ def _apply_harmonised(out: dict, harm: pd.DataFrame, s0: date, e0: date) -> None
         out["peak_month"] = int(np.argmax(moy.to_numpy())) + 1
 
 
-def side_analytics(all_det: pd.DataFrame, area, start: date | None, end: date | None, data_start: date, data_end: date, harm: pd.DataFrame | None = None, harm_summary: dict | None = None) -> dict:
+def side_analytics(all_det: pd.DataFrame, area, start: date | None, end: date | None, data_start: date, data_end: date, harm: pd.DataFrame | None = None, harm_summary: dict | None = None, full_det: pd.DataFrame | None = None) -> dict:
     """All modules for one side: an area (or None) over a period (or all history)."""
     has_dates = start is not None and end is not None
     s0, e0 = (start, end) if has_dates else (data_start, data_end)
     sel = all_det[(all_det["date"] >= pd.Timestamp(s0)) & (all_det["date"] <= pd.Timestamp(e0))]
     n_days = (e0 - s0).days + 1
     km2 = area_km2(area)
-    frp = sel["frp"].to_numpy()
+    # Intensity: per-pixel statistics from one sensor (VIIRS from Feb 2012, MODIS
+    # before); total FRP on the VIIRS scale (see intensity.py).
+    isel = intensity.one_sensor(sel, s0)
+    frp = isel["frp"].to_numpy()
+    calibrated = intensity.calibration() is not None
+    hfrp = intensity.harmonised_frp(sel) if calibrated else sel["frp"].to_numpy()
 
     det_daily_all = all_det.groupby("date").size()
     cd_daily_all = all_det.drop_duplicates(["ci", "cj", "date"]).groupby("date").size()
@@ -419,27 +438,31 @@ def side_analytics(all_det: pd.DataFrame, area, start: date | None, end: date | 
 
     totals = {
         "detections": int(len(sel)),
-        "total_frp": _r(frp.sum(), 0),
-        "mean_frp": _r(frp.mean(), 1) if len(sel) else 0,
-        "max_frp": _r(frp.max(), 1) if len(sel) else 0,
+        "total_frp": _r(hfrp.sum(), 0),  # VIIRS scale
+        "intensity_sensor": intensity.sensor_name(intensity.sensor_for(s0)),
+        "mean_frp": _r(frp.mean(), 1) if len(frp) else 0,
+        "max_frp": _r(frp.max(), 1) if len(frp) else 0,
         "active_days": int(len(fire_days)),
         "active_day_share": _r(100 * len(fire_days) / n_days, 1),
         "cell_days": cell_days,
         "active_cells": int(sel.groupby(["ci", "cj"]).ngroups) if len(sel) else 0,
         "high_intensity": int((frp >= HIGH_FRP_MW).sum()),
-        "high_intensity_share": _r(100 * (frp >= HIGH_FRP_MW).mean(), 1) if len(sel) else 0,
+        "high_intensity_share": _r(100 * (frp >= HIGH_FRP_MW).mean(), 1) if len(frp) else 0,
+        # high-intensity fire cell-days, >= 100 MW on the VIIRS scale (both eras)
+        "high_cell_days": int(len(intensity.high_cell_days(sel))) if calibrated and len(sel) else 0,
         # fair comparison units
         "per_day": _r(len(sel) / n_days, 2),
         "per_1000km2": _r(1000 * len(sel) / km2, 2),
         "per_1000km2_per_day": _r(1000 * len(sel) / km2 / n_days, 3),
         "active_days_per_100": _r(100 * len(fire_days) / n_days, 1),
     }
-    if len(sel):
-        top = sel.loc[sel["frp"].idxmax()]
+    if len(isel):
+        top = isel.loc[isel["frp"].idxmax()]
         totals["max_frp_place"] = {
             "lat": _r(top["lat"], 4), "lon": _r(top["lon"], 4),
             "date": top["date"].date().isoformat(), "name": _place_name(float(top["lon"]), float(top["lat"])),
         }
+    if len(sel):
         peak = int(np.argmax(daily))
         totals["peak_day"] = {"date": (s0 + timedelta(days=peak)).isoformat(), "detections": int(daily[peak])}
 
@@ -465,7 +488,7 @@ def side_analytics(all_det: pd.DataFrame, area, start: date | None, end: date | 
         "per_day_stats": _dist(daily),
         "per_fire_day_stats": _dist(fire_days),
         "frp_stats": _dist(frp),
-        "frp_bins": {"labels": FRP_BIN_LABELS, "counts": np.histogram(frp, bins=FRP_BINS)[0].tolist() if len(sel) else [0] * 7},
+        "frp_bins": {"labels": FRP_BIN_LABELS, "counts": np.histogram(frp, bins=FRP_BINS)[0].tolist() if len(frp) else [0] * 7},
     }
 
     if n_days <= MAX_DAILY_POINTS:
@@ -477,6 +500,7 @@ def side_analytics(all_det: pd.DataFrame, area, start: date | None, end: date | 
         from .firetype import TYPES
 
         ft = sel["ftype"].to_numpy()
+        ift = isel["ftype"].to_numpy()
         cdt = sel.drop_duplicates(["ci", "cj", "date"])
         by_month = sel.groupby([sel["date"].dt.month, "ftype"]).size()
         out["fire_types"] = {
@@ -486,8 +510,8 @@ def side_analytics(all_det: pd.DataFrame, area, start: date | None, end: date | 
                     "detections": int((ft == t["id"]).sum()),
                     "share": _r(100 * (ft == t["id"]).mean(), 1) if len(sel) else 0,
                     "cell_days": int((cdt["ftype"] == t["id"]).sum()),
-                    "frp": _r(float(frp[ft == t["id"]].sum()), 0) if len(sel) else 0,
-                    "mean_frp": _r(float(frp[ft == t["id"]].mean()), 1) if (ft == t["id"]).any() else 0,
+                    "frp": _r(float(hfrp[ft == t["id"]].sum()), 0) if len(sel) else 0,  # VIIRS scale
+                    "mean_frp": _r(float(frp[ift == t["id"]].mean()), 1) if (ift == t["id"]).any() else 0,  # one sensor
                 }
                 for t in TYPES
             ],
@@ -507,7 +531,7 @@ def side_analytics(all_det: pd.DataFrame, area, start: date | None, end: date | 
         yr = sel.assign(y=sel["date"].dt.year)
         cdy = yr.drop_duplicates(["ci", "cj", "date"]).groupby("y").size()
         dety = yr.groupby("y").size()
-        frpy = yr.groupby("y")["frp"].sum()
+        frpy = pd.Series(hfrp, index=sel.index).groupby(yr["y"]).sum()  # VIIRS scale
         years = list(range(s0.year, e0.year + 1))
         out["yearly"] = [
             {"year": y, "detections": int(dety.get(y, 0)), "cell_days": int(cdy.get(y, 0)), "total_frp": _r(frpy.get(y, 0), 0),
@@ -533,6 +557,17 @@ def side_analytics(all_det: pd.DataFrame, area, start: date | None, end: date | 
         out["month_matrix"] = {"years": years, "values": [[int(ym.get((y, m), 0)) for m in range(1, 13)] for y in years], "unit": "detections"}
         if harm is not None:
             _apply_harmonised(out, harm, s0, e0)
+        if calibrated and len(sel) and full_det is not None:
+            fsel = full_det[(full_det["date"] >= pd.Timestamp(s0)) & (full_det["date"] <= pd.Timestamp(e0))]
+            iy = intensity.yearly(fsel)
+            for r in out["yearly"]:
+                y = r["year"]
+                r["frp_modis"] = _r(iy["frp_modis"].get(y, 0), 0)
+                r["frp_raw"] = _r(iy["frp_raw"].get(y, 0), 0)
+                r["hi_cell_days"] = int(iy["hi_harm"].get(y, 0))
+                r["hi_modis"] = int(iy["hi_modis"].get(y, 0))
+                r["hi_raw"] = int(iy["hi_raw"].get(y, 0))
+            out["intensity_step"] = intensity.step_test(iy) if s0.year <= 2008 and e0.year >= 2017 else None
 
     # Locations: top cells, recurring hotspots, and (for big areas) regions.
     if len(sel):
@@ -560,7 +595,7 @@ def side_analytics(all_det: pd.DataFrame, area, start: date | None, end: date | 
         out.update(top_cells=[], recurring_hotspots=0, regions=[], cities=[])
 
     if harm_summary is not None:
-        out["harmonisation"] = harm_summary
+        out["harmonisation"] = {**harm_summary, "intensity": intensity.summary(), "intensity_step": out.get("intensity_step")}
 
     # Verdict against history (no dates: this year to date vs the same window before).
     if has_dates:
@@ -596,7 +631,7 @@ def comparison(a: dict, b: dict) -> dict:
         return None if not x else _r(100 * (y - x) / x, 1)
 
     keys = ["detections", "per_day", "per_1000km2", "per_1000km2_per_day", "total_frp", "mean_frp", "max_frp",
-            "active_days", "active_days_per_100", "cell_days", "high_intensity", "high_intensity_share"]
+            "active_days", "active_days_per_100", "cell_days", "high_intensity", "high_intensity_share", "high_cell_days"]
     diffs = {k: {"a": a["totals"].get(k, 0), "b": b["totals"].get(k, 0), "diff": _r(b["totals"].get(k, 0) - a["totals"].get(k, 0), 2),
                  "pct": pct(a["totals"].get(k, 0), b["totals"].get(k, 0))} for k in keys}
 
@@ -611,6 +646,8 @@ def comparison(a: dict, b: dict) -> dict:
     eras = {a["sensors"]["sensor_era"], b["sensors"]["sensor_era"]}
     if len(eras) > 1:
         warnings.append("The two sides fall on different sides of the 2012 VIIRS sensor start; raw counts are not directly comparable.")
+    if a["totals"].get("intensity_sensor") != b["totals"].get("intensity_sensor"):
+        warnings.append("Per-pixel intensity (mean, maximum, share of 50 MW+) comes from MODIS on one side and VIIRS on the other; compare total FRP and high-intensity fire cell-days, which are on the VIIRS scale.")
     if min(a["totals"]["detections"], b["totals"]["detections"]) < 30:
         warnings.append("Low sample (fewer than 30 detections on one side): interpret with caution.")
 

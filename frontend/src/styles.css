@@ -1803,3 +1803,6 @@ button.link { border: 0; background: none; padding: 0; color: var(--accent-stron
 .hx-loading.inline { justify-content: flex-start; padding: 0; font-size: 0.82rem; }
 .lg-tip { padding: 6px 8px; border-radius: 6px; background: rgba(34, 211, 238, 0.12); border: 1px solid rgba(34, 211, 238, 0.35); line-height: 1.35; }
 .lg-tip .lg-title { color: #67e8f9; }
+.hx-range { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+.hx-scale { align-self: flex-start; font-size: 0.7rem; color: #67e8f9; }
+.hx-scale.converted { color: #fcd34d; }

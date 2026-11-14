@@ -20,8 +20,7 @@ to any area the user picks:
 * From Feb 2012: the area's VIIRS fire cell-days, counted directly.
 
 Regions are the method's fixed boxes: Sardinia, Sicily, then North (lat >= 43.8),
-Centre (lat >= 41.8) and South. With these boxes the app reproduces the model's
-training counts (MODIS and VIIRS cell-days per region-year) to within 0.3%.
+Centre (lat >= 41.8) and South, exactly as in the technical dossier (v3.1).
 """
 
 from __future__ import annotations
@@ -39,6 +38,8 @@ from .data import GRID_DEG, MODIS, VIIRS
 log = logging.getLogger(__name__)
 
 PATH = os.path.join(os.path.dirname(__file__), "..", "..", "data", "harmonization", "ignis_harmonised_v31.json")
+LOCAL_PATH = os.path.join(os.path.dirname(__file__), "..", "..", "data", "harmonization", "local_calibration.json")
+LOCAL_END = pd.Timestamp("2025-12-31")  # overlap years used for the local factor (as in the calibration)
 JOIN = pd.Timestamp("2012-02-01")
 FIRST_YEAR = 2003  # 2000-2002 are Terra only and outside the model
 REGIONS = ["Centre", "North", "Sardinia", "Sicily", "South"]
@@ -46,8 +47,9 @@ REGIONS = ["Centre", "North", "Sardinia", "Sicily", "South"]
 
 def region_of(lon: np.ndarray, lat: np.ndarray) -> np.ndarray:
     r = np.where(lat >= 43.8, "North", np.where(lat >= 41.8, "Centre", "South")).astype(object)
-    r[(lon >= 8.0) & (lon <= 9.9) & (lat >= 38.8) & (lat <= 41.4)] = "Sardinia"
-    r[(lon >= 11.9) & (lon <= 15.65) & (lat >= 35.4) & (lat <= 38.35)] = "Sicily"
+    # The dossier's boxes (v3.1): Sardinia lat 38.85-41.35, lon 8.1-9.85; Sicily lat 36.5-38.3, lon 12.3-15.6.
+    r[(lon >= 8.1) & (lon <= 9.85) & (lat >= 38.85) & (lat <= 41.35)] = "Sardinia"
+    r[(lon >= 12.3) & (lon <= 15.6) & (lat >= 36.5) & (lat <= 38.3)] = "Sicily"
     return r
 
 
@@ -129,6 +131,64 @@ def join_rule(det: pd.DataFrame) -> pd.DataFrame:
     return det[(before & (det["sensor"] == MODIS)) | (~before & (det["sensor"] == VIIRS))]
 
 
+# --- Local calibration (data/harmonization/local_calibration.py) -------------------
+# A small area's VIIRS/MODIS ratio can differ from its region's. On the overlap
+# years the area's real VIIRS cell-days are compared with what the region's ratio
+# predicts from its MODIS cell-days; the factor f = (V + n0) / (E + n0) then
+# scales the area's pre-2012 conversion. n0 pulls f toward 1 when there are few fires.
+
+_region_overlap: dict = {}
+
+
+@lru_cache(maxsize=1)
+def local_settings() -> dict | None:
+    if not os.path.exists(LOCAL_PATH):
+        return None
+    with open(LOCAL_PATH, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _overlap(det: pd.DataFrame) -> pd.DataFrame:
+    """MODIS (per satellite) and VIIRS (S-NPP scale) fire cell-days per region, Feb 2012 - 2025."""
+    o = det[(det["date"] >= JOIN) & (det["date"] <= LOCAL_END)]
+    m = o[o["sensor"] == MODIS].drop_duplicates(["sat", "ci", "cj", "date"])
+    mr = pd.Series(region_of(m["lon"].to_numpy(), m["lat"].to_numpy())).value_counts()
+    v = o[o["sensor"] == VIIRS]
+    sat = v["sat"].astype(str).str.upper()
+    snpp = v[sat.isin(SNPP)].drop_duplicates(["ci", "cj", "date"])
+    gap = v[sat.isin(NOAA20) & ~v["date"].isin(_snpp_days)].drop_duplicates(["ci", "cj", "date"])
+    vr = pd.concat([
+        pd.Series(1.0, index=region_of(snpp["lon"].to_numpy(), snpp["lat"].to_numpy())),
+        pd.Series(N20_FACTOR, index=region_of(gap["lon"].to_numpy(), gap["lat"].to_numpy())),
+    ]).groupby(level=0).sum()
+    return pd.DataFrame({"M": mr, "V": vr}).fillna(0)
+
+
+def set_region_overlap(det: pd.DataFrame) -> None:
+    """Region totals on the overlap years; called once at startup (after set_snpp_days)."""
+    _region_overlap["table"] = _overlap(det)
+
+
+def local_factor(det: pd.DataFrame) -> dict | None:
+    """The area's local factor, or None when the calibration isn't available."""
+    cfg = local_settings()
+    reg = _region_overlap.get("table")
+    if cfg is None or reg is None:
+        return None
+    a = _overlap(det)
+    ratio = (reg["V"] / reg["M"]).replace([np.inf], np.nan)
+    expected = float((a["M"] * ratio.reindex(a.index)).fillna(0).sum())
+    observed = float(a["V"].sum())
+    n0 = cfg["n0"]
+    return {
+        "f": round((observed + n0) / (expected + n0), 3),
+        "viirs": round(observed),
+        "expected": round(expected),
+        "n0": n0,
+        "results": cfg["results"],
+    }
+
+
 def monthly(det: pd.DataFrame, whole_italy: bool, end: pd.Timestamp) -> pd.DataFrame:
     """Harmonised fire cell-days per month for the detections of one area.
 
@@ -182,6 +242,10 @@ def monthly(det: pd.DataFrame, whole_italy: bool, end: pd.Timestamp) -> pd.DataF
             conv += add["v"].to_numpy()
             lo += add["lo"].to_numpy()
             hi += add["hi"].to_numpy()
+        # Local calibration: scale the regional conversion by this area's own factor.
+        lf = local_factor(det)
+        if lf:
+            conv, lo, hi = conv * lf["f"], lo * lf["f"], hi * lf["f"]
 
     obs = _viirs_observed(det).reindex(key, fill_value=0).to_numpy().astype(float)
 
@@ -193,14 +257,29 @@ def monthly(det: pd.DataFrame, whole_italy: bool, end: pd.Timestamp) -> pd.DataF
     return out
 
 
-def reliability(whole_italy: bool, region_shares: dict) -> dict:
+def reliability(whole_italy: bool, region_shares: dict, local: dict | None = None) -> dict:
     """Reliability tiers from the methods document, for this area."""
     if whole_italy:
         return {
             "tier": "Calibrated",
             "yearly": "High",
             "monthly": "Medium (80% band before 2012)",
-            "note": "Italy series straight from the model (calibrated on 2012–2025, tested on held-out years: ~5% yearly, ~21% monthly error).",
+            "note": "Italy series straight from the model (calibrated on 2012–2025, tested on held-out years: 2.8% yearly, 15.7% monthly error).",
+        }
+    if local and local["viirs"] >= 100:
+        r = local["results"]
+        small, mid = r["0.25deg"]["yearly_error"], r["0.5deg"]["yearly_error"]
+        return {
+            "tier": "Calibrated for this area",
+            "yearly": "Medium",
+            "monthly": "Low",
+            "local_factor": local["f"],
+            "note": (
+                f"Before 2012 this area uses its region's conversion × a local factor of {local['f']:.2f}, measured on its own "
+                f"2012–2025 fires ({local['viirs']:,} VIIRS fire cell-days vs {local['expected']:,} expected from the region). "
+                f"On held-out years this cut the yearly error for ~600 km² areas from {small['region'] * 100:.0f}% to "
+                f"{small[str(local['n0'])] * 100:.0f}%, and for ~2,400 km² areas from {mid['region'] * 100:.0f}% to {mid[str(local['n0'])] * 100:.0f}%."
+            ),
         }
     main = max(region_shares, key=region_shares.get) if region_shares else None
     strong = main in ("South", "Sicily")
@@ -240,7 +319,7 @@ def summary(det: pd.DataFrame, series: pd.DataFrame, whole_italy: bool) -> dict:
     years = yearly_band(series)
 
     def step(col):
-        a = years.loc[2008:2011, col].mean() if len(years.loc[2008:2011]) else np.nan
+        a = years.loc[2008:2012, col].mean() if len(years.loc[2008:2012]) else np.nan  # the dossier's window
         b = years.loc[2013:2017, col].mean() if len(years.loc[2013:2017]) else np.nan
         return round(float(b / a), 2) if a and np.isfinite(a) and a > 0 and np.isfinite(b) else None
 
@@ -252,9 +331,9 @@ def summary(det: pd.DataFrame, series: pd.DataFrame, whole_italy: bool) -> dict:
         "first_year": FIRST_YEAR,
         "whole_italy": whole_italy,
         "regions": shares,
-        "reliability": _sparse(reliability(whole_italy, shares), years),
+        "reliability": _sparse(reliability(whole_italy, shares, None if whole_italy else local_factor(det)), years),
         "step": {
-            "label": "2013–2017 vs 2008–2011, fire cell-days per year",
+            "label": "2013–2017 vs 2008–2012, fire cell-days per year",
             "splice": step("splice"),
             "harmonised": step("value"),
             "modis_only": step("modis"),

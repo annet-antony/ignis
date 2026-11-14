@@ -169,10 +169,19 @@ function HexCard({ p, pick, k, onRemove }) {
         <div className="hx-card-body">
           <BurnGauge share={p.burnt_share} k={k} />
           <div className="hx-card-facts">
-            <div className="hx-big">{num(p.burnt_km2, 2)} km²</div>
+            <div className="hx-big">
+              {num(p.burnt_km2, 2)} km²
+              {p.burnt_band && <small className="hx-range"> ({num(p.burnt_band[0], 2)}–{num(p.burnt_band[1], 2)})</small>}
+            </div>
             <div className="hx-sub">
               burnt footprint · {num(p.burnt_km2 * 100)} ha · {pct(p.burnt_share)} of the cell
             </div>
+            {p.burnt_source && p.burnt_source !== 'none' && (
+              <div className={`hx-scale ${p.burnt_band ? 'converted' : ''}`}>
+                VIIRS scale · {p.burnt_source}
+                {p.burnt_ratio && <> (MODIS footprint × {p.burnt_ratio.k}, {p.burnt_ratio.region})</>}
+              </div>
+            )}
             <div className="hx-badges">
               <span className={`hx-badge ${f.detections ? '' : 'quiet'}`}>{f.behaviour ?? 'No fires in this period'}</span>
               {p.landslide && <span className={`hx-badge ls-${p.landslide.level.toLowerCase()}`}>Landslide risk: {p.landslide.level}</span>}
@@ -398,7 +407,9 @@ export default function HexCompareDialog({ picks, result, loading, error, onRemo
 
         <footer className="hx-footer">
           <p className="hx-note">
-            Burnt footprint: active-fire pixels (VIIRS 375 m, MODIS ~1 km) inside the cell, an estimate rather than a mapped scar.
+            Burnt footprint on the VIIRS scale, like the harmonised record: from Feb 2012 the VIIRS 375 m fire pixels inside the
+            cell; before that the MODIS ~1 km footprint × the region's VIIRS/MODIS ratio (measured 2013–2025, range in brackets).
+            An estimate, not a mapped scar.
             Terrain: Copernicus DEM GLO-30 · Land cover: ESA WorldCover 2021 · People: WorldPop 2020.
           </p>
           <div className="hx-actions">

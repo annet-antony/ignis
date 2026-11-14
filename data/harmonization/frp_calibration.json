@@ -1,0 +1,52 @@
+{
+ "method": "IGNIS intensity harmonisation: per-region VIIRS/MODIS total-FRP ratio and a quantile-matched MODIS threshold for high-intensity fire cell-days",
+ "train_years": "Feb 2012-2018",
+ "test_years": "2019-2025",
+ "total_frp_ratio": {
+  "North": {
+   "k": 1.329,
+   "p10": 1.127,
+   "p90": 1.864
+  },
+  "Centre": {
+   "k": 0.932,
+   "p10": 0.734,
+   "p90": 1.272
+  },
+  "South": {
+   "k": 1.073,
+   "p10": 0.921,
+   "p90": 1.484
+  },
+  "Sardinia": {
+   "k": 0.637,
+   "p10": 0.532,
+   "p90": 1.405
+  },
+  "Sicily": {
+   "k": 1.043,
+   "p10": 0.849,
+   "p90": 1.255
+  }
+ },
+ "total_frp_ratio_italy": 1.025,
+ "high_cell_day_mw_viirs": 100.0,
+ "high_cell_day_mw_modis": 130.5,
+ "validation": {
+  "total_frp_yearly_italy_error": 0.112,
+  "total_frp_region_year_median_error": 0.164,
+  "high_cell_days_yearly_italy_error": 0.104
+ },
+ "step_test_2013_17_vs_2008_12": {
+  "total_frp": {
+   "splice": 0.91,
+   "harmonised": 0.9,
+   "modis_only": 0.81
+  },
+  "high_cell_days": {
+   "splice": 0.66,
+   "harmonised": 0.87,
+   "modis_only": 0.79
+  }
+ }
+}

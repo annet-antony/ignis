@@ -1,0 +1,31 @@
+{
+ "method": "area factor f = (V + n0) / (E + n0) on Feb 2012-2025, applied on top of the region's conversion",
+ "n0": 30,
+ "test": "leave-one-year-out 2013-2025, square test areas with >= 5 MODIS cell-days a year; error = sum|pred - actual| / sum actual (yearly)",
+ "results": {
+  "0.25deg": {
+   "areas": 164,
+   "area_km2": 590,
+   "yearly_error": {
+    "region": 0.39,
+    "0": 0.299,
+    "10": 0.299,
+    "30": 0.299,
+    "100": 0.302,
+    "300": 0.314
+   }
+  },
+  "0.5deg": {
+   "areas": 108,
+   "area_km2": 2359,
+   "yearly_error": {
+    "region": 0.318,
+    "0": 0.244,
+    "10": 0.243,
+    "30": 0.242,
+    "100": 0.242,
+    "300": 0.245
+   }
+  }
+ }
+}

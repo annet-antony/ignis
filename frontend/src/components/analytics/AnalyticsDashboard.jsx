@@ -194,16 +194,16 @@ export default function AnalyticsDashboard({ caseId, data, labels, loading, erro
         {single ? (
           <div className="kpi-grid">
             <Card label="Fire detections" value={fmt(a.totals.detections)} hint={a.days > 1 ? `${fmt(a.totals.per_day, 1)} per day` : null} />
-            <Card label="Total FRP (MW)" value={fmt(a.totals.total_frp)} />
-            <Card label="Average FRP (MW)" value={fmt(a.totals.mean_frp, 1)} hint="per detection" />
+            <Card label="Total FRP (MW)" value={fmt(a.totals.total_frp)} hint="VIIRS scale" />
+            <Card label="Average FRP (MW)" value={fmt(a.totals.mean_frp, 1)} hint={`per ${a.totals.intensity_sensor ?? ''} detection`} />
             {!oneDay && <Card label="Active fire days" value={fmt(a.totals.active_days)} hint={`${fmt(a.totals.active_day_share, 1)}% of ${fmt(a.days)} days`} />}
             {longView ? (
               <Card label="Peak fire year" value={a.peak_year ?? '—'} hint={a.peak_month ? `Peak month: ${MONTHS[a.peak_month - 1]}` : null} />
             ) : !oneDay ? (
               <Card label="Peak fire day" value={a.totals.peak_day ? fmtDay(a.totals.peak_day.date) : '—'} hint={a.totals.peak_day ? `${fmt(a.totals.peak_day.detections)} detections` : null} />
             ) : null}
-            <Card label="Maximum FRP (MW)" value={fmt(a.totals.max_frp, 1)} hint={a.totals.max_frp_place ? `${a.totals.max_frp_place.name}${oneDay ? '' : `, ${fmtDay(a.totals.max_frp_place.date)}`}` : null} />
-            <Card label="High-intensity" value={fmt(a.totals.high_intensity)} hint={`≥ 50 MW · ${fmt(a.totals.high_intensity_share, 1)}%`} />
+            <Card label={`Maximum FRP (MW, ${a.totals.intensity_sensor ?? ''})`} value={fmt(a.totals.max_frp, 1)} hint={a.totals.max_frp_place ? `${a.totals.max_frp_place.name}${oneDay ? '' : `, ${fmtDay(a.totals.max_frp_place.date)}`}` : null} />
+            <Card label="High-intensity fire cell-days" value={fmt(a.totals.high_cell_days)} hint="≥ 100 MW per 5 km cell-day, VIIRS scale" />
             {caseId === 2 ? (
               <Card label="Most affected region" value={a.regions[0]?.name ?? '—'} hint={a.regions[0] ? `${fmt(a.regions[0].detections)} detections` : null} />
             ) : (
@@ -219,10 +219,10 @@ export default function AnalyticsDashboard({ caseId, data, labels, loading, erro
             <PairCard label="Fire detections" a={a.totals.detections} b={b.totals.detections} pct={d.detections?.pct} />
             {(a.days > 1 || b.days > 1) && <PairCard label="Detections per day" a={a.totals.per_day} b={b.totals.per_day} d={1} pct={d.per_day?.pct} />}
             <PairCard label="Total FRP (MW)" a={a.totals.total_frp} b={b.totals.total_frp} pct={d.total_frp?.pct} />
-            <PairCard label="Average FRP (MW)" a={a.totals.mean_frp} b={b.totals.mean_frp} d={1} pct={d.mean_frp?.pct} />
+            <PairCard label={a.totals.intensity_sensor === b.totals.intensity_sensor ? `Average FRP (MW, ${a.totals.intensity_sensor})` : 'Average FRP (MW; A and B from different sensors)'} a={a.totals.mean_frp} b={b.totals.mean_frp} d={1} pct={a.totals.intensity_sensor === b.totals.intensity_sensor ? d.mean_frp?.pct : null} />
             <PairCard label="Maximum FRP (MW)" a={a.totals.max_frp} b={b.totals.max_frp} d={1} pct={d.max_frp?.pct} />
             {a.days > 1 && <PairCard label="Active days per 100" a={a.totals.active_days_per_100} b={b.totals.active_days_per_100} d={1} pct={d.active_days_per_100?.pct} />}
-            <PairCard label="High-intensity (≥ 50 MW)" a={a.totals.high_intensity} b={b.totals.high_intensity} pct={d.high_intensity?.pct} />
+            <PairCard label="High-intensity fire cell-days (VIIRS scale)" a={a.totals.high_cell_days} b={b.totals.high_cell_days} pct={d.high_cell_days?.pct} />
             {a.whole_history && <PairCard label="Peak fire year" a={a.peak_year} b={b.peak_year} />}
             {!a.whole_history && a.days > 1 && (
               <div className="kpi">
@@ -262,6 +262,32 @@ export default function AnalyticsDashboard({ caseId, data, labels, loading, erro
                         { name: 'Fire cell-days', color: COLOR_A, values: a.yearly.map((r) => r.cell_days) },
                         { name: 'Detections', color: '#64748b', dashed: true, values: a.yearly.map((r) => r.detections) },
                       ]}
+              />
+            </Panel>
+          )}
+          {!cmp && harm && a.yearly?.[0]?.hi_cell_days !== undefined && (
+            <Panel title="High-intensity fire cell-days per year (≥ 100 MW, VIIRS scale)" wide>
+              <LineChart
+                labels={yrs(a).map((r) => r.year)}
+                markers={yrs(a).some((r) => r.year === 2012) ? [{ index: yrs(a).findIndex((r) => r.year === 2012), label: 'VIIRS observed →' }] : []}
+                series={[
+                  { name: 'Harmonised', color: '#dc2626', values: yrs(a).map((r) => r.hi_cell_days) },
+                  { name: 'MODIS only (one sensor)', color: '#0d9488', dashed: true, values: yrs(a).map((r) => r.hi_modis) },
+                  { name: 'Straight splice (raw)', color: '#94a3b8', dashed: true, values: yrs(a).map((r) => r.hi_raw) },
+                ]}
+              />
+            </Panel>
+          )}
+          {!cmp && harm && a.yearly?.[0]?.frp_modis !== undefined && (
+            <Panel title="Total fire radiative power per year (MW, VIIRS scale)" wide>
+              <LineChart
+                labels={yrs(a).map((r) => r.year)}
+                markers={yrs(a).some((r) => r.year === 2012) ? [{ index: yrs(a).findIndex((r) => r.year === 2012), label: 'VIIRS observed →' }] : []}
+                series={[
+                  { name: 'Harmonised', color: '#ea580c', values: yrs(a).map((r) => r.total_frp) },
+                  { name: 'MODIS only (scaled)', color: '#0d9488', dashed: true, values: yrs(a).map((r) => r.frp_modis) },
+                  { name: 'Straight splice (raw)', color: '#94a3b8', dashed: true, values: yrs(a).map((r) => r.frp_raw) },
+                ]}
               />
             </Panel>
           )}
@@ -313,7 +339,7 @@ export default function AnalyticsDashboard({ caseId, data, labels, loading, erro
             </Panel>
           )}
           {(oneDay || caseId === 2) && (
-            <Panel title="Fire intensity (FRP per detection, MW)" note={`${cmp ? '' : `${fmt(a.totals.high_intensity)} high-intensity detections (≥ 50 MW). `}FRP is radiative power, not a direct measure of severity.`}>
+            <Panel title={`Fire intensity (FRP per ${cmp ? '' : `${a.totals.intensity_sensor} `}detection, MW)`} note={`${cmp ? '' : `${fmt(a.totals.high_intensity)} detections of 50 MW or more. `}Per-pixel FRP depends on the sensor, so each period uses one: VIIRS from Feb 2012, MODIS before.`}>
               <BarChart labels={a.frp_bins.labels} series={sides.map(([k, s]) => ({ name: k || 'Detections', color: sideColor(k), values: s.frp_bins.counts }))} showValues />
             </Panel>
           )}

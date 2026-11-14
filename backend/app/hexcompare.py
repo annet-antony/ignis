@@ -5,10 +5,12 @@ For each hexagon (a polygon in lon/lat) and the selected period:
 - Fire activity: detections, fire radiative power (total, mean, peak), active
   days, longest run of consecutive fire days, night share, sensors, fire types,
   and a plain behaviour label (single-day flare-up, persistent, intermittent).
-- Burnt-area estimate: the union of active-fire pixel footprints (VIIRS 375 m,
-  MODIS ~1 km) inside the hexagon. Active-fire pixels flag where fire was seen,
-  not the exact scar, so this is an estimate (usually an upper bound for small
-  fires and a lower bound where clouds hid the fire).
+- Burnt-area estimate on the VIIRS scale, following the harmonisation's join
+  rule: from Feb 2012 the union of VIIRS 375 m fire-pixel footprints inside the
+  hexagon; before that the MODIS (~1 km) footprint converted with the region's
+  VIIRS/MODIS footprint ratio, measured on 2013-2025 when both flew (with its
+  10-90% range). Active-fire pixels flag where fire was seen, not the exact
+  scar, so this is an estimate.
 - Fire history: in how many years since 2001 the hexagon had fires (recurrence).
 - Terrain (Copernicus DEM GLO-30): elevation, slope, share of steep ground,
   and a post-fire landslide flag where burnt land meets steep slopes.
@@ -41,6 +43,8 @@ from .burnscar import STEEP_DEG, _place_name, dem, slope_deg
 from .data import MODIS, VIIRS
 from .firetype import INDUSTRIAL, TYPES
 from .geo import PolygonArea
+from . import intensity
+from .harmonised import JOIN, join_rule, region_of
 
 log = logging.getLogger(__name__)
 
@@ -49,6 +53,18 @@ PIX_KM2 = 0.375 * 0.375
 DEM_STEP_DEG = 1 / 3600  # full 30 m terrain grid (coarser grids flatten slopes)
 DEM_MAX_PX = 360
 FIRST_YEAR = 2001
+
+# VIIRS / MODIS active-fire footprint ratio per region: summed yearly footprints
+# 2013-2025 (both sensors flying, industrial sources excluded), with the 10th and
+# 90th percentiles of the yearly ratios. MODIS pixels are ~1 km, VIIRS 375 m, so
+# the same fires leave a MODIS footprint about twice as large.
+FOOTPRINT_RATIO = {
+    "North": (0.43, 0.35, 0.50),
+    "Centre": (0.44, 0.38, 0.50),
+    "South": (0.52, 0.50, 0.56),
+    "Sardinia": (0.40, 0.35, 0.47),
+    "Sicily": (0.48, 0.44, 0.60),
+}
 
 _cache: dict = {}  # one entry per hexagon and period
 _lock = threading.Lock()
@@ -62,7 +78,7 @@ def _area_km2(coords) -> float:
 
 
 def _footprint_km2(sel: pd.DataFrame, poly: PolygonArea, lat0: float) -> float:
-    """Area of the union of fire-pixel footprints inside the polygon."""
+    """Area of the union of fire-pixel footprints inside the polygon (VIIRS 1 pixel, MODIS 3 x 3)."""
     if not len(sel):
         return 0.0
     dlon = PIX_DEG / max(math.cos(math.radians(lat0)), 0.2)
@@ -77,6 +93,32 @@ def _footprint_km2(sel: pd.DataFrame, poly: PolygonArea, lat0: float) -> float:
     u = np.unique(np.concatenate(cells), axis=0)
     cx, cy = (u[:, 0] + 0.5) * dlon, (u[:, 1] + 0.5) * PIX_DEG
     return float(poly.contains(cx, cy).sum() * PIX_KM2)
+
+
+def _burnt(sel: pd.DataFrame, poly: PolygonArea, lon: float, lat: float, area: float) -> dict:
+    """Burnt footprint on the VIIRS scale (see the module notes)."""
+    after = sel["date"] >= JOIN
+    observed = _footprint_km2(sel[after & (sel["sensor"] == VIIRS)], poly, lat)
+    modis_before = _footprint_km2(sel[~after & (sel["sensor"] == MODIS)], poly, lat)
+    region = str(region_of(np.array([lon]), np.array([lat]))[0])
+    k, k_lo, k_hi = FOOTPRINT_RATIO[region]
+    km2 = min(observed + modis_before * k, area)
+    lo = min(observed + modis_before * k_lo, area)
+    hi = min(observed + modis_before * k_hi, area)
+    source = (
+        "none" if not km2
+        else "VIIRS observed" if not modis_before
+        else "converted from MODIS" if not observed
+        else "VIIRS observed + converted from MODIS"
+    )
+    return {
+        "km2": km2,
+        "lo": round(lo, 2),
+        "hi": round(hi, 2),
+        "source": source,
+        "converted": bool(modis_before),
+        "ratio": {"region": region, "k": k, "lo": k_lo, "hi": k_hi} if modis_before else None,
+    }
 
 
 def _longest_run(days: np.ndarray) -> int:
@@ -106,7 +148,9 @@ def _fire(sel: pd.DataFrame, start: date, end: date) -> dict:
         behaviour = "Persistent multi-day fire"
     else:
         behaviour = "Intermittent burning"
-    frp = sel["frp"].to_numpy()
+    one = intensity.one_sensor(sel, start)  # per-pixel FRP: VIIRS from Feb 2012, MODIS before
+    frp = one["frp"].to_numpy() if len(one) else sel["frp"].to_numpy()
+    total_frp = float(intensity.harmonised_frp(sel).sum()) if intensity.calibration() else float(sel["frp"].sum())
     night = (~sel["day"].astype(bool)).to_numpy() if "day" in sel else np.zeros(n, bool)
     types = sel["ftype"].value_counts()
     return {
@@ -120,7 +164,8 @@ def _fire(sel: pd.DataFrame, start: date, end: date) -> dict:
         "peak_day": (start + timedelta(days=peak)).isoformat(),
         "peak_day_detections": int(daily[peak]),
         "behaviour": behaviour,
-        "frp_total": round(float(frp.sum()), 1),
+        "frp_total": round(total_frp, 1),  # VIIRS scale
+        "intensity_sensor": intensity.sensor_name(intensity.sensor_for(start)),
         "frp_mean": round(float(frp.mean()), 1),
         "frp_max": round(float(frp.max()), 1),
         "frp_p90": round(float(np.percentile(frp, 90)), 1),
@@ -140,7 +185,7 @@ def _history(store, poly: PolygonArea, bounds) -> dict:
     det = store.detections
     w, s, e, n = bounds
     near = det[(det["lon"] >= w) & (det["lon"] <= e) & (det["lat"] >= s) & (det["lat"] <= n)]
-    near = near[(near["ftype"] != INDUSTRIAL) & (near["date"].dt.year >= FIRST_YEAR)]
+    near = join_rule(near[(near["ftype"] != INDUSTRIAL) & (near["date"].dt.year >= FIRST_YEAR)])
     inside = near[poly.contains(near["lon"].to_numpy(), near["lat"].to_numpy())]
     last_year = int(det["date"].max().year)
     per_year = inside.groupby(inside["date"].dt.year).size()
@@ -233,9 +278,10 @@ def _profile(store, coords, start: date, end: date, quick: bool = False) -> dict
     poly = PolygonArea(type="polygon", coords=[tuple(c) for c in coords])
     w, s, e, n = poly.bounds
     lon, lat = (w + e) / 2, (s + n) / 2
-    sel = store.detections_in(poly.contains, start.isoformat(), end.isoformat())
+    sel = join_rule(store.detections_in(poly.contains, start.isoformat(), end.isoformat()))
     area = _area_km2(poly.coords)
-    burnt = min(_footprint_km2(sel, poly, lat), area)
+    b = _burnt(sel, poly, lon, lat, area)
+    burnt = b["km2"]
     fire = _fire(sel, start, end)
     with ThreadPoolExecutor(max_workers=3) as ex:  # the remote reads at once
         f_place = None if quick else ex.submit(_place_name, lon, lat)
@@ -251,6 +297,9 @@ def _profile(store, coords, start: date, end: date, quick: bool = False) -> dict
         "area_km2": round(area, 2),
         "burnt_km2": round(burnt, 2),
         "burnt_share": round(burnt / area, 3) if area else 0,
+        "burnt_band": [b["lo"], b["hi"]] if b["converted"] else None,
+        "burnt_source": b["source"],
+        "burnt_ratio": b["ratio"],
         "fire": fire,
         "history": hist,
         "complete": not quick,
@@ -280,9 +329,16 @@ def _insights(p: list[dict]) -> list[str]:
     a, b = p
     out = []
     fa, fb = a["fire"], b["fire"]
+    if a["burnt_source"] != b["burnt_source"] and "none" not in (a["burnt_source"], b["burnt_source"]):
+        out.append(
+            f"The footprints come from different sensor eras (hexagon 1: {a['burnt_source']}; hexagon 2: {b['burnt_source']}). "
+            "Both are on the VIIRS scale, but the converted one carries a wider range."
+        )
     if a["burnt_km2"] or b["burnt_km2"]:
         big, small, bi = (a, b, 1) if a["burnt_km2"] >= b["burnt_km2"] else (b, a, 2)
-        if small["burnt_km2"]:
+        if small["burnt_km2"] and big["burnt_km2"] < 1.15 * small["burnt_km2"]:
+            out.append(f"Both hexagons have a similar fire footprint (about {big['burnt_km2']} km²).")
+        elif small["burnt_km2"]:
             out.append(f"Hexagon {bi} has the larger fire footprint: {big['burnt_km2']} km² vs {small['burnt_km2']} km² ({_ratio(big['burnt_km2'], small['burnt_km2'])}).")
         else:
             out.append(f"Only hexagon {bi} burned in this period ({big['burnt_km2']} km² fire footprint).")

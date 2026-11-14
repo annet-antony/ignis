@@ -33,6 +33,7 @@ async def lifespan(_: FastAPI):
     global store
     store = FireStore.load()
     harmonised.set_snpp_days(store.detections)
+    harmonised.set_region_overlap(store.detections)  # local calibration for small areas
     landcover.ensure_population()  # one-time background download
     # Where Italy has burned before (0.1 degree cells, plus neighbours): live
     # detections outside it (North Africa, the sea) are dropped.
@@ -187,7 +188,9 @@ def detections(q: AreaQuery, _: str = Depends(current_role)):
     the client can slice "everything up to the slider" with a binary search.
     Columns are parallel arrays to keep the payload small.
     """
-    sel = store.detections_in(q.area.contains, q.start.isoformat(), q.end.isoformat())
+    # One record, as in the harmonised analytics: MODIS before Feb 2012, VIIRS
+    # after, so the same fire isn't drawn (and summed into hexagons) twice.
+    sel = harmonised.join_rule(store.detections_in(q.area.contains, q.start.isoformat(), q.end.isoformat()))
     truncated = len(sel) > MAX_POINTS
     if truncated:  # keep the strongest fires; they matter most on the map
         sel = sel.nlargest(MAX_POINTS, "frp")
@@ -296,6 +299,7 @@ def analytics(q: AnalyticsQuery, _: str = Depends(current_role)):
         inside = side.area.contains if side.area else (lambda lon, lat: np.ones(len(lon), dtype=bool))
         all_det = store.detections_in(inside, data_start.isoformat(), data_end.isoformat())
         harm = harm_summary = None
+        full_det = all_det  # before the join rule: MODIS after 2012 is the one-sensor intensity reference
         if viirs_only:
             all_det = all_det[all_det["sensor"] == VIIRS]
         else:
@@ -303,7 +307,7 @@ def analytics(q: AnalyticsQuery, _: str = Depends(current_role)):
             harm = harmonised.monthly(all_det, side.area is None, pd.Timestamp(data_end))
             harm_summary = harmonised.summary(all_det, harm, side.area is None)
             all_det = harmonised.join_rule(all_det)
-        out = side_analytics(all_det, side.area, side.start, side.end, data_start, data_end, harm, harm_summary)
+        out = side_analytics(all_det, side.area, side.start, side.end, data_start, data_end, harm, harm_summary, None if viirs_only else full_det)
         if viirs_only:
             out["sensors"]["sensor_era"] = "VIIRS only"
         return out
