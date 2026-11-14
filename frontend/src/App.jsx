@@ -6,6 +6,13 @@ import ComingSoon from './pages/ComingSoon.jsx'
 
 // The 3D map pulls in deck.gl + MapLibre (~1.5 MB), so load it only when needed.
 const ScientistMap = lazy(() => import('./pages/ScientistMap.jsx'))
+const ResponderMap = lazy(() => import('./pages/ResponderMap.jsx'))
+
+const responder = (
+  <Suspense fallback={<div className="page-loading">Loading map…</div>}>
+    <ResponderMap />
+  </Suspense>
+)
 
 function RequireRole({ role, children }) {
   const { session } = useAuth()
@@ -30,9 +37,16 @@ export default function App() {
           </RequireRole>
         }
       />
-      <Route path="/farmer" element={<RequireRole role="farmer"><ComingSoon /></RequireRole>} />
-      <Route path="/land-manager" element={<RequireRole role="land_manager"><ComingSoon /></RequireRole>} />
-      <Route path="/fire-responder" element={<RequireRole role="fire_responder"><ComingSoon /></RequireRole>} />
+      <Route
+        path="/farmer"
+        element={
+          <RequireRole role="farmer">
+            <ComingSoon />
+          </RequireRole>
+        }
+      />
+      <Route path="/land-manager" element={<RequireRole role="land_manager">{responder}</RequireRole>} />
+      <Route path="/fire-responder" element={<RequireRole role="fire_responder">{responder}</RequireRole>} />
       <Route path="*" element={<Navigate to={home} replace />} />
     </Routes>
   )

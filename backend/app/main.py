@@ -2,27 +2,29 @@ from __future__ import annotations
 
 import logging
 import math
+import os
 import secrets
 from contextlib import asynccontextmanager
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from typing import Literal
 
 import numpy as np
 import pandas as pd
 from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, model_validator
+from pydantic import BaseModel, Field, model_validator
 
 from .areas import AREAS, DEFAULT_AREA
 from .data import GRID_DEG, MODIS, VIIRS, FireStore
 from .geo import Area
 from .analytics import comparison, side_analytics
 from .wind import MAX_DAYS as MAX_WIND_DAYS, WindError, wind_grid
-from . import firetype, harmonised
+from . import firetype, harmonised, landcover, live, risk
 
 logging.basicConfig(level=logging.INFO)
 
 store: FireStore | None = None
+land_cells: set[tuple[int, int]] = set()
 
 
 @asynccontextmanager
@@ -30,6 +32,13 @@ async def lifespan(_: FastAPI):
     global store
     store = FireStore.load()
     harmonised.set_snpp_days(store.detections)
+    landcover.ensure_population()  # one-time background download
+    # Where Italy has burned before (0.1 degree cells, plus neighbours): live
+    # detections outside it (North Africa, the sea) are dropped.
+    ci = np.floor(store.cell_days["lat"].to_numpy() / 0.1).astype(int)
+    cj = np.floor(store.cell_days["lon"].to_numpy() / 0.1).astype(int)
+    known = set(zip(ci.tolist(), cj.tolist()))
+    land_cells.update((a + da, b + db) for a, b in known for da in (-1, 0, 1) for db in (-1, 0, 1))
     yield
 
 
@@ -117,21 +126,22 @@ def public_summary():
 @app.get("/api/meta")
 def meta(_: str = Depends(current_role)):
     cd = store.cell_days
-    det = store.detections
     return {
         "start": cd["date"].min().date().isoformat(),
         "end": cd["date"].max().date().isoformat(),
         "grid_deg": GRID_DEG,
         "raw_detections": store.raw_counts,
-        "harmonized_detections": len(det),
+        "harmonized_detections": len(store.detections),
         "cell_days": len(cd),
         "areas": AREAS,
         "default_area": DEFAULT_AREA,
-        "viirs_start": det.loc[det["sensor"] == VIIRS, "date"].min().date().isoformat(),
+        "viirs_start": _viirs_start().isoformat(),
         "fire_types": firetype.TYPES,
         "fire_type_rules": firetype.RULES,
         "fire_type_summary": store.fire_types,
     }
+
+
 
 
 class AreaQuery(BaseModel):
@@ -296,3 +306,93 @@ def wind(q: AreaQuery, _: str = Depends(current_role)):
         return wind_grid(q.area.bounds, q.start.isoformat(), q.end.isoformat())
     except WindError as exc:
         raise HTTPException(502, str(exc)) from exc
+
+
+# --- Fire responder: risk forecast, what-if and exposure -----------------------------
+
+
+class RiskQuery(BaseModel):
+    area: Area
+
+
+class ScenarioIn(BaseModel):
+    temp: float = Field(0, ge=-10, le=12)
+    rh: float = Field(0, ge=-50, le=50)
+    wind: float = Field(1, ge=0.2, le=3)
+    dry: bool = False
+    rain: list[float] = Field(default_factory=lambda: [0.0] * risk.HORIZON, max_length=risk.HORIZON)
+    ignitions: float = Field(1, ge=0.2, le=3)
+
+
+class SimulateQuery(RiskQuery):
+    scenario: ScenarioIn
+
+
+@app.post("/api/risk")
+def fire_risk(q: RiskQuery, _: str = Depends(current_role)):
+    """Seven-day fire-risk outlook for an area, with the model's skill and the inputs."""
+    try:
+        return risk.risk_report(risk.get_context(q.area, store))
+    except risk.RiskError as exc:
+        raise HTTPException(502, str(exc)) from exc
+
+
+@app.post("/api/risk/simulate")
+def fire_risk_simulate(q: SimulateQuery, _: str = Depends(current_role)):
+    """The same outlook under a what-if scenario (weather changes, rain, ignition pressure)."""
+    try:
+        ctx = risk.get_context(q.area, store)
+        return risk.forecast(ctx, risk.Scenario(**q.scenario.model_dump()))
+    except risk.RiskError as exc:
+        raise HTTPException(502, str(exc)) from exc
+
+
+@app.post("/api/land")
+def land(q: RiskQuery, _: str = Depends(current_role)):
+    """AI land cover (trees, vegetation, buildings) and population exposure for an area."""
+    try:
+        return landcover.land_report(q.area)
+    except landcover.LandError as exc:
+        raise HTTPException(502, str(exc)) from exc
+
+
+class LiveQuery(BaseModel):
+    area: Area | None = None
+
+
+@app.post("/api/live/fires")
+def live_fires(q: LiveQuery, _: str = Depends(current_role)):
+    """NASA FIRMS near-real-time detections (last 48 h) in the area, grouped into incidents."""
+    in_italy = lambda lon, lat: (math.floor(lat / 0.1), math.floor(lon / 0.1)) in land_cells  # noqa: E731
+    out = live.live_fires(q.area, in_italy)
+    return out
+
+
+class SpreadQuery(BaseModel):
+    ignitions: list[tuple[float, float]] = Field(min_length=1, max_length=400)  # [lon, lat]
+    start: datetime | None = None  # when the fire was seen; defaults to now
+    hours_ahead: int = Field(6, ge=1, le=12)
+    wind_speed: float | None = Field(None, ge=0, le=150)  # km/h, overrides the forecast
+    wind_dir: float | None = Field(None, ge=0, le=360)  # degrees the wind blows from
+    dryness: float = Field(0, ge=-6, le=6)  # fuel moisture change, percentage points drier
+
+
+@app.post("/api/live/spread")
+def live_spread(q: SpreadQuery, _: str = Depends(current_role)):
+    """Where a fire could spread over the next hours, and what it threatens."""
+    now = datetime.now(timezone.utc)
+    start = (q.start or now).astimezone(timezone.utc).replace(minute=0, second=0, microsecond=0)
+    start = min(start, now.replace(minute=0, second=0, microsecond=0))
+    since = max(0, math.ceil((now - start).total_seconds() / 3600))
+    stale = since > 12
+    if stale:  # an old detection: treat it as the fire's position now
+        start, since = now.replace(minute=0, second=0, microsecond=0), 0
+    hours = min(24, since + q.hours_ahead)
+    wind = {"speed": q.wind_speed, "dir": q.wind_dir} if q.wind_speed is not None or q.wind_dir is not None else None
+    try:
+        out = live.simulate_spread(q.ignitions, start, hours, wind, q.dryness)
+    except live.LiveError as exc:
+        raise HTTPException(502, str(exc)) from exc
+    out["now_h"] = round((now - start).total_seconds() / 3600, 2)
+    out["stale"] = stale
+    return out

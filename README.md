@@ -57,6 +57,19 @@ fire responders and farmers.
 - **Dashboard:** share of detections by type and fire types by month.
 - **Backend:** `firetype.py` and the WorldCover reader `landcover.py` (cached Italy grid).
 
+## Part 6 of 10: fire responder view
+
+- **7-day AI fire-risk forecast** per area: gradient-boosted trees (Poisson, monotonic weather
+  constraints) trained on NASA POWER weather and the area's fire history, scored on held-out years;
+  an analog ensemble gives the coming week with an uncertainty band.
+- **What-if simulator:** change temperature, humidity, wind, rain and ignition pressure and see the risk.
+- **Live NASA FIRMS fires** (last 48 h) grouped into incidents; click one to model its **spread**
+  (minimum travel time over terrain, wind and fuel) with settlements at risk, roads cut, evacuation
+  advice and resource positions.
+- **On the ground:** ESA WorldCover land cover, WorldPop population, the wildland-urban interface.
+- **Backend:** `risk.py`, `live.py`; `/api/risk`, `/api/risk/simulate`, `/api/land`, `/api/live/fires`,
+  `/api/live/spread`.
+
 ## Run it
 
 ```
