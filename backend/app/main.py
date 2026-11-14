@@ -19,7 +19,7 @@ from .data import GRID_DEG, MODIS, VIIRS, FireStore
 from .geo import Area
 from .analytics import comparison, side_analytics
 from .wind import MAX_DAYS as MAX_WIND_DAYS, WindError, wind_grid
-from . import burns, farm, firetype, harmonised, landcover, live, risk
+from . import burns, climate, farm, firetype, harmonised, landcover, live, risk
 
 logging.basicConfig(level=logging.INFO)
 
@@ -343,6 +343,40 @@ def fire_risk_simulate(q: SimulateQuery, _: str = Depends(current_role)):
     try:
         ctx = risk.get_context(q.area, store)
         return risk.forecast(ctx, risk.Scenario(**q.scenario.model_dump()))
+    except risk.RiskError as exc:
+        raise HTTPException(502, str(exc)) from exc
+
+
+class DriversQuery(BaseModel):
+    area: Area | None = None  # None: all of Italy
+    start: date | None = None
+    end: date | None = None
+
+
+ITALY_BBOX = {"type": "bbox", "bbox": (6.6, 36.6, 18.6, 47.1)}
+
+
+@app.post("/api/drivers")
+def fire_drivers(q: DriversQuery, _: str = Depends(current_role)):
+    """How weather (NASA POWER) drives fire activity in an area: model contributions,
+    observed effect of each parameter, and attribution for a chosen period."""
+    from .geo import BBoxArea
+
+    area = q.area or BBoxArea(**ITALY_BBOX)
+    try:
+        return risk.drivers(risk.get_context(area, store), q.start, q.end)
+    except risk.RiskError as exc:
+        raise HTTPException(502, str(exc)) from exc
+
+
+@app.post("/api/climate")
+def fire_climate(q: DriversQuery, _: str = Depends(current_role)):
+    """Fire weather to 2050: CMIP6 climate models run through the area's fire-risk model."""
+    from .geo import BBoxArea
+
+    area = q.area or BBoxArea(**ITALY_BBOX)
+    try:
+        return climate.projection(risk.get_context(area, store))
     except risk.RiskError as exc:
         raise HTTPException(502, str(exc)) from exc
 

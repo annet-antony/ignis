@@ -82,6 +82,15 @@ fire responders and farmers.
 - **Live close-up farm map:** satellite or 3D terrain, live wind, NASA image of today.
 - **Backend:** `farm.py`, `burns.py`; `/api/farm/*`, `/api/burns`.
 
+## Part 8 of 10: environmental drivers and climate projection
+
+- **Environmental drivers (scientist view):** each weather factor's contribution to the AI model,
+  fire activity by fifths of each parameter's anomaly from normal, and for a chosen period how much
+  the real weather pushed fire activity up or down.
+- **Fire weather to 2050:** three CMIP6 climate models, bias-corrected to NASA POWER and run through
+  the same fire-risk model (extreme fire-weather days, summer temperature, fire-season rain).
+- **Backend:** `climate.py`; `/api/drivers`, `/api/climate`.
+
 ## Run it
 
 ```

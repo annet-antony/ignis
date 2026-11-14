@@ -2,6 +2,7 @@ import { COLOR_A, COLOR_B, BarChart, CalendarDaily, HourStrip, LineChart, MONTHS
 import { Panel, ScopeContext, Section } from './Panel.jsx'
 import PastAnalysis from './PastAnalysis.jsx'
 import FireTypes from './FireTypes.jsx'
+import EnvDrivers from './EnvDrivers.jsx'
 import Harmonisation from './Harmonisation.jsx'
 
 // Short title for each of the 11 selection cases.
@@ -136,7 +137,7 @@ function exportCsv(caseId, data, labels) {
   URL.revokeObjectURL(url)
 }
 
-export default function AnalyticsDashboard({ caseId, data, labels, loading, error, note, fireTypeRules }) {
+export default function AnalyticsDashboard({ caseId, data, labels, loading, error, note, fireTypeRules, driversQuery, token }) {
   if (error) return <section className="stats-section"><p className="hint warn">{error}</p></section>
   if (!caseId || !data) {
     return (
@@ -339,6 +340,8 @@ export default function AnalyticsDashboard({ caseId, data, labels, loading, erro
           </Panel>
         </div>
       </Section>
+
+      <EnvDrivers query={driversQuery} token={token} label={labels.a} />
 
       {/* 3. Compared with past years: each side against its own history */}
       <PastAnalysis sides={sides} cmp={cmp} oneDay={oneDay} />

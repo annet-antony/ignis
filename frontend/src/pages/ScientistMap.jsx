@@ -258,6 +258,12 @@ export default function ScientistMap() {
     return JSON.stringify(body)
   }, [caseId, area, hasDates, from, to, cmpArea, pickB.area, bFrom, bTo, dataset, viirsTooEarly])
 
+  // Environmental drivers: side A's area (Italy when none) and period.
+  const driversQuery = useMemo(() => {
+    if (!caseId || !area) return null
+    return { area: caseId === 2 ? null : area, ...(hasDates ? { start: from, end: to } : {}) }
+  }, [caseId, area, hasDates, from, to])
+
   useEffect(() => {
     if (!analyticsBody) {
       setAnalytics(null)
@@ -723,6 +729,8 @@ export default function ScientistMap() {
             error={analyticsError}
             note={analyticsNote}
             fireTypeRules={meta?.fire_type_rules}
+            driversQuery={driversQuery}
+            token={token}
           />
           <p className="page-credits">
             Basemap: imagery © Esri, Maxar · tiles © Esri, HERE, Garmin, © OpenStreetMap contributors · Fire data: NASA FIRMS (MODIS, VIIRS) · Wind: Open-Meteo

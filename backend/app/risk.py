@@ -568,3 +568,131 @@ def risk_report(ctx: RiskContext) -> dict:
         "history": {**ctx.extras, "cells": ctx.cells},
         "levels": [{"below": c, "name": n} for c, n in LEVELS],
     }
+
+
+# --- Environmental drivers (scientist view) ----------------------------------------
+
+# Parameters shown as "how fire activity changes with X". `danger` is the sign of
+# the dangerous direction (+1: more is worse, -1: less is worse).
+DRIVER_PARAMS = [
+    ("tmax", "Max temperature", "°C", 1, "wx"),
+    ("rh", "Humidity", "%", -1, "wx"),
+    ("vpd", "Air dryness (VPD)", "kPa", 1, "f"),
+    ("wind", "Max wind", "km/h", 1, "wx"),
+    ("p30", "Rain, last 30 days", "mm", -1, "f"),
+    ("dsr", "Days since rain", "days", 1, "f"),
+    ("kbdi", "Drought index (KBDI)", "mm", 1, "f"),
+    ("soil", "Topsoil moisture", "%", -1, "wx"),
+]
+BIN_NAMES = ["Much lower", "Lower", "Normal", "Higher", "Much higher"]
+
+
+def _param_series(ctx: RiskContext, key: str, src: str) -> pd.Series:
+    s = (ctx.wx if src == "wx" else ctx.feats).get(key)
+    if s is None:
+        return pd.Series(dtype=float)
+    return s * 100 if key == "soil" else s
+
+
+def drivers(ctx: RiskContext, start: date | None = None, end: date | None = None) -> dict:
+    """How each weather parameter relates to fire activity in the area.
+
+    - model: share of the AI model's skill lost when each group is scrambled
+      (permutation importance on the two held-out years).
+    - params: observed fire activity by fifths of each parameter's anomaly from
+      normal for the date (VIIRS era only, so the sensor change and the season
+      do not drive the result).
+    - period: for a chosen period, the model's expected fire activity with the
+      real weather vs with each group set to its normal value for the date.
+    """
+    y = ctx.fire_daily
+    era = y.index[(y.index >= VIIRS_START)]
+    params = []
+    for key, label, unit, danger, src in DRIVER_PARAMS:
+        s = _param_series(ctx, key, src).reindex(era)
+        ok = s.notna()
+        if ok.sum() < 365:
+            continue
+        s, yy = s[ok], y.reindex(era)[ok]
+        clim = _doy_table(s, half=7)
+        anom = s - clim[s.index.dayofyear.to_numpy()]
+        edges = np.quantile(anom, [0.2, 0.4, 0.6, 0.8])
+        b = np.digitize(anom, edges)
+        bins = []
+        for k in range(5):
+            m = b == k
+            lo = float(anom[m].min()) if m.any() else 0.0
+            hi = float(anom[m].max()) if m.any() else 0.0
+            bins.append({
+                "name": BIN_NAMES[k],
+                "range": [round(lo, 1), round(hi, 1)],
+                "fire_day_pct": round(100 * float((yy[m] > 0).mean()), 1) if m.any() else 0.0,
+                "cell_days": round(float(yy[m].mean()), 3) if m.any() else 0.0,
+            })
+        hot, cold = (bins[4], bins[0]) if danger > 0 else (bins[0], bins[4])
+        ratio = hot["cell_days"] / cold["cell_days"] if cold["cell_days"] > 0 else None
+        corr = float(np.corrcoef(anom, np.log1p(yy))[0, 1]) if yy.std() > 0 else 0.0
+        params.append({
+            "key": key, "label": label, "unit": unit, "danger": danger, "bins": bins,
+            "ratio": round(ratio, 2) if ratio is not None else None, "corr": round(corr, 3),
+        })
+    params.sort(key=lambda p: -(p["ratio"] or 0))
+
+    out = {
+        "model": {
+            "importance": ctx.metrics["importance"],
+            "auc": ctx.metrics["auc"],
+            "auc_task": ctx.metrics["auc_task"],
+            "trained_days": ctx.metrics["trained_days"],
+            "first": ctx.metrics["first"],
+            "last": ctx.metrics["last"],
+        },
+        "params": params,
+        "baseline": f"{VIIRS_START.year}–{y.index.max().year}, anomalies from normal for the date",
+        "weather_through": ctx.wx.index.max().date().isoformat(),
+        "period": None,
+    }
+
+    if start and end:
+        idx = ctx.feats.index[(ctx.feats.index >= pd.Timestamp(start)) & (ctx.feats.index <= pd.Timestamp(end))]
+        X = ctx.feats.loc[idx, FEATURES].dropna(subset=["tmax", "rh", "wind", "precip"])
+        if len(X):
+            doy = X.index.dayofyear.to_numpy()
+            weather_cols = [c for g in DRIVER_GROUPS for c in GROUPS[g][1]]
+            normal = X.copy()
+            for c in weather_cols:
+                normal[c] = ctx.clim["features"][c][doy]
+            expected = float(ctx.model.predict(X).sum())
+            expected_normal = float(ctx.model.predict(normal).sum())
+            groups = []
+            for g in DRIVER_GROUPS:
+                Xg = X.copy()
+                for c in GROUPS[g][1]:
+                    Xg[c] = ctx.clim["features"][c][doy]
+                groups.append({"key": g, "label": GROUPS[g][0], "effect": round(expected - float(ctx.model.predict(Xg).sum()), 2)})
+            anomalies = []
+            for key, label, unit, danger, src in DRIVER_PARAMS:
+                s = _param_series(ctx, key, src)
+                if s.empty or s.reindex(X.index).isna().all():
+                    continue
+                c = _doy_table(s.dropna(), half=7)
+                v = s.reindex(X.index)
+                anomalies.append({
+                    "key": key, "label": label, "unit": unit, "danger": danger,
+                    "value": round(float(v.mean()), 1),
+                    "normal": round(float(c[doy].mean()), 1),
+                })
+            actual = y.reindex(X.index)
+            out["period"] = {
+                "start": X.index.min().date().isoformat(),
+                "end": X.index.max().date().isoformat(),
+                "days": int(len(X)),
+                "expected": round(expected, 1),
+                "expected_normal": round(expected_normal, 1),
+                "actual": int(actual.sum()) if actual.notna().any() else None,
+                "groups": groups,
+                "anomalies": anomalies,
+            }
+        else:
+            out["period_note"] = "No NASA POWER weather for the selected dates yet."
+    return out
