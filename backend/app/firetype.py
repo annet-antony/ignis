@@ -108,7 +108,10 @@ def _sample(lc_grid, lon, lat):
 
 
 def _effis_mask(lc_grid):
-    """Rasterised EFFIS perimeters: burn year per ~300 m cell (0 = none)."""
+    """Rasterised EFFIS perimeters on the ~300 m grid: (bit mask, first year).
+
+    Bit k of a cell is set when the cell lies inside a perimeter of year
+    first_year + k, so a spot that burned in several years keeps all of them."""
     if lc_grid is None or not os.path.exists(EFFIS_PATH):
         return None
     try:
@@ -127,9 +130,17 @@ def _effis_mask(lc_grid):
                 shapes.append((ft["geometry"], year))
         if not shapes:
             return None
-        mask = rasterize(shapes, out_shape=lc.shape, transform=from_origin(w, n, step, step), fill=0, dtype="int16")
-        log.info("EFFIS perimeters loaded: %d", len(shapes))
-        return mask
+        first = min(y for _, y in shapes)
+        mask = np.zeros(lc.shape, dtype=np.uint32)
+        tf = from_origin(w, n, step, step)
+        for year in sorted({y for _, y in shapes}):
+            if year - first >= 32:
+                continue
+            geoms = [(g, 1) for g, y in shapes if y == year]
+            hit = rasterize(geoms, out_shape=lc.shape, transform=tf, fill=0, dtype="uint8")
+            mask |= hit.astype(np.uint32) << np.uint32(year - first)
+        log.info("EFFIS perimeters loaded: %d (%d-%d)", len(shapes), first, max(y for _, y in shapes))
+        return mask, first
     except Exception as exc:
         log.warning("Could not read EFFIS perimeters: %s", exc)
         return None
@@ -247,11 +258,26 @@ def classify(det: pd.DataFrame, static_points: pd.DataFrame | None = None) -> tu
 
     effis = _effis_mask(lc_grid)
     confirmed = 0
+    check = None
     if effis is not None:
+        mask, first = effis
         _, (w, s, e, n_), step = lc_grid
-        cc = np.clip(np.floor((lon - w) / step).astype(int), 0, effis.shape[1] - 1)
-        rr = np.clip(np.floor((n_ - lat) / step).astype(int), 0, effis.shape[0] - 1)
-        inside = effis[rr, cc] == years
+        cc = np.clip(np.floor((lon - w) / step).astype(int), 0, mask.shape[1] - 1)
+        rr = np.clip(np.floor((n_ - lat) / step).astype(int), 0, mask.shape[0] - 1)
+        k = years - first
+        ok = (k >= 0) & (k < 32)
+        inside = np.zeros(n, dtype=bool)
+        inside[ok] = ((mask[rr[ok], cc[ok]] >> k[ok].astype(np.uint32)) & 1).astype(bool)
+        # How the rules had labelled the detections EFFIS maps as burnt (before the override),
+        # over the years EFFIS covers: a check of the rules against an independent record.
+        covered = ok & (years <= years.max())
+        before = ftype[inside]
+        check = {
+            "years": f"{first}-{int(years[covered].max()) if covered.any() else first}",
+            "detections_in_perimeters": int(inside.sum()),
+            "rules_said": {TYPES[t_]["key"]: int((before == t_).sum()) for t_ in range(len(TYPES))},
+            "rules_agree": round(float((before == WILDFIRE).mean()), 3) if inside.any() else None,
+        }
         ftype[inside] = WILDFIRE
         confirmed = int(inside.sum())
 
@@ -261,6 +287,7 @@ def classify(det: pd.DataFrame, static_points: pd.DataFrame | None = None) -> tu
         "counts": counts,
         "landcover": lc_grid is not None,
         "effis_confirmed": confirmed if effis is not None else None,
+        "effis_check": check,
         "seconds": round(time.time() - t0, 1),
     }
     log.info("Fire types: %s", summary)

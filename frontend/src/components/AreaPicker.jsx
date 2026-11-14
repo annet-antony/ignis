@@ -17,8 +17,9 @@ const CITY_GROUPS = [
 ]
 
 // One area-of-interest selection (used for A and, in comparison mode, B).
-// The area is derived from the inputs: a drawn polygon or a pin wins in their
-// modes; otherwise it falls back to the chosen region/city.
+// The area is derived from the inputs: a drawn polygon or a pin in their modes,
+// the chosen region/city in place mode. In polygon or radius mode the area is
+// empty until the shape is finished, so nothing loads while the user draws.
 export function useAreaPicker(meta, { regionId: initialRegion = 'italy' } = {}) {
   const [mode, setMode] = useState('place')
   const [regionId, setRegionId] = useState(initialRegion)
@@ -50,14 +51,18 @@ export function useAreaPicker(meta, { regionId: initialRegion = 'italy' } = {}) 
 
   const area = useMemo(() => {
     if (!region) return null
-    if (mode === 'polygon' && polygon) return { type: 'polygon', coords: polygon }
-    if (mode === 'radius' && pin) return { type: 'circle', center: pin, radius_km: radiusKm }
+    if (mode === 'polygon') return polygon ? { type: 'polygon', coords: polygon } : null
+    if (mode === 'radius') return pin ? { type: 'circle', center: pin, radius_km: radiusKm } : null
     if (city) return { type: 'circle', center: [city.lon, city.lat], radius_km: cityKm }
     return { type: 'bbox', bbox: region.bbox }
   }, [region, mode, polygon, pin, radiusKm, city, cityKm])
 
   const label =
-    area?.type === 'polygon'
+    mode === 'polygon' && !polygon
+      ? 'No area drawn yet'
+      : mode === 'radius' && !pin
+        ? 'No pin dropped yet'
+        : area?.type === 'polygon'
       ? `Drawn area (${polygon.length} points)`
       : mode === 'radius' && pin
         ? `${radiusKm} km around ${pin[1].toFixed(2)}, ${pin[0].toFixed(2)}`

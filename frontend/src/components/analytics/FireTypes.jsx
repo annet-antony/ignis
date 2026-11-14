@@ -2,17 +2,45 @@ import { BarChart, MONTHS, fmt } from './charts.jsx'
 import { Panel, Section } from './Panel.jsx'
 
 // "What kind of fires were these?" for one side or both (A/B).
-export default function FireTypes({ sides, rules }) {
+// The rules checked against EFFIS burnt-area perimeters (all Italy): how the
+// rules had labelled the detections that EFFIS maps inside a burnt area.
+function EffisCheck({ check }) {
+  const said = check.rules_said
+  const total = check.detections_in_perimeters || 1
+  const rows = [
+    ['wildfire', 'Wildfire', '#dc2626'],
+    ['uncertain', 'Uncertain', '#cbd5e1'],
+    ['agricultural', 'Agricultural burn', '#84cc16'],
+    ['industrial', 'Industrial / static', '#a855f7'],
+    ['urban', 'Urban / built-up', '#38bdf8'],
+  ].filter(([k]) => said[k])
+  return (
+    <div className="stats-card">
+      <h3>Checked against EU burnt areas (EFFIS)</h3>
+      <div className="drv-big">
+        <strong>{fmt(check.rules_agree * 100, 1)}%</strong>
+        <span>of detections inside EFFIS burnt areas were already called wildfire by the rules</span>
+      </div>
+      <ul className="ft-bars">
+        {rows.map(([k, label, c]) => (
+          <li key={k}>
+            <span><i style={{ background: c }} />{label}</span>
+            <b style={{ width: `${Math.max(0.5, (100 * said[k]) / total)}%`, background: c }} />
+            <small>{fmt((100 * said[k]) / total, 1)}% · {fmt(said[k])}</small>
+          </li>
+        ))}
+      </ul>
+      <p className="hint">Burnt areas: EFFIS, © European Union 1995–2026.</p>
+    </div>
+  )
+}
+
+export default function FireTypes({ sides, rules, check }) {
   const withTypes = sides.filter(([, s]) => s.fire_types)
   if (!withTypes.length) return null
   const cmp = withTypes.length > 1
   return (
     <Section title="Fire types">
-      <p className="past-intro">
-        Each detection is grouped into a fire event (neighbouring ~1 km cells on the same or next day) and classified from
-        what burns there (ESA WorldCover), how the event spreads, how intense it is, the month, and how often the same spot burns
-        year after year (industry burns day and night, every year). Colours match the map.
-      </p>
       <div className="stats-cols">
         {withTypes.map(([k, s]) => (
           <div className="stats-card" key={k || 'a'}>
@@ -44,12 +72,13 @@ export default function FireTypes({ sides, rules }) {
             />
           </Panel>
         ))}
+        {check?.rules_agree != null && <EffisCheck check={check} />}
       </div>
       {rules?.length > 0 && (
         <details className="data-details">
           <summary>How fires are classified</summary>
           <ul className="plan-rules">{rules.map((r) => <li key={r}>{r}</li>)}</ul>
-          <p className="hint">Rules on satellite data, not ground truth: a 375 m–1 km pixel can mix a field and a forest edge, and a burn that escapes starts small. Official wildfire perimeters (EFFIS) can be added to confirm wildfires.</p>
+          <p className="hint">Rules on satellite data, not ground truth: a 375 m–1 km pixel can mix a field and a forest edge, and a burn that escapes starts small. Detections inside an EFFIS burnt-area perimeter of the same year (2016 onwards) are always wildfires.</p>
         </details>
       )}
     </Section>

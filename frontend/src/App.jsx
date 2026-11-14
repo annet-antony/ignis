@@ -1,5 +1,5 @@
-import { lazy, Suspense } from 'react'
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { lazy, Suspense, useEffect } from 'react'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { ROLE_PATHS, useAuth } from './auth.jsx'
 import Login from './pages/Login.jsx'
 
@@ -21,10 +21,24 @@ function RequireRole({ role, children }) {
   return children
 }
 
+// Each page opens at the top (the map), not at the scroll position of the page
+// before it: the role cards sit low on the landing page.
+if (typeof history !== 'undefined' && 'scrollRestoration' in history) history.scrollRestoration = 'manual'
+
+function ScrollToTop() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+  return null
+}
+
 export default function App() {
   const { session } = useAuth()
   const home = session ? ROLE_PATHS[session.role] : '/login'
   return (
+    <>
+    <ScrollToTop />
     <Routes>
       <Route path="/login" element={session ? <Navigate to={home} replace /> : <Login />} />
       <Route
@@ -51,5 +65,6 @@ export default function App() {
       <Route path="/fire-responder" element={<RequireRole role="fire_responder">{responder}</RequireRole>} />
       <Route path="*" element={<Navigate to={home} replace />} />
     </Routes>
+    </>
   )
 }

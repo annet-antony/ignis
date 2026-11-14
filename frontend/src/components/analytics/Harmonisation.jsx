@@ -16,7 +16,7 @@ export default function Harmonisation({ sides }) {
   const withH = sides.filter(([, s]) => s.harmonisation)
   if (!withH.length) return null
   return (
-    <Section title="Harmonisation: one record from two satellites">
+    <Section title="Harmonisation: one record from two satellites" defaultOpen={false}>
       <p className="past-intro">
         MODIS (1 km, from 2000) misses most small fires that VIIRS (375 m, from 2012) sees. Joined as they are, fires seem to jump
         in 2012. Here VIIRS is used as observed from February 2012, and earlier MODIS months are converted to the VIIRS scale by a

@@ -802,6 +802,7 @@ export default function ScientistMap() {
               />
 
               <MapLegend
+                hexTip={Boolean(data && layersOn.hexagons)}
                 showWind={layersOn.wind}
                 showCompareArea={Boolean(ringB)}
                 showFiresB={showB}
@@ -842,8 +843,10 @@ export default function ScientistMap() {
                   onRetry={() => setHexRetry((n) => n + 1)}
                 />
               )}
-              {data && !hexPicks.length && layersOn.hexagons && !drawing && (
-                <div className="hx-tip">Tip: click a hexagon to profile it, then a second one to compare</div>
+              {!area && !drawing && (pickA.mode === 'polygon' || pickA.mode === 'radius') && (
+                <div className="map-status">
+                  {pickA.mode === 'polygon' ? 'Draw your polygon or rectangle to load its fires' : 'Drop a pin to load the fires around it'}
+                </div>
               )}
               {loading && <div className="map-status">Loading fires…</div>}
               {error && <div className="map-status error" onClick={() => setError(null)}>{error}</div>}
@@ -883,6 +886,7 @@ export default function ScientistMap() {
             error={analyticsError}
             note={analyticsNote}
             fireTypeRules={meta?.fire_type_rules}
+            fireTypeCheck={meta?.fire_type_summary?.effis_check}
             driversQuery={driversQuery}
             token={token}
           />

@@ -314,7 +314,7 @@ def analytics(q: AnalyticsQuery, _: str = Depends(current_role)):
         "data_end": data_end.isoformat(),
         "dataset": {
             "id": q.dataset,
-            "label": "VIIRS only (2012 onwards)" if viirs_only else "Harmonised MODIS + VIIRS (model v3.1)",
+            "label": "VIIRS only (2012 onwards)" if viirs_only else "Harmonised MODIS + VIIRS",
             "start": data_start.isoformat(),
             "end": data_end.isoformat(),
             "trimmed": trimmed,

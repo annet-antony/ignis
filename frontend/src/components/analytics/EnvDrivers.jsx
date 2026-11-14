@@ -10,7 +10,7 @@ const pct = (v) => `${v > 0 ? '+' : ''}${fmt(v)}%`
 
 // "How does the environment drive these fires?" NASA POWER weather vs fire
 // activity, for side A's area (and period, when one is chosen).
-export default function EnvDrivers({ query, token, label }) {
+export default function EnvDrivers({ query, token }) {
   const [res, setRes] = useState({ data: null, error: null, loading: false })
   const key = query ? JSON.stringify(query) : null
 
@@ -28,11 +28,6 @@ export default function EnvDrivers({ query, token, label }) {
   const d = res.data
   return (
     <Section title="Environmental drivers">
-      <p className="past-intro">
-        How NASA POWER weather (temperature, humidity, wind, rain, soil moisture) shapes fire activity in {label}.
-        An AI model (gradient-boosted trees) learns fire cell-days from weather and the calendar; each parameter is also
-        checked directly against the fire record.
-      </p>
       {res.loading && !d && <div className="stats-empty">Fetching 25 years of NASA POWER weather and training the model…</div>}
       {res.error && <p className="hint warn">{res.error}</p>}
       {d && (
@@ -64,11 +59,6 @@ function Contributions({ model }) {
           </li>
         ))}
       </ul>
-      <p className="hint">
-        Permutation importance: how much worse the model predicts the two held-out years when one factor is scrambled.
-        Trained on {fmt(model.trained_days)} days ({model.first.slice(0, 4)}–{model.last.slice(0, 4)})
-        {model.auc != null ? `; AUC ${fmt(model.auc, 2)} for ${model.auc_task}` : ''}.
-      </p>
     </div>
   )
 }

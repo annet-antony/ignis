@@ -5,7 +5,7 @@ const rgb = (c) => `rgb(${c.join(',')})`
 
 // Small legend floating over the map (top right by default). Drag it by its
 // header to move it out of the way, or minimise it to a single chip.
-export default function MapLegend({ showWind, showCompareArea, showFiresB, fireTypes }) {
+export default function MapLegend({ showWind, showCompareArea, showFiresB, fireTypes, hexTip }) {
   // Open by default; on phones it starts minimised so it doesn't cover the map.
   const [open, setOpen] = useState(() => !window.matchMedia('(max-width: 768px)').matches)
   const [pos, setPos] = useState({ right: 12, top: 12 })
@@ -65,6 +65,12 @@ export default function MapLegend({ showWind, showCompareArea, showFiresB, fireT
               <div className="legend-bar">{HEX_COLORS.map((c) => <span key={c.join()} style={{ background: rgb(c) }} />)}</div>
               <div className="legend-labels"><span>Low</span><span>High</span></div>
               <span className="lg-note">Height = detections (3D view)</span>
+            </div>
+          )}
+          {hexTip && (
+            <div className="lg-row lg-tip">
+              <span className="lg-title">Compare hexagons</span>
+              <span>Click a hexagon to see its profile, then click a second one to compare them side by side.</span>
             </div>
           )}
           {showFiresB && (

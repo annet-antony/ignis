@@ -137,7 +137,7 @@ function exportCsv(caseId, data, labels) {
   URL.revokeObjectURL(url)
 }
 
-export default function AnalyticsDashboard({ caseId, data, labels, loading, error, note, fireTypeRules, driversQuery, token }) {
+export default function AnalyticsDashboard({ caseId, data, labels, loading, error, note, fireTypeRules, fireTypeCheck, driversQuery, token }) {
   if (error) return <section className="stats-section"><p className="hint warn">{error}</p></section>
   if (!caseId || !data) {
     return (
@@ -238,8 +238,7 @@ export default function AnalyticsDashboard({ caseId, data, labels, loading, erro
         )}
       </Section>
 
-      <Harmonisation sides={sides} />
-      <FireTypes sides={sides} rules={fireTypeRules} />
+      <FireTypes sides={sides} rules={fireTypeRules} check={fireTypeCheck} />
 
       {/* 2. Fire patterns (charts chosen per case) */}
       <Section title="Fire patterns">
@@ -272,8 +271,7 @@ export default function AnalyticsDashboard({ caseId, data, labels, loading, erro
             </Panel>
           )}
           {!cmp && a.month_matrix && (
-            <Panel title={a.month_matrix.converted ? 'Calendar: fire activity by year and month (harmonised)' : 'Calendar: detections by year and month'}
-              note={a.month_matrix.converted ? `Fire cell-days on the VIIRS scale. Dashed cells (before Feb 2012) are converted from MODIS.${a.month_matrix.partial ? ` ${MONTHS[a.month_matrix.partial[1] - 1]} ${a.month_matrix.partial[0]} is incomplete (so far).` : ''}` : null}>
+            <Panel title={a.month_matrix.converted ? 'Calendar: fire activity by year and month (harmonised)' : 'Calendar: detections by year and month'}>
               <MonthMatrix years={a.month_matrix.years} values={a.month_matrix.values} converted={a.month_matrix.converted} unit={a.month_matrix.unit} partial={a.month_matrix.partial} />
             </Panel>
           )}
@@ -341,7 +339,7 @@ export default function AnalyticsDashboard({ caseId, data, labels, loading, erro
         </div>
       </Section>
 
-      <EnvDrivers query={driversQuery} token={token} label={labels.a} />
+      <EnvDrivers query={driversQuery} token={token} />
 
       {/* 3. Compared with past years: each side against its own history */}
       <PastAnalysis sides={sides} cmp={cmp} oneDay={oneDay} />
@@ -448,6 +446,9 @@ export default function AnalyticsDashboard({ caseId, data, labels, loading, erro
           </Panel>
         </div>
       </Section>
+
+      {/* Last, and closed until opened: how MODIS and VIIRS were joined */}
+      <Harmonisation sides={sides} />
     </section>
     </ScopeContext.Provider>
   )

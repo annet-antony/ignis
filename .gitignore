@@ -10,3 +10,6 @@ __pycache__/
 data/cache/
 # Planned-burn registry (runtime state)
 data/state/
+# EFFIS download (~260 MB zip, ~520 MB unzipped); only the Italy extract
+# data/raw/effis_burnt_areas.geojson is committed
+data/raw/effis/
