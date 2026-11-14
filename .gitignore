@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+.env
+# Raw FIRMS extracts (~40 MB) are committed: the repo is private and the
+# Hugging Face Space build clones them from here.
+# Cached NASA POWER weather and WorldPop raster
+data/cache/
+# Planned-burn registry (runtime state)
+data/state/
