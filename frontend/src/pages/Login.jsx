@@ -72,7 +72,7 @@ export default function Login() {
 
   return (
     <div className="landing" id="top">
-      <Slideshow slides={SLIDES} title="Ignis" eyebrow="Fire intelligence for Italy">
+      <Slideshow slides={SLIDES} title="Ignis">
         <div className="hero-actions">
           <a href="#roles" className="btn-cta lg">Choose your role</a>
           <Link to="/how-it-works" className="btn-cta lg btn-light">See how it works</Link>
