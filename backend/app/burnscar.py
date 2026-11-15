@@ -50,6 +50,7 @@ STEEP_DEG = 23.0
 WINDOW_MONTHS = 24
 MARGIN_DEG = 0.02  # ~2 km around the cell for people living below
 MAX_CELLS = 120
+BLOCK = 5  # cells per side of one elevation read (5 x 0.05 deg = 0.25 deg, ~25 km)
 RAIN_HOURLY_MM = 10.0
 RAIN_DAILY_MM = 30.0
 LEVELS = [(60, "High"), (30, "Moderate"), (10, "Low"), (0, "Very low")]
@@ -125,11 +126,11 @@ def _level(score: float) -> str:
     return next(name for cut, name in LEVELS if score >= cut)
 
 
-def _cell(ci: int, cj: int, det: pd.DataFrame, data_end: pd.Timestamp) -> dict | None:
+def _cell(ci: int, cj: int, det: pd.DataFrame, data_end: pd.Timestamp, dem_fn=None) -> dict | None:
     s, w = ci * GRID_DEG, cj * GRID_DEG
     n, e = s + GRID_DEG, w + GRID_DEG
     box = (w - MARGIN_DEG, s - MARGIN_DEG, e + MARGIN_DEG, n + MARGIN_DEG)
-    z, dx, dy = dem(box)
+    z, dx, dy = (dem_fn or dem)(box)
     if not np.isfinite(z).any():
         return None
     lat_mid = (s + n) / 2
@@ -270,8 +271,29 @@ def _analyse(area, store) -> dict:
     keys = sorted(groups.groups, key=lambda k: -len(groups.groups[k]))
     skipped = max(0, len(keys) - MAX_CELLS)
     keys = keys[:MAX_CELLS]
+    # One elevation read per block of BLOCK x BLOCK cells (plus margin), sliced per
+    # cell: the same 30 m values, far fewer remote reads than one per cell.
+    blocks: dict = {}
+    for k in keys:
+        blocks.setdefault((k[0] // BLOCK, k[1] // BLOCK), []).append(k)
+
+    def run_block(item):
+        (bi, bj), ks = item
+        s0, w0 = bi * BLOCK * GRID_DEG, bj * BLOCK * GRID_DEG
+        bbox = (w0 - MARGIN_DEG, s0 - MARGIN_DEG, w0 + BLOCK * GRID_DEG + MARGIN_DEG, s0 + BLOCK * GRID_DEG + MARGIN_DEG)
+        Z, bdx, bdy = dem(bbox)
+
+        def sub(box):
+            c0 = int(round((box[0] - bbox[0]) / bdx))
+            c1 = int(round((box[2] - bbox[0]) / bdx))
+            r0 = int(round((bbox[3] - box[3]) / bdy))
+            r1 = int(round((bbox[3] - box[1]) / bdy))
+            return Z[r0:r1, c0:c1], bdx, bdy
+
+        return [_cell(k[0], k[1], groups.get_group(k), data_end, sub) for k in ks]
+
     with ThreadPoolExecutor(max_workers=8) as ex:
-        results = list(ex.map(lambda k: _cell(k[0], k[1], groups.get_group(k), data_end), keys))
+        results = [c for block in ex.map(run_block, blocks.items()) for c in block]
     cells = sorted([c for c in results if c], key=lambda c: -c["score"])
     serious = [c for c in cells if c["level"] in ("High", "Moderate")]
     _rain(serious)
