@@ -52,7 +52,7 @@ function PipelineDiagram() {
   )
   const arrow = (x1, y1, x2, y2) => <line key={`${x1}-${y1}-${x2}-${y2}`} x1={x1} y1={y1} x2={x2} y2={y2} className="pd-arrow" markerEnd="url(#pd-head)" />
   return (
-    <svg viewBox="0 0 960 336" className="pipeline" role="img" aria-label="Harmonisation pipeline: MODIS and VIIRS reduced to the same unit, model learned on the overlap years, MODIS before 2012 converted, VIIRS used as observed after, joined into one record that continues with NOAA-20">
+    <svg viewBox="0 0 1040 336" className="pipeline" role="img" aria-label="Harmonisation pipeline: MODIS and VIIRS reduced to the same unit, model learned on the overlap years, MODIS before 2012 converted, VIIRS used as observed after, joined into one record that continues with NOAA-20">
       <defs>
         <marker id="pd-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
           <path d="M0 0L10 5L0 10z" className="pd-headfill" />
@@ -61,18 +61,19 @@ function PipelineDiagram() {
       {box(10, 30, 170, 64, 'MODIS 1 km', '2000 → today', 'modis')}
       {box(10, 196, 170, 64, 'VIIRS 375 m', 'Feb 2012 → today', 'viirs')}
       {box(220, 113, 200, 74, 'Same unit', '5 km cell-days, same filters')}
-      {box(470, 20, 200, 74, 'Learn on 2012–2025', 'both satellites flew')}
+      {box(470, 20, 200, 74, 'Learn on 2012–2025', 'cell-days + intensity')}
       {box(470, 196, 200, 74, 'Convert MODIS', 'months before Feb 2012')}
-      {box(720, 113, 230, 74, 'One record, 2003 → today', 'VIIRS scale, 80% band', 'out')}
+      {box(800, 113, 230, 74, 'One record, 2003 → today', 'counts + FRP, VIIRS scale', 'out')}
       {arrow(180, 62, 218, 135)}
       {arrow(180, 228, 218, 165)}
       {arrow(420, 135, 468, 70)}
       {arrow(570, 94, 570, 194)}
-      {arrow(670, 233, 718, 170)}
-      <polyline points="420,172 445,172 445,296 835,296 835,191" className="pd-arrow" fill="none" markerEnd="url(#pd-head)" />
-      <text x="580" y="150" className="pd-note">region model + weather</text>
-      <text x="640" y="289" textAnchor="middle" className="pd-note">VIIRS from Feb 2012: used as observed</text>
-      <text x="480" y="328" textAnchor="middle" className="pd-note">NOAA-20 × 0.953 continues the VIIRS record after S-NPP, updated every 3 hours</text>
+      {arrow(670, 233, 798, 170)}
+      <polyline points="420,172 445,172 445,296 915,296 915,191" className="pd-arrow" fill="none" markerEnd="url(#pd-head)" />
+      <text x="580" y="140" className="pd-note">cell-days: region model + weather</text>
+      <text x="580" y="158" className="pd-note">FRP: ratio + matched threshold</text>
+      <text x="680" y="289" textAnchor="middle" className="pd-note">VIIRS from Feb 2012: used as observed</text>
+      <text x="520" y="328" textAnchor="middle" className="pd-note">NOAA-20 × 0.953 continues the VIIRS record after S-NPP, updated every 3 hours</text>
     </svg>
   )
 }
@@ -113,13 +114,14 @@ const AUDIENCES = [
     role: 'Fire responder',
     icon: 'truck',
     need: 'What to do this week',
-    items: ['Live fires from 4 satellites', '7-day AI fire risk', 'Landslide risk on burned slopes', 'People and fuel on the ground', 'What-if planning simulator', 'Fire spread and incident brief'],
+    lead: 2, // the first items are the headline features, shown in bold
+    items: ['Notified of booked farm burns, so they aren’t false alarms', 'Alert when a planned burn may have escaped', 'Live fires from 4 satellites', '7-day AI fire risk', 'Landslide risk on burned slopes', 'People and fuel on the ground', 'What-if planning simulator', 'Fire spread and incident brief'],
   },
   {
     role: 'Farmer',
     icon: 'sprout',
     need: 'When it’s safe to burn',
-    items: ['14-day safe burn window', 'Smoke plume and escape check', 'Rules and field safety', 'When the neighbours burn', 'Book a planned burn', 'Alternatives to burning'],
+    items: ['14-day safe burn window', 'Smoke plume and escape check', 'Rules and field safety', 'When the neighbours burn', 'Book a burn, so responders know it’s planned', 'Alternatives to burning'],
   },
 ]
 
@@ -161,6 +163,9 @@ const SCALE = [
   ['One common unit', 'The 5 km fire cell-day grid works the same from a field to a whole country.'],
   ['Containerised', 'One Docker image (FastAPI + React) runs on any cloud or a free Hugging Face Space.'],
 ]
+
+// The technical dossier (Google Docs, view only).
+const DOSSIER_URL = 'https://docs.google.com/document/d/1DvHSW3di8asZDrUlssQpFKcfrLo1grx9q7AxX1w6k3c/edit?usp=sharing'
 
 export default function HowItWorks() {
   return (
@@ -217,7 +222,10 @@ export default function HowItWorks() {
 
       {/* 2. Method */}
       <section id="method" className="how-sec alt">
-        <h2>How the harmonisation works</h2>
+        <h2>See how harmonisation works</h2>
+        <p className="how-doclink">
+          <a href={DOSSIER_URL} target="_blank" rel="noreferrer">Click here for a more detailed description →</a>
+        </p>
         <p className="how-lead">
           We keep VIIRS as it is and convert the older MODIS years to what VIIRS would have seen, learning the conversion
           from 2012–2025, when both satellites watched the same fires.
@@ -236,6 +244,20 @@ export default function HowItWorks() {
             <h3>3. Convert and join</h3>
             <p>MODIS months before February 2012 are converted; VIIRS is used as observed after. NOAA-20 × 0.953 carries it on.</p>
           </div>
+        </div>
+        <div className="how-learn">
+          <h3>How the model works</h3>
+          <p className="how-model-name">Ensemble model (negative binomial + gradient boosting)</p>
+          <ul>
+            <li>From 2012 to 2025 both satellites watched the same fires, so the model learns from real pairs of MODIS and VIIRS counts in each region and month.</li>
+            <li>A separate equation for each region (negative binomial) maps a MODIS count to a VIIRS count and adds a season term.</li>
+            <li>The equation’s slope is below 1, because the gap between the two satellites shrinks in busy months.</li>
+            <li>A gradient-boosting model adds NASA POWER weather (heat, humidity, wind and soil moisture) to catch what the counts alone miss.</li>
+            <li>The two predictions are averaged, and the learned mapping converts every MODIS month before February 2012 into VIIRS-equivalent fire cell-days.</li>
+            <li>Fire intensity (FRP) follows the same idea, because a 1 km MODIS pixel and a 375 m VIIRS pixel read the same fire differently.</li>
+            <li>A per-region ratio for total power is learned on the same years, and the thresholds are matched so both satellites count the same strong fires (100 MW on VIIRS equals 130.5 MW on MODIS).</li>
+            <li>Tested on the held-out years 2019 to 2025, the intensity conversion stays within about 10%.</li>
+          </ul>
         </div>
         <div className="how-model">
           <h3>The model, and why</h3>
@@ -286,7 +308,7 @@ export default function HowItWorks() {
                   <Icon name={a.icon} />
                   <div><b>{a.role}</b><small>{a.need}</small></div>
                 </div>
-                <ul>{a.items.map((it) => <li key={it}>{it}</li>)}</ul>
+                <ul>{a.items.map((it, k) => <li key={it} className={k < (a.lead || 0) ? 'aud-lead' : ''}>{it}</li>)}</ul>
               </div>
             ))}
           </div>

@@ -74,8 +74,8 @@ export default function Login() {
     <div className="landing" id="top">
       <Slideshow slides={SLIDES} title="Ignis">
         <div className="hero-actions">
-          <a href="#roles" className="btn-cta lg">Choose your role</a>
-          <Link to="/how-it-works" className="btn-cta lg btn-light">See how it works</Link>
+          <a href="#roles" className="btn-cta lg">Choose role &amp; Get started</a>
+          <Link to="/how-it-works" className="btn-cta lg btn-light">Documentation</Link>
         </div>
       </Slideshow>
 
@@ -102,7 +102,7 @@ export default function Login() {
               'A view made for your role',
             ]}
           />
-          <Link to="/how-it-works" className="btn-cta">Get started</Link>
+          <a href="#roles" className="btn-cta">Get started</a>
         </div>
       </section>
 

@@ -1918,3 +1918,15 @@ button.link { border: 0; background: none; padding: 0; color: var(--accent-stron
   .rm-line { display: none; }
   .sb-row { grid-template-columns: 1fr 1fr 48px; }
 }
+
+.how-doclink { margin-top: -4px; margin-bottom: 16px; }
+.how-doclink a { color: var(--accent-strong); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.how-doclink a:hover { color: var(--accent); }
+.how-learn { margin-top: 18px; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 12px; padding: 16px 22px; }
+.how-learn h3 { margin: 0 0 10px; font-family: var(--font-display); font-size: 1.05rem; color: var(--accent-strong); }
+.how-learn ul { margin: 0; padding-left: 20px; display: grid; gap: 7px; }
+.how-learn li { text-align: justify; hyphens: auto; color: var(--text); font-size: 0.92rem; line-height: 1.6; }
+.how-learn li::marker { color: var(--accent); }
+@media (max-width: 640px) { .how-learn li { text-align: left; } }
+.how-model-name { display: inline-block; margin: -2px 0 12px; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-strong); font-weight: 700; font-size: 0.85rem; }
+.aud-col li.aud-lead { color: var(--text); font-weight: 700; }
