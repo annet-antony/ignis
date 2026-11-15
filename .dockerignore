@@ -1,10 +1,12 @@
 .git
-.claude
 **/node_modules
 **/.venv
 **/__pycache__
-**/*.pyc
 frontend/dist
-data/cache
-deploy
 data/state
+data/raw/effis
+docs
+deploy
+*.log
+.claude
+**/*.pyc

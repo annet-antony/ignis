@@ -1,0 +1,13 @@
+# Files not uploaded to Cloud Build by `gcloud run deploy --source .`
+.git
+.gitignore
+**/node_modules
+**/.venv
+**/__pycache__
+frontend/dist
+data/state
+data/raw/effis
+docs
+*.log
+.claude
+**/*.pyc
