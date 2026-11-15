@@ -34,6 +34,8 @@ FROM python:3.12-slim
 ENV PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
     PORT=7860
+# rasterio's GDAL needs libexpat, which recent slim images no longer include
+RUN apt-get update && apt-get install -y --no-install-recommends libexpat1 && rm -rf /var/lib/apt/lists/*
 RUN useradd -m -u 1000 user
 WORKDIR /app
 COPY --from=src /src/backend/requirements.txt backend/requirements.txt
