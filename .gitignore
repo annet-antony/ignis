@@ -7,7 +7,9 @@ __pycache__/
 # Raw FIRMS extracts (~40 MB) are committed: the repo is private and the
 # Hugging Face Space build clones them from here.
 # Cached NASA POWER weather and WorldPop raster
-data/cache/
+data/cache/*
+# ...except the Italy land-cover grid the fire-type classifier needs at startup (1.6 MB)
+!data/cache/worldcover_italy_300m.npz
 # Planned-burn registry (runtime state)
 data/state/
 # EFFIS download (~260 MB zip, ~520 MB unzipped); only the Italy extract

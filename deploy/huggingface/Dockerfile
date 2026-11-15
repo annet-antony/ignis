@@ -40,6 +40,9 @@ COPY --from=src /src/backend/requirements.txt backend/requirements.txt
 RUN pip install -r backend/requirements.txt
 COPY --from=src /src/backend/ backend/
 COPY --from=src /src/data/raw/ data/raw/
+# Harmonisation model and calibrations, and the Italy land-cover grid (fire types at startup)
+COPY --from=src /src/data/harmonization/ data/harmonization/
+COPY --from=src /src/data/cache/ data/cache/
 COPY --from=web /web/dist frontend/dist
 RUN mkdir -p data/cache data/state && chown -R user:user /app
 USER user
